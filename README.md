@@ -2,13 +2,20 @@
 
 **https://luismorenorz.github.io/portfolio/**
 
-> **Homepage (since Nov 2026):** `index.html` at the root is the scroll-animated
-> one-page design. Its own CSS, JS and photos live in `v2/` (`v2/v2.css`,
-> `v2/v2.js`, `v2/burn.js`, `v2/assets/`); it reuses `assets/` for project
-> images. Bump the `?v=` stamps in `index.html` whenever those files change.
-> The previous homepage, with the full archive and filters, is `classic.html`;
-> old links that carry `?category=`, `?view=`, `?tag=` or a project hash are
-> forwarded to it. `v2/` itself only redirects to the homepage.
+> **Homepage (since 29 Nov 2026):** `index.html` at the root is the black
+> scroll-animated page with the red name and the burn. `work.html` beside it
+> is the index of all work: one button per type, a grid, and a viewer that
+> opens a project in place. It reads `data/projects.js`, so a project added
+> there shows up by itself; `work.html?type=email` and `work.html#project-id`
+> are shareable. Their CSS and JS live in `v3/` (`v3.css`, `v3.js`, `burn.js`,
+> `work.css`, `work.js`); photos come from `assets/` and `v2/assets/`. Bump
+> the `?v=` stamps in both pages whenever those files change. The counts in
+> the type menu on the homepage are written by hand: update them when
+> projects are added.
+> The homepage before it is kept at `v2/` (noindex). The one before that,
+> with the filters, is `classic.html`; old links that carry `?category=`,
+> `?view=` or `?tag=` are forwarded to it, and old project links open in
+> `work.html`. `v3/index.html` and `v3/work.html` only redirect to the root.
 > Everything below describes `classic.html`.
 
 A static production-design portfolio built from the Figma file

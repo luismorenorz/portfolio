@@ -1,4 +1,4 @@
-/* Luis Moreno, v3: the index of all work.
+/* Luis Moreno: the index of all work (work.html, at the site root).
    Everything here is read from data/projects.js, so adding a project there
    adds it here. One row of type buttons, one grid, one viewer. The address
    carries the type (?type=email) and the open project (#rove-campaigns), so
@@ -20,7 +20,7 @@
   }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
-  var A = "../assets/";
+  var A = "assets/";
   function thumb(k) { return A + "thumb/" + k + ".webp"; }
   function full(k) { return A + "full/" + k + ".webp"; }
   function poster(k) { return A + "poster/" + k + ".webp"; }
@@ -295,7 +295,7 @@
     var story = storyFor(p.id);
     if (story) {
       var cs = el("a", "", "Read the " + story.client + " case study ");
-      cs.href = "../case.html?story=" + story.id;
+      cs.href = "case.html?story=" + story.id;
       cs.appendChild(el("span", "ico ico-arrow"));
       links.appendChild(cs);
     }

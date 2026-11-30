@@ -325,7 +325,7 @@
     })(t0);
   }
   function arrive() {
-    var name = { "#work": "work", "#types": "types", "#about": "about", "#experience": "experience", "#contact": "contact" }[location.hash];
+    var name = { "#work": "work", "#types": "types", "#about": "about", "#brands": "brands", "#experience": "experience", "#contact": "contact" }[location.hash];
     if (name) setTimeout(function () { go(name); }, 80);
   }
   (function preload() {
@@ -638,6 +638,7 @@
     if (name === "work") return work.offsetTop + (reduce ? 0 : MK.len + 2);   // past the fly-through
     if (name === "types") return work.offsetTop + workIn.offsetTop + pick.offsetTop + (reduce ? 0 : MK.len * HOLD) - H * .12;
     if (name === "about") return about.offsetTop;
+    if (name === "brands") return brands.offsetTop;
     if (name === "experience") return exp.offsetTop;
     if (name === "contact") return document.documentElement.scrollHeight - H;
     return 0;
