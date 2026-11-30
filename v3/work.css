@@ -1,0 +1,364 @@
+/* Luis Moreno, v3: the index of all work.
+   Loaded after v3.css, which gives the tokens, the bar, the tags and the
+   footer links. This page has one job: a recruiter picks a type of work and
+   sees it. One row of buttons, one grid, one viewer. */
+
+:root {
+  --ph-left: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/arrow-left.svg");
+  --ph-x: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/x.svg");
+}
+.ico-left { --m: var(--ph-left); }
+.ico-x { --m: var(--ph-x); }
+
+body.is-viewing { overflow: hidden; }
+
+/* the bar rides at the top of the page and leaves with it, so the type
+   buttons can take the top of the screen */
+.wk .bar { position: absolute; }
+.bar-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ------------------------------------------------------------ the head */
+.ix { padding: 0 var(--pad); }
+.ix-head { padding: clamp(104px, 17vh, 190px) 0 clamp(22px, 4vh, 44px); }
+.ix-kicker { color: var(--dim); }
+.ix-title {
+  margin: 16px 0 0 -.04em;
+  font-weight: 800;
+  font-size: clamp(64px, 15vw, 280px);
+  line-height: .8;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  padding-bottom: .1em;        /* room for the g and the p under a .8 line */
+}
+/* the word rises from behind its own baseline each time the type changes */
+.ix-title-in { display: inline-block; }
+.ix-title.is-swap .ix-title-in { animation: ix-rise .6s var(--ease-out) both; }
+.ix-title.is-swap { clip-path: inset(-12% -4% 0 -4%); }
+@keyframes ix-rise { from { transform: translate3d(0, 105%, 0); } }
+.ix-count {
+  position: relative;
+  top: .55em;
+  margin-left: .32em;
+  vertical-align: top;
+  font-size: .17em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+.ix-note {
+  max-width: 46ch;
+  margin-top: clamp(20px, 3.4vh, 34px);
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(243, 241, 236, .82);
+}
+.ix-note a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ----------------------------------------------------- the type buttons */
+.types {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--rule);
+  background: var(--ink);
+}
+.tp {
+  -webkit-appearance: none;
+          appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid rgba(243, 241, 236, .32);
+  border-radius: 2px;
+  background: none;
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 42px;
+  letter-spacing: -.005em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s var(--ease-out);
+}
+.tp-n { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .02em; color: var(--dim); transition: color .15s ease; }
+.tp[aria-pressed="true"] { border-color: var(--red); background: var(--red); color: var(--ink); }
+.tp[aria-pressed="true"] .tp-n { color: rgba(10, 10, 10, .72); }
+.tp:active { transform: scale(.97); }
+
+/* ------------------------------------------------------------- the grid
+   JS deals the cards into columns, always into the shortest one, so the
+   order still reads left to right and nothing is cropped to fit a row. */
+.grid {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  min-height: 60vh;
+  padding: clamp(34px, 6vh, 70px) 0 16vh;
+}
+.grid-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 7vh, 84px);
+}
+.card { display: block; color: inherit; }
+.card-frame { display: block; position: relative; overflow: hidden; background: #171717; transition: transform .2s var(--ease-out); }
+.card-frame img, .card-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: scale .9s var(--ease-out);
+}
+.card-frame video { opacity: 0; transition: opacity .25s ease, scale .9s var(--ease-out); }
+.card-frame video.is-on { opacity: 1; }
+.card-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 5px 7px 4px;
+  border-radius: 2px;
+  background: rgba(10, 10, 10, .84);
+  color: var(--paper);
+  font-size: 11px;
+  line-height: 1.2;
+}
+.card .win-tags { margin-top: 12px; }
+.card-name {
+  display: block;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  transition: color .2s ease;
+}
+.card-what { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.4; color: rgba(243, 241, 236, .78); }
+.card-meta { display: block; margin-top: 8px; color: var(--dim); }
+.card:active .card-frame { transform: scale(.985); }
+@keyframes card-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+.grid.is-fresh .card { animation: card-in .5s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 28ms); }
+
+/* ------------------------------------------------------------ the foot */
+.ix-end { padding: 12vh var(--pad) 28px; border-top: 1px solid var(--rule); }
+.ix-end-q {
+  max-width: 13em;
+  font-weight: 800;
+  font-size: clamp(38px, 6.4vw, 118px);
+  line-height: .9;
+  letter-spacing: -.04em;
+}
+.ix-end .end-links { margin-top: 5vh; }
+.ix-end .end-meta { margin-top: 0; padding-top: 9vh; }
+
+/* on a phone: what is showing, and the way back to the buttons */
+.tp-jump {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 30;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 44px;
+  white-space: nowrap;
+  text-transform: lowercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(-50%, 14px, 0);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .3s var(--ease-out);
+}
+.tp-jump.is-on { opacity: 1; transform: translate3d(-50%, 0, 0); pointer-events: auto; }
+.tp-jump[hidden] { display: none; }
+
+/* ---------------------------------------------------------- the viewer */
+.vw {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+}
+.vw[hidden] { display: none; }
+.vw.is-in { animation: vw-in .32s var(--ease-out) both; }
+@keyframes vw-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+.vw-bar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+.vw-where { color: var(--dim); }
+.vw-nav { display: flex; gap: 6px; }
+.vw-btn {
+  -webkit-appearance: none;
+          appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(243, 241, 236, .32);
+  border-radius: 2px;
+  background: none;
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s var(--ease-out);
+}
+.vw-btn .ico { vertical-align: 0; }
+.vw-close { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+.vw-btn:active { transform: scale(.97); }
+.vw-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; outline: 0; }
+.vw-in {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  padding: clamp(28px, 5vh, 60px) var(--pad) 10vh;
+}
+.vw-info { grid-column: 1 / 5; position: sticky; top: clamp(28px, 5vh, 60px); }
+.vw-title {
+  margin: 18px 0 0 -.03em;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 96px);
+  line-height: .9;
+  letter-spacing: -.04em;
+  overflow-wrap: break-word;
+}
+.vw-sub { margin-top: 14px; font-weight: 700; font-size: clamp(18px, 1.6vw, 26px); line-height: 1.15; letter-spacing: -.02em; }
+.vw-sum { max-width: 44ch; margin-top: 18px; font-size: 16px; line-height: 1.6; color: rgba(243, 241, 236, .84); }
+.vw-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 26px 0 0;
+  border-top: 1px solid rgba(243, 241, 236, .5);
+}
+.vw-facts dt, .vw-facts dd { margin: 0; padding: 12px 0 11px; border-bottom: 1px solid var(--rule); }
+.vw-facts dt { padding-right: 26px; color: var(--dim); }
+.vw-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 18px; }
+.vw-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.vw-pieces {
+  grid-column: 5 / 13;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: dense;       /* a wide piece never leaves a hole beside the one before it */
+  gap: var(--gap);
+  align-items: start;
+}
+.vw-pieces.is-solo { grid-template-columns: 1fr; }
+.pc { margin: 0; min-width: 0; }
+.pc.is-wide { grid-column: 1 / -1; }
+.vw-pieces.is-solo .pc:not(.is-wide) { max-width: 640px; }
+.pc-open { display: block; }
+.pc img, .pc video { width: 100%; height: auto; background: #151515; }
+.pc video { max-height: 86vh; object-fit: contain; }
+.pc figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--dim); }
+.vw-up {
+  -webkit-appearance: none;
+          appearance: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "l go" "n go";
+  align-items: center;
+  column-gap: 16px;
+  width: calc(100% - var(--pad) * 2);
+  margin: 0 var(--pad) 8vh;
+  padding: 20px 0 22px;
+  border: 0;
+  border-top: 1px solid rgba(243, 241, 236, .5);
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--paper);
+  font-family: var(--display);
+  text-align: left;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.vw-up-l { grid-area: l; color: var(--dim); }
+.vw-up-n { grid-area: n; margin-top: 8px; font-weight: 800; font-size: clamp(30px, 4.6vw, 86px); line-height: .95; letter-spacing: -.04em; }
+.vw-up .ico { grid-area: go; width: clamp(24px, 2.6vw, 46px); height: clamp(24px, 2.6vw, 46px); transition: transform .45s var(--ease-out); }
+
+/* --------------------------------------------------------------- hovers */
+@media (hover: hover) and (pointer: fine) {
+  .tp:hover { border-color: var(--paper); }
+  .tp[aria-pressed="true"]:hover { border-color: var(--red); }
+  .card:hover .card-frame img, .card:hover .card-frame video { scale: 1.04; }
+  .card:hover .card-name { color: var(--red); }
+  .vw-btn:hover { border-color: var(--paper); }
+  .vw-close:hover { border-color: var(--red); background: var(--red); }
+  .vw-links a:hover { color: var(--paper); }
+  .pc-open:hover + figcaption .pc-full { color: var(--paper); }
+  .vw-up:hover { color: var(--red); }
+  .vw-up:hover .ico { transform: translateX(.3em); }
+}
+
+/* ---------------------------------------------------------------- phone */
+@media (max-width: 760px) {
+  .ix-head { padding-top: 96px; }
+  .ix-title { font-size: 19vw; }
+  .ix-note { font-size: 16px; }
+  /* every button stays visible: they wrap, they never scroll sideways */
+  .types { position: static; gap: 6px; padding: 12px var(--pad) 14px; }
+  .tp { padding: 0 12px; font-size: 15px; gap: 6px; }
+  .grid { padding-top: 28px; padding-bottom: 14vh; }
+  .grid-col { gap: 34px; }
+  .card .win-tags { margin-top: 10px; }
+  .card-name { margin-top: 10px; font-size: 17px; }
+  .card-what { font-size: 13px; }
+  .card-meta { font-size: 11px; }
+  .ix-end { padding-top: 9vh; }
+
+  .vw-in { display: block; padding-top: 24px; }
+  .vw-info { position: static; }
+  .vw-title { font-size: 12.5vw; }
+  .vw-pieces { grid-template-columns: 1fr; margin-top: 34px; }
+  .vw-close { padding: 0 11px; }
+}
+@media (min-width: 761px) { .tp-jump { display: none; } }
+
+/* ------------------------------------------------------- less motion */
+@media (prefers-reduced-motion: reduce) {
+  .grid.is-fresh .card, .ix-title.is-swap .ix-title-in, .vw.is-in { animation: none; }
+  .card-frame img, .card-frame video, .tp, .vw-btn, .tp-jump, .vw-up .ico { transition: none; }
+}

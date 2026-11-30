@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work, Luis Moreno</title>
+<meta name="description" content="All 83 projects by Luis Moreno, production designer. Filter by type: email, ads, motion, web and UI, branding, packaging, social, retail, decks and AI.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text y='71' x='50' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='58' fill='%23ff2e17'>M</text></svg>">
+<script>document.documentElement.className = "js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="v3.css?v=20261129j">
+<link rel="stylesheet" href="work.css?v=20261129j">
+</head>
+<body class="wk">
+
+<header class="bar" data-tone="white">
+  <a class="bar-name" href="index.html">Luis Moreno</a>
+  <nav class="bar-nav" aria-label="Main">
+    <a href="work.html" aria-current="page">Work</a>
+    <a class="bar-wide" href="index.html#about">About</a>
+    <a class="bar-wide" href="index.html#experience">Experience</a>
+    <a href="index.html#contact">Contact <span class="ico ico-arrow" aria-hidden="true"></span></a>
+  </nav>
+</header>
+
+<main class="ix" id="top">
+
+  <!-- 1. WHAT IS SHOWING: the type in the largest letters on the page, with
+       how many projects it holds. -->
+  <header class="ix-head">
+    <p class="ix-kicker mono">Index of work</p>
+    <h1 class="ix-title"><span class="ix-title-in" id="ix-title">All work</span><sup class="ix-count" id="ix-count">83</sup></h1>
+    <p class="ix-note" id="ix-note">Every project, newest first. Pick a type to narrow it down.</p>
+  </header>
+
+  <!-- 2. THE ONE CONTROL: a button per type of work. Every option is on
+       screen, nothing scrolls sideways, and it stays in reach on the way down. -->
+  <nav class="types" id="types" aria-label="Filter by type of work"></nav>
+
+  <!-- 3. THE PROJECTS -->
+  <div class="grid" id="grid"></div>
+
+  <noscript>
+    <p class="ix-note">This index needs JavaScript to filter. <a href="../classic.html#archive">Open the plain archive instead.</a></p>
+  </noscript>
+</main>
+
+<footer class="ix-end">
+  <p class="ix-end-q">Have a launch that has to <em>ship on brand?</em></p>
+  <ul class="end-links">
+    <li><a class="end-mail" href="mailto:moreno.luisrz@gmail.com">moreno.luisrz@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/luismorenorz/">LinkedIn <span class="ico ico-out" aria-hidden="true"></span></a></li>
+    <li><a href="../assets/documents/Luis-Moreno-RZ-Resume-Aug-2026.pdf">Résumé, PDF <span class="ico ico-out" aria-hidden="true"></span></a></li>
+  </ul>
+  <p class="end-meta mono"><a href="index.html"><span class="ico ico-left" aria-hidden="true"></span> Back to the homepage</a><span>© 2026</span></p>
+</footer>
+
+<!-- on a phone the type buttons scroll away; this brings them back -->
+<button type="button" class="tp-jump mono" id="tp-jump" hidden></button>
+
+<!-- THE VIEWER: one project, every piece, without leaving the index -->
+<div class="vw" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-title" hidden>
+  <div class="vw-bar">
+    <p class="vw-where mono" id="vw-where"></p>
+    <div class="vw-nav">
+      <button type="button" class="vw-btn" id="vw-prev" aria-label="Previous project"><span class="ico ico-left" aria-hidden="true"></span></button>
+      <button type="button" class="vw-btn" id="vw-next" aria-label="Next project"><span class="ico ico-arrow" aria-hidden="true"></span></button>
+      <button type="button" class="vw-btn vw-close" id="vw-close">Close <span class="ico ico-x" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="vw-scroll" id="vw-scroll" tabindex="-1">
+    <div class="vw-in">
+      <aside class="vw-info">
+        <p class="win-tags mono" id="vw-tags"></p>
+        <h2 class="vw-title" id="vw-title"></h2>
+        <p class="vw-sub" id="vw-sub"></p>
+        <p class="vw-sum" id="vw-sum"></p>
+        <dl class="vw-facts mono" id="vw-facts"></dl>
+        <p class="vw-links" id="vw-links"></p>
+      </aside>
+      <div class="vw-pieces" id="vw-pieces"></div>
+    </div>
+    <button type="button" class="vw-up" id="vw-up"><span class="vw-up-l mono">Next project</span><span class="vw-up-n" id="vw-up-n"></span><span class="ico ico-arrow" aria-hidden="true"></span></button>
+  </div>
+</div>
+
+<script src="../data/projects.js?v=20261129j"></script>
+<script src="../data/images.js?v=20261129j"></script>
+<script src="../data/videos.js?v=20261129j"></script>
+<script src="../data/stories.js?v=20261129j"></script>
+<script src="work.js?v=20261129j"></script>
+</body>
+</html>
