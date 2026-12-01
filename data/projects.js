@@ -393,57 +393,6 @@ const PROJECTS = [
     images: ["156-96", "156-95", "156-107", "156-111"]
   },
   {
-    id: "gelmoment-eyeliner",
-    title: "Gel eyeliner launch and promo",
-    client: "GelMoment",
-    category: "Advertising",
-    tags: ["Advertising", "Social", "Beauty", "Bilingual EN/FR", "Product Photography"],
-    year: "2025",
-    summary:
-      "Story, feed and Facebook cuts for the Gel Eyeliner launch and the Instigator gift-with-purchase offer.",
-    images: ["3-48", "3-47", "3-49", "3-44", "3-45", "3-46"]
-  },
-  {
-    id: "gelmoment-eyeshadow",
-    title: "Toujours eyeshadow offer",
-    client: "GelMoment",
-    category: "Advertising",
-    tags: ["Advertising", "Social", "Beauty", "Bilingual EN/FR"],
-    year: "2025",
-    summary: "Eyeshadow palette and brush set at 15% off, cut for story, feed and Facebook.",
-    images: ["3-51", "3-50", "3-52"]
-  },
-  {
-    id: "gelmoment-footfile",
-    title: "Optimum foot file offer",
-    client: "GelMoment",
-    category: "Advertising",
-    tags: ["Advertising", "Social", "Beauty", "Bilingual EN/FR"],
-    year: "2025",
-    summary: "Foot file, buffer and cream sold as a bundle, sized for three placements.",
-    images: ["3-54", "3-53", "3-55"]
-  },
-  {
-    id: "gelmoment-poise",
-    title: "Poise Perfection gel polish launch",
-    client: "GelMoment",
-    category: "Advertising",
-    tags: ["Advertising", "Social", "Beauty", "Product Photography"],
-    year: "2025",
-    summary: "Gel polish shade launch. Close-up manicure photography, almost no copy.",
-    images: ["3-57", "3-56", "3-58"]
-  },
-  {
-    id: "gelmoment-vibrance",
-    title: "Vibrance hair dye launch",
-    client: "GelMoment",
-    category: "Advertising",
-    tags: ["Advertising", "Social", "Beauty"],
-    year: "2025",
-    summary: "Launch assets for a temporary hair dye line, running the line \"all the colour, without the commitment\".",
-    images: ["3-60", "3-59", "3-61"]
-  },
-  {
     id: "generac-ads",
     title: "Home standby generator ads",
     client: "Generac dealer",
