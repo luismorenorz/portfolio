@@ -106,8 +106,8 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Art Direction", "Cannabis", "Ecommerce"],
     year: "2025",
     summary:
-      "Seven promotional emails for a cannabis brand, from the Labubu collaboration drop to the October Breast Cancer Awareness edition.",
-    images: ["2-10", "2-5", "2-6", "2-8", "2-9", "140-33", "140-34"]
+      "Six promotional emails for a cannabis brand, through to the October Breast Cancer Awareness edition.",
+    images: ["2-5", "2-6", "2-8", "2-9", "140-33", "140-34"]
   },
   {
     id: "rove-education",
@@ -139,8 +139,8 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Ecommerce", "Health"],
     year: "2025",
     summary:
-      "Six emails for a medical compression retailer, mixing sale pushes with product education. Includes the Halloween sitewide promo and the JOBST Comfort Collection launch.",
-    images: ["2-12", "2-13", "2-14", "2-15", "18-19", "18-921"]
+      "Four emails for a medical compression retailer, mixing sale pushes with product education, including the JOBST Comfort Collection launch.",
+    images: ["2-12", "2-13", "2-14", "18-921"]
   },
   {
     id: "ff-emails",
@@ -166,9 +166,9 @@ const PROJECTS = [
     tags: ["Email", "Wellness", "Supplements", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Fourteen emails for a protein and fiber shot: a first-order welcome, the Protein + Fiber early-access launch, bundle building, a subscribe-and-save flash sale, the brand story, a GLP-1 education send, a comparison against powders, site-abandonment and subscriber order updates.",
+      "Sixteen emails for a protein and fiber shot: the Green Apple flavour drop, a back-in-stock send, a first-order welcome, the Protein + Fiber early-access launch, bundle building, a subscribe-and-save flash sale, the brand story, a GLP-1 education send, a comparison against powders, site-abandonment and subscriber order updates.",
     images: [
-      "puregenius-emails-01", "puregenius-emails-02", "puregenius-emails-03", "puregenius-emails-04",
+      "puregenius-emails-15", "puregenius-emails-16", "puregenius-emails-01", "puregenius-emails-02", "puregenius-emails-03", "puregenius-emails-04",
       "puregenius-emails-05", "puregenius-emails-06", "puregenius-emails-07", "puregenius-emails-08",
       "puregenius-emails-09", "puregenius-emails-10", "puregenius-emails-11", "puregenius-emails-12",
       "puregenius-emails-13", "puregenius-emails-14"
@@ -182,10 +182,10 @@ const PROJECTS = [
     tags: ["Email", "Beauty", "Oral Care", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Five campaign emails for a teeth-whitening brand: a best-sellers spotlight, a back-to-school send, an extra-strength results email, a 48-hour BOGO strip flash and a VIP early-access invite. Close beauty portraits do the selling; the product sits underneath.",
+      "Seven campaign emails for a teeth-whitening brand: the Cyber Monday last call, a Black Friday subscribe-and-save offer, a best-sellers spotlight, a back-to-school send, an extra-strength results email, a 48-hour BOGO strip flash and a VIP early-access invite. Close beauty portraits do the selling; the product sits underneath.",
     images: [
-      "snow-emails-01", "snow-emails-02", "snow-emails-03", "snow-emails-04",
-      "snow-emails-05"
+      "snow-emails-06", "snow-emails-07", "snow-emails-01", "snow-emails-02", "snow-emails-03",
+      "snow-emails-04", "snow-emails-05"
     ]
   },
   {
@@ -196,11 +196,78 @@ const PROJECTS = [
     tags: ["Email", "Art Direction", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Four standalone emails outside the larger programs: a spring tailoring send for a menswear house, a hydration launch, a salon group's Brooklyn showroom anniversary and a sun-care welcome offer.",
+      "Five standalone emails outside the larger programs: a Black Friday early-access send for a fashion label, a post-purchase upsell for a luxury tableware retailer, a spring tailoring send for a menswear house, a hydration launch and a sun-care welcome offer.",
     images: [
-      "oneoff-emails-01", "oneoff-emails-02", "oneoff-emails-03", "oneoff-emails-04"
+      "oneoff-emails-05", "oneoff-emails-06", "oneoff-emails-01", "oneoff-emails-02", "oneoff-emails-04"
     ]
   },
+  {
+    id: "kauai-emails",
+    title: "Kauai Gourmet Nuts holiday emails",
+    client: "Kauai Gourmet Nuts",
+    category: "Email",
+    tags: ["Email", "Campaign", "Food & Beverage", "Ecommerce", "Email Production"],
+    year: "2026",
+    summary:
+      "Three holiday emails for a Hawaiian snack brand: the whole crispy lineup in one box, a coupon race and a gingerbread flavour send. Illustration and product cut-outs keep the tone playful.",
+    images: ["kauai-emails-01", "kauai-emails-02", "kauai-emails-03"]
+  },
+  {
+    id: "unicorn-emails",
+    title: "Unicorn Snot holiday emails",
+    client: "Unicorn Snot",
+    category: "Email",
+    tags: ["Email", "Campaign", "Beauty", "Ecommerce", "Email Production"],
+    year: "2026",
+    summary:
+      "Two holiday sends for a body-glitter brand: a sparkle gift guide and an early-access reminder.",
+    images: ["unicorn-emails-01", "unicorn-emails-02"]
+  },
+  {
+    id: "ahualoa-emails",
+    title: "Ahualoa Family Farms emails",
+    client: "Ahualoa Family Farms",
+    category: "Email",
+    tags: ["Email", "Campaign", "Food & Beverage", "Ecommerce", "Email Production"],
+    year: "2026",
+    summary:
+      "Two emails for a Hawaiian macadamia farm, built around gifting and the buttery crunch of the nuts.",
+    images: ["ahualoa-emails-01", "ahualoa-emails-02"]
+  },
+  {
+    id: "milano-emails",
+    title: "Milano Collection salon emails",
+    client: "Milano Collection",
+    category: "Email",
+    tags: ["Email", "Campaign", "Beauty", "Editorial", "Email Production"],
+    year: "2026",
+    summary:
+      "Three emails for a salon group: a holiday self-care send, a holiday gift guide and the one-year anniversary of the Brooklyn showroom.",
+    images: ["milano-emails-01", "milano-emails-02", "oneoff-emails-03"]
+  },
+  {
+    id: "nole-emails",
+    title: "NOLÉ hair care emails",
+    client: "NOLÉ",
+    category: "Email",
+    tags: ["Email", "Campaign", "Beauty", "CPG", "Email Production"],
+    year: "2026",
+    summary:
+      "Two emails for a natural hair care line: Shampoo Day as self-care and a Hispanic Heritage Month send on the brand's Guatemalan roots.",
+    images: ["nole-emails-01", "nole-emails-02"]
+  },
+  {
+    id: "c365-emails",
+    title: "365 Collective emails",
+    client: "365 Collective",
+    category: "Email",
+    tags: ["Email", "Campaign", "Fashion", "Ecommerce", "Email Production"],
+    year: "2026",
+    summary:
+      "Three campaign emails for a women's apparel label: The Scoop newsletter, a styling send and a summer Cucumber Rosé Spritz edit.",
+    images: ["c365-emails-01", "c365-emails-02", "c365-emails-03"]
+  },
+
   {
     id: "golden-hour-hemp",
     title: "Wholesale promo emails",
@@ -209,8 +276,8 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Cannabis", "B2B", "Illustration"],
     year: "2025",
     summary:
-      "Three deal emails for a hemp wholesaler, covering Wax Wednesday, the 4/20 strain push and the Moonrocks & Snowballs launch.",
-    images: ["2-16", "2-17", "2-18"]
+      "Two deal emails for a hemp wholesaler: Wax Wednesday and the Moonrocks & Snowballs launch.",
+    images: ["2-16", "2-18"]
   },
   {
     id: "sports-edit",
@@ -243,7 +310,7 @@ const PROJECTS = [
     year: "2025",
     summary:
       "Onboarding emails introducing an outdoor living retailer and its kitchen range.",
-    images: ["2-23", "2-22"]
+    images: ["2-22"]
   },
   {
     id: "capri-tools",
@@ -255,17 +322,6 @@ const PROJECTS = [
     summary:
       "Welcome and product emails for a hand tool brand, set in heavy industrial type.",
     images: ["2-20", "2-21"]
-  },
-  {
-    id: "wink-scrubs",
-    title: "Winter collection email",
-    client: "Wink",
-    category: "Email",
-    tags: ["Email", "Campaign", "Apparel", "Built in Figma"],
-    year: "2026",
-    summary:
-      "Seasonal fit-guide email for a medical scrubs brand. Drawn from scratch in Figma rather than assembled from a template.",
-    images: ["242-187"]
   },
   {
     id: "organic-india",
@@ -300,6 +356,50 @@ const PROJECTS = [
   },
 
   /* ---------------------------- ADVERTISING ---------------------------- */
+  {
+    id: "argento-bf-ads",
+    title: "il'argento Black Friday ads",
+    client: "il'argento",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Campaign", "Luxury", "Ecommerce"],
+    year: "2026",
+    summary:
+      "Five 4:5 paid-social frames for a luxury tableware retailer's Black Friday: 20% off sitewide carried through silver, glassware, hosting and gifting scenes.",
+    images: ["argento-bf-01", "argento-bf-02", "argento-bf-03", "argento-bf-04", "argento-bf-05"]
+  },
+  {
+    id: "c365-bf-ads",
+    title: "365 Collective Black Friday ads",
+    client: "365 Collective",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Campaign", "Fashion", "Ecommerce"],
+    year: "2026",
+    summary:
+      "Four 4:5 paid-social frames for a women's apparel label's Black Friday, each pairing 20% off and a free tote with a night-in story.",
+    images: ["c365-bf-01", "c365-bf-02", "c365-bf-03", "c365-bf-04"]
+  },
+  {
+    id: "generac-dealer-ads",
+    title: "Home standby generator offers",
+    client: "Generac dealer",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services"],
+    year: "2026",
+    summary:
+      "Five 4:5 lead-generation ads for a Generac dealer: a free EV charger with installation, financing from $189 a month, replacement and new-install savings, and a Black Friday offer.",
+    images: ["generac-dealer-01", "generac-dealer-02", "generac-dealer-03", "generac-dealer-04", "generac-dealer-05"]
+  },
+  {
+    id: "eq-gut1-ads",
+    title: "Gut 1 paid social",
+    client: "equilibri-o",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Wellness", "Supplements", "CPG"],
+    year: "2026",
+    summary:
+      "Five 4:5 ads for a gut-health supplement made for people on GLP-1 medication: the ritual, the five-in-one comparison and the one-scoop promise.",
+    images: ["eq-gut1-ads-01", "eq-gut1-ads-02", "eq-gut1-ads-03", "eq-gut1-ads-04", "eq-gut1-ads-05"]
+  },
   {
     id: "spartan-watch-bands",
     title: "Apple Watch band campaign",
@@ -592,6 +692,28 @@ const PROJECTS = [
 
   /* ------------------------------- SOCIAL ------------------------------ */
   {
+    id: "nancy-valdes-2026",
+    title: "Aesthetic medicine feed, 2026",
+    client: "Dra. Nancy Valdés",
+    category: "Social",
+    tags: ["Social", "Art Direction", "Healthcare", "Beauty", "Editorial", "Spanish"],
+    year: "2026",
+    summary:
+      "Five feed posts for an aesthetic medicine practice, in Spanish: hair loss, three biostimulators, Botox myths, laser hair removal in summer and peptides as a medical indication.",
+    images: ["nancy-2026-01", "nancy-2026-02", "nancy-2026-03", "nancy-2026-04", "nancy-2026-05"]
+  },
+  {
+    id: "idunna-social-2026",
+    title: "Regenerative medicine feed",
+    client: "IDUNNA",
+    category: "Social",
+    tags: ["Social", "Art Direction", "Healthcare", "Wellness", "Editorial", "Spanish"],
+    year: "2026",
+    summary:
+      "Seven feed posts for a regenerative medicine clinic, in Spanish: valuation before treatment, stem cells, a 59-ingredient session, peptides, real results and a September promotion.",
+    images: ["idunna-2026-01", "idunna-2026-02", "idunna-2026-03", "idunna-2026-04", "idunna-2026-05", "idunna-2026-06", "idunna-2026-07"]
+  },
+  {
     id: "cosmedica-social",
     title: "Aesthetic clinic social system",
     client: "Cosmédica · Dra. Cristal Miranda",
@@ -736,6 +858,114 @@ const PROJECTS = [
   },
 
   /* ------------------------------ WEB & UI ----------------------------- */
+  {
+    id: "ugc-julia-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Julia Andrade",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://julia-andrade-ugc.lovable.app/",
+    images: ["ugc-julia-01"]
+  },
+  {
+    id: "ugc-elena-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Elena Duarte",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://elena-duarte-ugc.lovable.app/",
+    images: ["ugc-elena-01"]
+  },
+  {
+    id: "ugc-valeria-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Valeria Ríos",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://portafolio-ugc-esencial.lovable.app/",
+    images: ["ugc-valeria-01"]
+  },
+  {
+    id: "ugc-renata-solis-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Renata Solís",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://renata-solis-ugc.lovable.app/",
+    images: ["ugc-renata-solis-01"]
+  },
+  {
+    id: "ugc-camila-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Camila Ferrer",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://camila-ferrer-ugc.lovable.app/",
+    images: ["ugc-camila-01"]
+  },
+  {
+    id: "ugc-renata-vidal-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Renata Vidal",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://renata-vidal-ugc.lovable.app/",
+    images: ["ugc-renata-vidal-01"]
+  },
+  {
+    id: "ugc-sofia-portfolio",
+    title: "UGC creator portfolio template",
+    client: "Sofía Marín",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
+    year: "2026",
+    summary:
+      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+    link: "https://sofia-marin-ugc.lovable.app/",
+    images: ["ugc-sofia-01"]
+  },
+  {
+    id: "ananda-site",
+    title: "Aesthetic clinic website",
+    client: "Ananda Beauty Spot",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Beauty", "Healthcare", "Spanish"],
+    year: "2026",
+    summary:
+      "Mobile-first site for a body-contouring clinic in Monclova, in Spanish: treatments with prices, the founder's story, FAQs and WhatsApp booking.",
+    link: "https://anandabeautyspot.com/",
+    images: ["ananda-site-01"]
+  },
+  {
+    id: "coastal-turf",
+    title: "Synthetic turf website",
+    client: "Coastal Synthetic Turf",
+    category: "Web & UI",
+    tags: ["Web & UI", "Landing Page", "Lead Generation", "Home Services"],
+    year: "2026",
+    summary:
+      "Homepage and putting-greens page for a Florida synthetic turf installer: surfaces by use, project gallery, warranty and a free-quote path from six locations.",
+    link: "https://coastal-turf-home.lovable.app/",
+    images: ["coastal-turf-01", "coastal-turf-02"]
+  },
   {
     id: "doctronic",
     title: "Telehealth landing page",

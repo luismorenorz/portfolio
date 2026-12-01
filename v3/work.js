@@ -83,11 +83,13 @@
 
   /* ---------------------------------------------------------- newest first
      The year comes from the project. The few without one were all added in
-     2026, so they sort with that year. The four email programmes added last
-     lead it. Inside a year the file order holds. */
-  var LATEST = ["ff-emails", "puregenius-emails", "snow-emails", "oneoff-emails"];
+     2026, so they sort with that year. The email programmes listed in
+     LATEST lead it, in the order given. Inside a year the file order holds. */
+  var LATEST = ["puregenius-emails", "snow-emails", "kauai-emails", "unicorn-emails", "milano-emails",
+    "ahualoa-emails", "c365-emails", "nole-emails", "ff-emails", "oneoff-emails"];
   var ROWS = PROJECTS.map(function (p, i) {
-    return { p: p, i: i, y: p.year ? parseInt(p.year, 10) || 2026 : 2026, late: LATEST.indexOf(p.id) !== -1 ? 1 : 0 };
+    var at = LATEST.indexOf(p.id);
+    return { p: p, i: i, y: p.year ? parseInt(p.year, 10) || 2026 : 2026, late: at === -1 ? 0 : LATEST.length - at };
   });
   function newest(a, b) { return b.y - a.y || b.late - a.late || a.i - b.i; }
 

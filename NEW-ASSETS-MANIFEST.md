@@ -144,3 +144,22 @@ Built with the same WebP rules as above.
 | `oneoff-emails-02` | `Frame 16720.png` (Aluna) | 1200x6095 |
 | `oneoff-emails-03` | `LS 10/29 - Brooklyn Showroom Feature.png` (Milano Collection) | 1200x6428 |
 | `oneoff-emails-04` | `Standard Procedure_Email Concept Graphic.png` | 1200x10958 |
+
+# Figma "Latest" and live Lovable sites, December 2026
+
+Source: Figma file `IgXzAUG9kxnD8rYWLA8Bft` (Oct 2025 Luis Moreno Resume), the
+"Latest" group of each section. "More" groups were already on the site.
+
+- Email: image-fill nodes 771:132-143, 775:132-134, 783:132-137 exported from
+  their source image (601-1200 px wide); frames 754:3221, 754:3385, 754:3466,
+  754:3554 exported at 2x. Keys: `kauai-emails-*`, `unicorn-emails-*`,
+  `ahualoa-emails-*`, `milano-emails-*`, `nole-emails-*`, `c365-emails-*`,
+  `oneoff-emails-05/06`, `puregenius-emails-15/16`, `snow-emails-06/07`.
+  `oneoff-emails-03` (Milano Brooklyn) moved into `milano-emails`.
+- Ads: frames 763:361-11208 at 1x (1000x1250). Keys `argento-bf-*`, `c365-bf-*`,
+  `generac-dealer-*`, `eq-gut1-ads-*`.
+- Social: frames 754:4143-4576 at 1x. Keys `nancy-2026-*`, `idunna-2026-*`.
+- Web: full-page captures at 1440 px of the live sites (Playwright, scrolled to
+  trigger reveals), not the Figma screenshots. Keys `ugc-*-01`, `ananda-site-01`,
+  `coastal-turf-01/02`. Plunges.com was skipped: its Lovable build has no known
+  public URL and plunges.com itself is a different (Shopify) site.
