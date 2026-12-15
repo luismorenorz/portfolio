@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Zillow",
+    "file": "assets/brand/logos/zillow.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zillow_2024.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "Greenhouse",
+    "file": "assets/brand/logos/greenhouse.png",
+    "source": "https://drinkgreenhouse.com/cdn/shop/files/Greenhouse-full-logo.png",
+    "confidence": "medium"
+  },
+  {
+    "name": "Rove",
+    "file": "assets/brand/logos/rove.png",
+    "source": "https://leafly-public.imgix.net/l4qAdNhlQB6WVF2TBgdY_9e29d2b9-ad34-4f95-a896-54a9ce4d543c (Leafly brand page logo for Rove, https://www.leafly.com/brands/rove)",
+    "confidence": "medium"
+  },
+  {
+    "name": "Ben Bridge Jeweler",
+    "file": "assets/brand/logos/ben-bridge-jeweler.png",
+    "source": "https://www.benbridge.com/on/demandware.static/Sites-BenBridge-Site/-/default/dw317fd479/images/bbj-logo.svg (raster PNG embedded in that SVG, extracted)",
+    "confidence": "high"
+  },
+  {
+    "name": "Sky 18 Capital",
+    "file": "assets/brand/logos/sky-18-capital.svg",
+    "source": "/Users/luismorenorodriguez/Desktop/ITTD/SKY/Abril 26/Recurso 29.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "equilibri-o",
+    "file": "assets/brand/logos/equilibri-o.svg",
+    "source": "/Users/luismorenorodriguez/Desktop/ITTD/Equilibri-o Shared Folder/Equilibrio_Logo.ai (artboard 1, converted with pdftocairo)",
+    "confidence": "high"
+  },
+  {
+    "name": "Vysen",
+    "file": "assets/brand/logos/vysen.png",
+    "source": "https://vysen.com/cdn/shop/files/VYSEN-LOGO-HORIZONTAL-WHITE.png",
+    "confidence": "high"
+  },
+  {
+    "name": "Spartan",
+    "file": "assets/brand/logos/spartan.png",
+    "source": "https://www.spartanwatches.com/cdn/shop/files/white_c1062746-1b4b-46cc-b9a5-67dc9cbc3f10.png",
+    "confidence": "high"
+  },
+  {
+    "name": "Generac",
+    "file": "assets/brand/logos/generac.svg",
+    "source": "https://www.generac.com/globalassets/logos/generaclogoprimary-svg/",
+    "confidence": "high"
+  },
+  {
+    "name": "Organic India",
+    "file": "assets/brand/logos/organic-india.svg",
+    "source": "https://www.organicindiausa.com/wp-content/themes/organicindia/dist/new_home_images/organic-logo.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "BBQGuys",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Capri Tools",
+    "file": "assets/brand/logos/capri-tools.png",
+    "source": "https://capritools.com/wp-content/uploads/2018/12/cropped-Capri_Logo.png",
+    "confidence": "high"
+  },
+  {
+    "name": "Wink",
+    "file": "assets/brand/logos/wink.png",
+    "source": "https://winkscrubs.com/cdn/shop/files/wink-header-logo.png",
+    "confidence": "high"
+  },
+  {
+    "name": "Alpha Lion",
+    "file": "assets/brand/logos/alpha-lion.png",
+    "source": "https://www.alphalion.com/cdn/shop/files/Alpha_Lion_Logo_Hi_Res_3.webp",
+    "confidence": "high"
+  },
+  {
+    "name": "The Sports Edit",
+    "file": "assets/brand/logos/the-sports-edit.svg",
+    "source": "https://thesportsedit.com/ (inline header SVG)",
+    "confidence": "high"
+  },
+  {
+    "name": "SNOW",
+    "file": "assets/brand/logos/snow.svg",
+    "source": "https://www.trysnow.com/cdn/shop/t/401/assets/logo.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "Pure Genius",
+    "file": "assets/brand/logos/pure-genius.svg",
+    "source": "/Volumes/SANDISK SSD/Clientes/PG/PG Pure Genius/ai-logo_all_blue-wordmark-transparent-2026-06-02.ai (converted with pdftocairo)",
+    "confidence": "high"
+  },
+  {
+    "name": "Finding Ferdinand",
+    "file": "assets/brand/logos/finding-ferdinand.svg",
+    "source": "https://www.findingferdinand.com/ (inline header SVG wordmark)",
+    "confidence": "high"
+  },
+  {
+    "name": "Songer",
+    "file": "assets/brand/logos/songer.svg",
+    "source": "https://songer.co/ (inline header SVG)",
+    "confidence": "high"
+  },
+  {
+    "name": "Golden Hour Hemp",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Cheers",
+    "file": "assets/brand/logos/cheers.svg",
+    "source": "https://cheershealth.com/cdn/shop/files/cheers-logo-blurple.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "GelMoment",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "CNE",
+    "file": "assets/brand/logos/cne.svg",
+    "source": "https://www.theex.com/wp-content/themes/cne/dist/images/svg/logos/logo-cne.svg (lettering path only; colour blobs removed)",
+    "confidence": "medium"
+  },
+  {
+    "name": "Doctronic",
+    "file": "assets/brand/logos/doctronic.svg",
+    "source": "https://www.doctronic.ai/logos/wordmark.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "IDUNA",
+    "file": "assets/brand/logos/iduna.svg",
+    "source": "/Users/luismorenorodriguez/Desktop/portfolio-repo/assets/brand/idunna-wordmark.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "il'argento",
+    "file": "assets/brand/logos/il-argento.png",
+    "source": "https://www.ilargento.com/cdn/shop/files/LOGO-ILARGENTO-since-1990-01_86a40cb7-ce16-473f-b5e0-584cd7b50dfc.png",
+    "confidence": "high"
+  },
+  {
+    "name": "Polar Monkeys",
+    "file": "assets/brand/logos/polar-monkeys.svg",
+    "source": "https://polarmonkeys.com/cdn/shop/files/polar-monkeys-logo-black.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "Café Café",
+    "file": "assets/brand/logos/cafe-cafe.svg",
+    "source": "/Volumes/SANDISK SSD/Clientes/cafe cafe/Recurso 3.svg",
+    "confidence": "medium"
+  },
+  {
+    "name": "Manara",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Trace AI",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Orbitoshift",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Avenue",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Wyne",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "NOLE",
+    "file": "assets/brand/logos/nole.png",
+    "source": "https://nolecare.com/cdn/shop/files/NOLE-01.png",
+    "confidence": "high"
+  },
+  {
+    "name": "Carevio",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Villa Stari Mlin",
+    "file": "assets/brand/logos/villa-stari-mlin.png",
+    "source": "https://images.squarespace-cdn.com/content/v1/62a716733b2f670eda0f4a71/f10414c1-87c2-4af9-87ec-adc3805a50bf/PNG_Villa+Primary+logo_dk+green.png (villastarimlin.com)",
+    "confidence": "medium"
+  },
+  {
+    "name": "Morelia Gourmet Paletas",
+    "file": "assets/brand/logos/morelia-gourmet-paletas.png",
+    "source": "https://www.paletasmorelia.com/wp-content/uploads/2019/09/logo-morelia-type.png",
+    "confidence": "medium"
+  },
+  {
+    "name": "Adapt Cafe",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "easynerdy",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "The Blaze BZ3",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Pro Performance MD",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Ananda Beauty Spot",
+    "file": "assets/brand/logos/ananda-beauty-spot.svg",
+    "source": "/Users/luismorenorodriguez/Desktop/Ananda/Vectores (SVG)/logo vectores.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "Cosmédica",
+    "file": null,
+    "source": null,
+    "confidence": null
+  },
+  {
+    "name": "Dra. Nancy Valdés",
+    "file": "assets/brand/logos/dra-nancy-valdes.svg",
+    "source": "/Users/luismorenorodriguez/Desktop/portfolio-repo/assets/brand/nancy-lockup.svg",
+    "confidence": "high"
+  },
+  {
+    "name": "CompressionSale",
+    "file": null,
+    "source": null,
+    "confidence": null
+  }
+]

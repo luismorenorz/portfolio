@@ -1,18 +1,24 @@
 /* =========================================================================
-   Case study renderer. Reads ?story=<id> and builds the long-form page from
-   data/stories.js, using assets that already exist in the portfolio.
+   Case study renderer. Reads ?story=<id>, builds the page from
+   data/stories.js, then drives it from the scroll position:
+   the cover drifts and darkens, the opening line and the quote light up word
+   by word, full-bleed pictures open as they arrive, pairs and trios move at
+   different speeds, and "strip" feeds slide sideways while the page holds.
    ========================================================================= */
 
 (function () {
   "use strict";
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function fullSrc(k) { return "assets/full/" + k + ".webp"; }
+  function thumbSrc(k) { return "assets/thumb/" + k + ".webp"; }
   function posterSrc(k) { return "assets/poster/" + k + ".webp"; }
   function videoSrc(k) { return "assets/video/" + k + ".mp4"; }
-  function dims(k) { return IMAGES[k] || null; }
+  function dims(k) { return (typeof IMAGES !== "undefined" && IMAGES[k]) || null; }
   function vmeta(k) { return (typeof VIDEOS !== "undefined" && VIDEOS[k]) || null; }
+  function ratio(k) { var d = dims(k); return d ? d[3] / d[2] : 1; }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -21,21 +27,26 @@
     return n;
   }
 
-  function figure(key, alt, eager) {
-    var fig = el("figure", "case-figure");
-    var img = el("img");
-    img.src = fullSrc(key);
+  function img(key, alt, eager) {
+    var i = el("img");
+    i.src = fullSrc(key);
     var d = dims(key);
-    if (d) { img.width = d[2]; img.height = d[3]; }
-    img.alt = alt || "";
-    img.loading = eager ? "eager" : "lazy";
-    img.decoding = "async";
-    fig.appendChild(img);
-    return fig;
+    if (d) { i.width = d[2]; i.height = d[3]; }
+    i.alt = alt || "";
+    i.loading = eager ? "eager" : "lazy";
+    i.decoding = "async";
+    return i;
+  }
+
+  function figure(key, alt) {
+    var f = el("figure");
+    if (ratio(key) > 2) f.className = "is-long";      // shelf blades and full web pages
+    f.appendChild(img(key, alt));
+    return f;
   }
 
   function videoFig(key, alt) {
-    var fig = el("figure", "case-figure");
+    var f = el("figure");
     var v = el("video");
     v.src = videoSrc(key);
     v.poster = posterSrc(key);
@@ -43,158 +54,702 @@
     var m = vmeta(key);
     if (m) { v.width = m.w; v.height = m.h; }
     v.setAttribute("aria-label", alt || "");
-    // never let two clips play at once
-    v.addEventListener("play", function () {
-      Array.prototype.forEach.call(document.querySelectorAll("video"), function (o) {
-        if (o !== v) o.pause();
-      });
+    v.addEventListener("play", function () {      // never two clips at once
+      Array.prototype.forEach.call(document.querySelectorAll("video"), function (o) { if (o !== v) o.pause(); });
     });
-    fig.appendChild(v);
-    return fig;
+    f.appendChild(v);
+    return f;
   }
 
-  function caption(text, parent) {
-    if (!text) return;
-    parent.appendChild(el("p", "case-cap", text));
+  /* the burn from the home page: a multiply tint over the photo, then the flame */
+  function burnCanvases() {
+    var frag = document.createDocumentFragment();
+    ["burn burn-tint", "burn burn-core"].forEach(function (c) {
+      var cv = el("canvas", c); cv.setAttribute("aria-hidden", "true"); frag.appendChild(cv);
+    });
+    return frag;
   }
 
+  /* titles rise word by word from behind a mask */
+  function maskWords(node, text) {
+    text.split(/\s+/).forEach(function (w, i) {
+      if (i) node.appendChild(document.createTextNode(" "));
+      var o = el("span", "mw"), n = el("span", null, w);
+      n.style.transitionDelay = (i * 0.06).toFixed(2) + "s";
+      o.appendChild(n); node.appendChild(o);
+    });
+    return node;
+  }
+
+  /* short clips inside a pair play like a photograph that moves */
+  function loopFig(key, alt) {
+    var f = videoFig(key, alt), v = f.querySelector("video");
+    v.controls = false; v.muted = true; v.loop = true; v.preload = "metadata";
+    if (!reduce) v.autoplay = true;
+    return f;
+  }
+
+  /* one span per word, so the scroll can light them in order */
+  function words(node, text) {
+    text.split(/\s+/).forEach(function (w, i) {
+      if (i) node.appendChild(document.createTextNode(" "));
+      node.appendChild(el("span", "w", w));
+    });
+    node.classList.add("lit-words");
+    return node;
+  }
+
+  /* a post shown as a post: the account above it, the actions below, nothing else */
+  var IG_ICONS = {
+    more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+    like: '<path d="M12 20.3s-7.6-4.7-7.6-10.4a4.3 4.3 0 0 1 7.6-2.8 4.3 4.3 0 0 1 7.6 2.8c0 5.7-7.6 10.4-7.6 10.4z"/>',
+    comment: '<path d="M20.4 16.6A8.6 8.6 0 1 0 17 19.9l4.1 1.2z"/>',
+    share: '<path d="M21.3 3.2 2.9 9.9l7.4 3.4zm0 0-7.5 17.9-3.5-7.8"/>',
+    save: '<path d="M18.4 20.8 12 15.4l-6.4 5.4V3.6h12.8z"/>'
+  };
+  function igIcon(name, cls) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("class", "ig-i" + (cls ? " " + cls : ""));
+    s.innerHTML = IG_ICONS[name];
+    return s;
+  }
+  /* a perpetual row: the pictures twice over, so the -50% loop has no seam */
+  function marquee(srcs, cls) {
+    var m = el("div", "mq " + cls), t = el("div", "mq-track");
+    for (var pass = 0; pass < 2; pass++) srcs.forEach(function (src) {
+      var i = el("img"); i.src = src; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+      if (pass) i.setAttribute("aria-hidden", "true");
+      t.appendChild(i);
+    });
+    m.appendChild(t);
+    return m;
+  }
+
+  function igPost(key, alt, acct) {
+    var f = el("figure", "ig-post");
+    var head = el("div", "ig-head");
+    var av = el("img", "ig-av");
+    av.src = "assets/thumb/" + acct.avatar + ".webp"; av.alt = ""; av.width = av.height = 32;
+    head.appendChild(av);
+    head.appendChild(el("span", "ig-user", acct.handle));
+    head.appendChild(igIcon("more", "ig-more"));
+    f.appendChild(head);
+    var media = el("div", "ig-media");
+    media.appendChild(img(key, alt, true));
+    f.appendChild(media);
+    var act = el("div", "ig-act");
+    ["like", "comment", "share"].forEach(function (n) { act.appendChild(igIcon(n)); });
+    act.appendChild(igIcon("save", "ig-save"));
+    f.appendChild(act);
+    return f;
+  }
+
+  function cap(text, parent) { if (text) parent.appendChild(el("p", "mono cap", text)); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ------------------------------------------------------------- render */
   function render(story) {
     var root = $(".case");
-    document.title = story.client + " — " + story.title + " — " + SITE.name;
-    var meta = document.querySelector('meta[name="description"]');
+    document.title = story.client + ", " + story.title + " | " + SITE.name;
+    var meta = $('meta[name="description"]');
     if (meta) meta.setAttribute("content", story.line);
 
-    /* 1. hero */
-    var hero = el("header", "case-hero");
-    var bg = el("div", "case-hero-bg");
-    var bgImg = el("img");
-    bgImg.src = fullSrc(story.cover.image);
-    bgImg.alt = ""; bgImg.decoding = "async"; bgImg.fetchPriority = "high";
-    bg.appendChild(bgImg);
+    /* cover */
+    var hero = el("header", "hero");
+    var bg = el("div", "hero-bg");
+    var cover = img(story.cover.image, "", true);
+    cover.fetchPriority = "high";
+    bg.style.setProperty("--cover", "url(" + fullSrc(story.cover.image) + ")");
+    bg.appendChild(cover);
     hero.appendChild(bg);
+    hero.appendChild(el("div", "hero-shade"));
+    hero.appendChild(burnCanvases());
 
-    var hi = el("div", "case-hero-inner");
-    var eyebrow = el("p", "case-eyebrow");
-    eyebrow.appendChild(el("span", "num", "System " + story.number));
-    eyebrow.appendChild(el("span", null, story.disciplines.join(", ")));
-    eyebrow.appendChild(el("span", null, story.year));
-    hi.appendChild(eyebrow);
+    var copy = el("div", "hero-copy");
+    var h1 = el("h1", "hero-title");
+    story.client.split(" ").forEach(function (w, i) {
+      if (i) h1.appendChild(document.createTextNode(" "));
+      var outer = el("span", "hw");
+      var inner = el("span", null, w);
+      inner.style.transitionDelay = (0.08 + i * 0.07) + "s";
+      outer.appendChild(inner);
+      h1.appendChild(outer);
+    });
+    copy.appendChild(h1);
+    copy.appendChild(el("p", "hero-sub", story.title));
+    hero.appendChild(copy);
 
-    var h1 = el("h1", "case-title");
-    h1.appendChild(document.createTextNode(story.client));
-    h1.appendChild(el("span", "name", story.title));
-    hi.appendChild(h1);
-    hi.appendChild(el("p", "case-line", story.line));
-    hero.appendChild(hi);
+    var hm = el("div", "hero-meta mono");
+    hm.appendChild(el("p", null, story.disciplines.join(" / ")));
+    var cue = el("p", "hero-cue");
+    cue.appendChild(el("span", null, "Scroll"));
+    cue.appendChild(el("i"));
+    hm.appendChild(cue);
+    hm.appendChild(el("p", null, story.year));
+    hero.appendChild(hm);
     root.appendChild(hero);
 
-    /* 2. client, year, role, deliverables */
-    var facts = el("dl", "case-facts");
+    /* the opening line, then the facts */
+    var intro = el("section", "intro");
+    intro.appendChild(words(el("p", "intro-line"), story.line));
+    root.appendChild(intro);
+
+    var facts = el("dl", "facts");
     [["Client", story.client], ["Year", story.year], ["Role", story.role]].forEach(function (pair) {
       var d = el("div");
-      d.appendChild(el("dt", null, pair[0]));
+      d.appendChild(el("dt", "mono", pair[0]));
       d.appendChild(el("dd", null, pair[1]));
       facts.appendChild(d);
     });
     var dv = el("div");
-    dv.appendChild(el("dt", null, "Deliverables"));
-    var dd = el("dd");
-    var ul = el("ul");
+    dv.appendChild(el("dt", "mono", "Deliverables"));
+    var dd = el("dd"), ul = el("ul");
     story.deliverables.forEach(function (x) { ul.appendChild(el("li", null, x)); });
     dd.appendChild(ul); dv.appendChild(dd); facts.appendChild(dv);
     root.appendChild(facts);
 
-    /* 3+. the sections, in order */
+    /* chapters */
     story.sections.forEach(function (sec) {
-      var alt = story.client + ", " + story.title;
+      var alt = sec.caption || (story.client + ", " + story.title);
+      var s = null;
 
       if (sec.kind === "text") {
-        var s = el("section", "case-sec is-text");
-        s.appendChild(el("h2", null, sec.title));
-        s.appendChild(el("p", "body", sec.body));
-        root.appendChild(s);
+        s = el("section", "sec sec-text rise");
+        s.appendChild(maskWords(el("h2"), sec.title));
+        s.appendChild(el("p", null, sec.body));
 
       } else if (sec.kind === "quote") {
-        root.appendChild(el("blockquote", "case-quote", sec.text));
+        s = el("section", "sec-quote");
+        s.appendChild(words(el("blockquote", "quote"), sec.text));
+        if (sec.boards) s.appendChild(marquee(sec.boards.map(function (k) { return "assets/full/" + k + ".webp"; }), "mq-boards to-right"));
 
       } else if (sec.kind === "full") {
-        var f = el("section", "case-sec case-full");
-        f.appendChild(figure(sec.image, alt));
-        caption(sec.caption, f);
-        root.appendChild(f);
+        var tall = sec.image && ratio(sec.image) > 1.6;
+        s = el("section", "sec sec-full" + (tall ? " is-tall" : "") + (sec.size ? " is-" + sec.size : ""));
+        var f = sec.video ? videoFig(sec.video, alt) : el("figure");
+        if (sec.image) {
+          f.appendChild(img(sec.image, alt));
+          if (!tall) f.setAttribute("data-open", "");
+        }
+        s.appendChild(f);
+        if (sec.caption && sec.image && !tall) {
+          var gc = el("p", "glass-cap", sec.caption);
+          gc.setAttribute("aria-hidden", "true");          // the alt already says it
+          f.appendChild(gc);
+        } else cap(sec.caption, s);
 
       } else if (sec.kind === "duo" || sec.kind === "trio") {
-        var g = el("section", "case-sec " + (sec.kind === "duo" ? "case-duo" : "case-trio"));
+        s = el("section", "sec sec-" + sec.kind);
         var row = el("div", "row");
-        sec.images.forEach(function (k) { row.appendChild(figure(k, alt)); });
-        g.appendChild(row);
-        caption(sec.caption, g);
-        root.appendChild(g);
+        sec.images.forEach(function (k, i) {
+          var vm = vmeta(k);
+          if (vm && vm.h > vm.w) s.classList.add("has-portrait");
+          var fg = vm ? loopFig(k, alt) : figure(k, alt);
+          fg.classList.add("blur-in");
+          fg.setAttribute("data-speed", [0.04, -0.06, 0.02][i]);
+          row.appendChild(fg);
+        });
+        s.appendChild(row);
+        cap(sec.caption, s);
 
       } else if (sec.kind === "aside") {
-        var a = el("section", "case-sec case-aside");
-        a.appendChild(figure(sec.image, alt));
+        s = el("section", "sec sec-aside rise");
+        var af = figure(sec.image, sec.title); af.classList.add("blur-in");
+        s.appendChild(af);
         var box = el("div");
-        box.appendChild(el("h3", null, sec.title));
+        box.appendChild(maskWords(el("h3"), sec.title));
         box.appendChild(el("p", null, sec.body));
-        a.appendChild(box);
-        root.appendChild(a);
+        s.appendChild(box);
 
       } else if (sec.kind === "reel") {
-        var r = el("section", "case-sec case-reel");
-        var inner = el("div", "inner");
-        var rrow = el("div", "row");
-        sec.videos.forEach(function (k) { rrow.appendChild(videoFig(k, alt)); });
-        inner.appendChild(rrow);
-        caption(sec.caption, inner);
-        r.appendChild(inner);
-        root.appendChild(r);
+        s = el("section", "sec sec-reel");
+        var rr = el("div", "row");
+        if (sec.phone) s.classList.add("is-phones");
+        sec.videos.forEach(function (k, i) {
+          var vf = videoFig(k, alt);
+          if (sec.phone) { vf.classList.add("phone", "blur-in"); vf.setAttribute("data-speed", [0.05, -0.07, 0.03][i % 3]); }
+          rr.appendChild(vf);
+        });
+        s.appendChild(rr);
+        cap(sec.caption, s);
+
+      } else if (sec.kind === "cast") {
+        /* the characters' turnarounds on repeat: the owner drifts right, the outlet left */
+        s = el("section", "sec-cast");
+        s.setAttribute("aria-label", "The two characters, front, three-quarter, side and back");
+        sec.rows.forEach(function (k, i) {
+          var src = "assets/full/" + k + ".webp";
+          s.appendChild(marquee([src, src, src, src], "mq-cast mq-cast-" + (i + 1) + (i % 2 ? "" : " to-right")));
+        });
+
+      } else if (sec.kind === "flight") {
+        /* posts fly at the camera from a point behind the words */
+        s = el("section", "sec sec-flight" + (reduce ? " is-static" : ""));
+        var stage = el("div", "fl-stage");
+        var ws = el("p", "fl-words");
+        sec.words.forEach(function (w) { ws.appendChild(el("span", null, w)); });
+        stage.appendChild(ws);
+        if (sec.tag) stage.appendChild(el("p", "mono fl-tag", sec.tag));
+        var sizes = [1, .78, 1.22, .9, 1.1, .72, 1.3, .86];
+        sec.images.forEach(function (k, i) {
+          var pf;
+          if (sec.ig) {
+            var acct = sec.ig.filter(function (a) { return k.indexOf(a.prefix) === 0; })[0] || sec.ig[0];
+            pf = igPost(k, alt, acct);
+          } else {
+            pf = el("figure", "fl-plain");
+            var pi = el("img"); pi.src = thumbSrc(k); pi.alt = alt; pi.loading = "lazy"; pi.decoding = "async";
+            var dd = dims(k); if (dd) { pi.width = dd[0]; pi.height = dd[1]; }
+            pf.appendChild(pi);
+          }
+          pf.classList.add("fl-post");
+          var a = i * 2.39996;                              // golden angle: no two leave the same way
+          pf._dx = Math.cos(a); pf._dy = Math.sin(a) * .8;
+          pf.style.setProperty("--k", sizes[i % sizes.length]);
+          stage.appendChild(pf);
+        });
+        s.appendChild(stage);
+        cap(sec.caption, s);
+
+      } else if (sec.kind === "brandfilm") {
+        /* the logos played like a brand film: wipe, triptych, lockup under a selection box,
+           the second name, the palette stacking, then a wall of wordmarks */
+        s = el("section", "sec-bf" + (reduce ? " is-static" : ""));
+        var bst = el("div", "bf-stage");
+        var M = sec.marks;
+        function mark(m, color, cls) {
+          var sp = el("span", "bf-mark" + (cls ? " " + cls : ""));
+          sp.style.setProperty("--src", "url(assets/brand/" + m.file + ")");
+          sp.style.setProperty("--ar", m.ar);
+          sp.style.backgroundColor = color;
+          sp.setAttribute("role", "img"); sp.setAttribute("aria-label", m.label);
+          return sp;
+        }
+        function layer(cls, bg) { var l = el("div", "bf-l " + cls); if (bg) l.style.background = bg; bst.appendChild(l); return l; }
+        function selBox(child, label) {
+          var b = el("div", "bf-sel");
+          b.appendChild(child);
+          ["tl", "tr", "bl", "br"].forEach(function (c) { b.appendChild(el("i", "bf-h bf-" + c)); });
+          b.appendChild(el("span", "mono bf-tag", label));
+          return b;
+        }
+        var C = sec.colors;
+        layer("bf-wipe", C.violet);
+        var tri = layer("bf-tri");
+        [[C.violet, C.blush], [C.blush, C.terracotta], [C.violet, C.blush]].forEach(function (c) {
+          var col = el("div", "bf-col"); col.style.background = c[0];
+          col.appendChild(mark(M.symbol, c[1], "bf-sym"));
+          tri.appendChild(col);
+        });
+        var lk = layer("bf-lock", C.blush);
+        lk.appendChild(mark(M.symbol, C.terracotta, "bf-sym bf-ghost"));
+        lk.appendChild(selBox(mark(M.lockup, C.violet, "bf-big"), M.lockup.file + " · " + M.lockup.size));
+        var wd = layer("bf-word", C.violet);
+        wd.appendChild(mark(M.wordmark, C.blush, "bf-big"));
+        var idl = layer("bf-second", C.sage);
+        idl.appendChild(selBox(mark(M.second, C.ink, "bf-big"), M.second.file + " · " + M.second.size));
+        var pal = layer("bf-pal", C.ink);
+        sec.palette.forEach(function (c) {
+          var row = el("div", "bf-row"); row.style.background = c.hex; row.style.color = c.ink;
+          row.appendChild(el("span", "bf-name", c.name));
+          row.appendChild(el("span", "mono", c.hex.replace("#", "") + " · " + c.use));
+          pal.appendChild(row);
+        });
+        var wall = layer("bf-wall", C.deep);
+        var wi = el("div", "bf-wall-in");
+        for (var r = 0; r < 11; r++) {
+          var wr = el("div", "bf-wrow");
+          for (var c2 = 0; c2 < 9; c2++) wr.appendChild(mark(r % 2 ? M.wordmark : M.pattern, r % 2 ? C.lavender : C.blush, "bf-tile"));
+          wi.appendChild(wr);
+        }
+        wall.appendChild(wi);
+        layer("bf-out"); /* fades the wall into the page so the sticky stage never leaves on a hard edge */
+        var chrome = el("div", "bf-chrome mono");
+        chrome.appendChild(el("span", null, sec.label));
+        chrome.appendChild(el("span", "bf-step", "01 / 06"));
+        bst.appendChild(chrome);
+        s.appendChild(bst);
+        cap(sec.caption, s);
+
+      } else if (sec.kind === "finale") {
+        /* the last picture burns down to the page black: the case is over */
+        s = el("section", "sec-finale");
+        var fst = el("div", "fin-stage");
+        var ff = el("figure"); ff.appendChild(img(sec.image, alt)); fst.appendChild(ff);
+        fst.appendChild(burnCanvases());
+        if (sec.caption) fst.appendChild(el("p", "mono cap fin-cap", sec.caption));
+        var fe = el("div", "fin-end");
+        fe.appendChild(el("p", "mono", "End of case"));
+        fe.appendChild(el("p", "fin-name", story.client));
+        fst.appendChild(fe);
+        s.appendChild(fst);
+
+      } else if (sec.kind === "strip") {
+        s = el("section", "sec sec-strip");
+        var pin = el("div", "strip-pin");
+        var track = el("div", "strip-track");
+        if (sec.ig) track.classList.add("is-ig");
+        sec.images.forEach(function (k) {
+          var sf = sec.ig ? igPost(k, alt, sec.ig) : el("figure");
+          if (!sec.ig) sf.appendChild(img(k, alt, true));
+          track.appendChild(sf);
+        });
+        pin.appendChild(track);
+        var foot = el("div", "strip-foot");
+        foot.appendChild(el("span", "mono strip-count", "01 / " + pad2(sec.images.length)));
+        cap(sec.caption, foot);
+        pin.appendChild(foot);
+        s.appendChild(pin);
+
+      } else if (sec.kind === "wall") {
+        /* posts in columns that drift against each other as the page scrolls */
+        s = el("section", "sec sec-wall");
+        var cols = [0, 1, 2, 3].map(function (i) {
+          var c = el("div", "wall-col");
+          c.setAttribute("data-speed", [-0.1, 0.07, -0.05, 0.11][i]);
+          return c;
+        });
+        sec.images.forEach(function (k, i) { cols[i % 4].appendChild(igPost(k, alt, sec.ig)); });
+        var grid = el("div", "wall-grid");
+        cols.forEach(function (c) { grid.appendChild(c); });
+        s.appendChild(grid);
+        cap(sec.caption, s);
       }
+      if (s) root.appendChild(s);
     });
 
-    /* next project */
-    var nextStory = STORIES.filter(function (s) { return s.id === story.next; })[0];
-    var next = el("section", "case-next");
-    var ni = el("div", "case-next-inner");
+    /* next case study */
+    var nextStory = STORIES.filter(function (x) { return x.id === story.next; })[0];
     if (nextStory) {
-      var a2 = el("a");
-      a2.href = "case.html?story=" + nextStory.id;
-      a2.appendChild(el("p", "lbl", "Next production system"));
-      var nm = el("div", "nm");
-      nm.appendChild(document.createTextNode(nextStory.client));
-      nm.appendChild(el("span", null, nextStory.title));
-      a2.appendChild(nm);
-      ni.appendChild(a2);
+      var a = el("a", "next");
+      a.href = "case.html?story=" + nextStory.id;
+      a.appendChild(img(nextStory.cover.image, ""));
+      var card = el("span", "next-card");
+      card.appendChild(el("span", "mono", "Next case study"));
+      card.appendChild(el("strong", null, nextStory.client));
+      card.appendChild(el("span", null, nextStory.title));
+      a.appendChild(card);
+      root.appendChild(a);
     }
-    var back = el("a", "case-back", "← All work");
-    back.href = "index.html#archive";
-    ni.appendChild(back);
-    next.appendChild(ni);
-    root.appendChild(next);
   }
 
-  /* boot */
-  $(".wordmark-name").textContent = SITE.name;
-  $(".wordmark-role").textContent = SITE.role;
+  /* --------------------------------------------------------------- menu */
+  var lenis = null;
+
+  function menu(current) {
+    var m = $("#menu"), open = $("#menu-open"), list = $("#menu-cases");
+    STORIES.forEach(function (s) {
+      var li = el("li"), a = el("a");
+      a.href = "case.html?story=" + s.id;
+      if (s.id === current) a.setAttribute("aria-current", "page");
+      var t = el("img"); t.src = thumbSrc(s.cover.image); t.alt = ""; t.loading = "lazy";
+      var txt = el("div");
+      txt.appendChild(el("strong", null, s.client));
+      txt.appendChild(el("span", null, s.title));
+      a.appendChild(t); a.appendChild(txt);
+      li.appendChild(a); list.appendChild(li);
+    });
+
+    function set(on) {
+      m.classList.toggle("is-open", on);
+      if (on) m.removeAttribute("inert"); else m.setAttribute("inert", "");
+      open.setAttribute("aria-expanded", String(on));
+      if (lenis) { if (on) lenis.stop(); else lenis.start(); }
+      document.documentElement.style.overflow = on ? "hidden" : "";
+      if (on) setTimeout(function () { $(".menu-close").focus(); }, 60);
+      else open.focus();
+    }
+    open.addEventListener("click", function () { set(true); });
+    m.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.classList.contains("is-open")) set(false); });
+  }
+
+  /* ------------------------------------------------------------- motion */
+  function motion() {
+    var bar = $("#bar"), menuEl = $("#menu");
+    var heroBg = $(".hero-bg"), heroCopy = $(".hero-copy"), shade = $(".hero-shade");
+    var wordSets = [].slice.call(document.querySelectorAll(".lit-words"));
+    var opens = [].slice.call(document.querySelectorAll("[data-open]"));
+    var speeds = [].slice.call(document.querySelectorAll("[data-speed]"));
+    var strips = [].slice.call(document.querySelectorAll(".sec-strip"));
+    var films = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-bf"));
+    var flights = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-flight"));
+    var talls = [].slice.call(document.querySelectorAll(".sec-full.is-tall"));
+    var vh = innerHeight, vw = innerWidth, lastY = window.scrollY, ticking = false;
+    var pinStrips;
+
+    /* burns: hero out, finale out; each draws only while on screen */
+    var burns = [];
+    function mkBurn(box) {
+      if (!box || reduce || !window.createBurn) return null;
+      var b = null;
+      try { b = window.createBurn($(".burn-tint", box), $(".burn-core", box)); } catch (err) { b = null; }
+      if (!b) { box.classList.add("no-burn"); return null; }
+      b.box = box; b.p = 0; burns.push(b);
+      return b;
+    }
+    var heroEl = $(".hero"), heroBurn = mkBurn(heroEl);
+    if (!heroBurn && heroEl) heroEl.classList.add("no-burn");
+    var finale = $(".sec-finale"), finBurn = mkBurn(finale && $(".fin-stage", finale));
+    if (burns.length) (function loop(t) {
+      burns.forEach(function (b) {
+        var r = b.box.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) b.render(b.p, t / 1000, 0);
+      });
+      requestAnimationFrame(loop);
+    })(0);
+
+    /* rise: a plain reveal, once */
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    [].forEach.call(document.querySelectorAll(".rise, .blur-in"), function (n) { io.observe(n); });
+
+    function sizeStrips() {
+      pinStrips = !reduce && matchMedia("(min-width: 701px)").matches;
+      strips.forEach(function (s) {
+        var track = $(".strip-track", s);
+        s._dist = Math.max(0, track.scrollWidth - vw);
+        s.style.height = pinStrips ? (vh + s._dist) + "px" : "";
+        if (!pinStrips) track.style.transform = "";
+      });
+      /* full web pages: the window holds for as long as the page takes to scroll through */
+      talls.forEach(function (s) {
+        var f = $("figure", s), im = $("img", f);
+        s.classList.toggle("is-scroller", !reduce);
+        if (reduce) return;
+        s._dist = Math.max(0, im.offsetHeight - (f.clientHeight - 30));
+        s.style.height = (f.offsetHeight + s._dist * 0.6) + "px";
+      });
+    }
+
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+    function frame() {
+      ticking = false;
+      var y = window.scrollY;
+
+      /* bar: glass once the page is under it, away while reading down */
+      bar.classList.toggle("is-glass", y > 24);
+      if (y > vh * 0.9 && y > lastY + 2 && !menuEl.classList.contains("is-open")) bar.classList.add("is-away");
+      else if (y < lastY - 2 || y <= vh * 0.9) bar.classList.remove("is-away");
+      lastY = y;
+
+      if (reduce) return;
+
+      /* cover */
+      var p = clamp(y / vh);
+      heroBg.style.transform = "translate3d(0," + (p * 28) + "%,0)";
+      heroCopy.style.transform = "translate3d(0," + (p * -18) + "vh,0)";
+      heroCopy.style.opacity = String(1 - p * 1.4);
+      if (heroBurn) heroBurn.p = clamp(y / (vh * 1.1)) * 0.9;
+      else shade.style.opacity = String(p * 0.85);
+
+      /* words light between 88% and 38% of the screen */
+      wordSets.forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        var q = clamp((vh * 0.88 - r.top) / (vh * 0.5 + r.height * 0.5));
+        var ws = n._w || (n._w = n.querySelectorAll(".w"));
+        var lit = Math.round(q * ws.length);
+        for (var i = 0; i < ws.length; i++) ws[i].classList.toggle("on", i < lit);
+      });
+
+      /* full-bleed frames open, the picture drifts inside */
+      opens.forEach(function (f) {
+        var r = f.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > vh + 50) return;
+        var e = 1 - Math.pow(1 - clamp((vh - r.top) / (vh * 0.75)), 3);
+        f.style.clipPath = "inset(" + ((1 - e) * 9).toFixed(2) + "% " + ((1 - e) * 7).toFixed(2) + "% round 6px)";
+        var im = f._img || (f._img = f.querySelector("img"));
+        var c = (r.top + r.height / 2 - vh / 2) / vh;
+        im.style.transform = "translate3d(0," + (c * -7).toFixed(2) + "%,0) scale(1.12)";
+      });
+
+      /* pairs and trios at their own speeds */
+      speeds.forEach(function (f) {
+        var r = f.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var c = r.top + r.height / 2 - vh / 2;
+        f.style.transform = "translate3d(0," + (c * +f.getAttribute("data-speed")).toFixed(1) + "px,0)";
+      });
+
+      talls.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var f = s._fig || (s._fig = $("figure", s));
+        var q = clamp((vh * 0.09 - r.top) / Math.max(1, s.offsetHeight - f.offsetHeight));
+        var im = s._img || (s._img = $("img", f));
+        im.style.transform = "translate3d(0," + (-q * s._dist).toFixed(1) + "px,0)";
+      });
+
+      /* brand film: each beat snaps in fast, with motion blur while it moves */
+      films.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var L = s._L || (s._L = {
+          wipe: $(".bf-wipe", s), cols: s.querySelectorAll(".bf-col"), lock: $(".bf-lock", s), ghost: $(".bf-ghost", s),
+          sels: s.querySelectorAll(".bf-sel"), word: $(".bf-word", s), wordM: $(".bf-word .bf-mark", s),
+          second: $(".bf-second", s), secM: $(".bf-second .bf-mark", s), rows: s.querySelectorAll(".bf-row"),
+          pal: $(".bf-pal", s), wall: $(".bf-wall", s), wallIn: $(".bf-wall-in", s), wrows: s.querySelectorAll(".bf-wrow"),
+          step: $(".bf-step", s), out: $(".bf-out", s), chrome: $(".bf-chrome", s)
+        });
+        function k(a, b) { var t = clamp((q - a) / (b - a)); return 1 - Math.pow(1 - t, 4); }
+        function bl(e, px) { return e > 0 && e < 1 ? "blur(" + ((1 - e) * px).toFixed(1) + "px)" : "none"; }
+        var e = k(0, 0.05);
+        L.wipe.style.transform = "translate3d(0," + ((1 - e) * 100).toFixed(2) + "%,0)";
+        for (var i = 0; i < 3; i++) {
+          var ec = k(0.05 + i * 0.022, 0.12 + i * 0.022), dir = i === 1 ? 1 : -1;
+          L.cols[i].style.transform = "translate3d(0," + ((1 - ec) * 104 * dir).toFixed(2) + "%,0)";
+          L.cols[i].style.filter = bl(ec, 18);
+        }
+        var eo = k(0.2, 0.27);
+        L.lock.style.clipPath = "inset(0 " + ((1 - eo) * 33.34).toFixed(2) + "% 0 " + ((1 - eo) * 33.34).toFixed(2) + "%)";
+        L.lock.style.visibility = q < 0.2 ? "hidden" : "visible";
+        L.ghost.style.opacity = String(1 - k(0.26, 0.29));
+        var el1 = k(0.27, 0.31);
+        L.sels[0].firstChild.style.opacity = String(el1);
+        L.sels[0].firstChild.style.filter = bl(el1, 16);
+        L.sels[0].firstChild.style.transform = "translate3d(0," + ((1 - el1) * 30).toFixed(1) + "px,0)";
+        L.sels[0].classList.toggle("on", q > 0.315);
+        var ew = k(0.37, 0.41), ewm = k(0.39, 0.45);
+        L.word.style.clipPath = "inset(" + ((1 - ew) * 100).toFixed(2) + "% 0 0 0)";
+        L.wordM.style.transform = "translate3d(0," + ((1 - ewm) * 60).toFixed(1) + "%,0)";
+        L.wordM.style.filter = bl(ewm, 20);
+        var es = k(0.48, 0.52), esm = k(0.5, 0.55);
+        L.second.style.transform = "translate3d(" + ((1 - es) * 100).toFixed(2) + "%,0,0)";
+        L.secM.style.opacity = String(esm);
+        L.secM.style.filter = bl(esm, 16);
+        L.sels[1].classList.toggle("on", q > 0.555);
+        L.pal.style.visibility = q < 0.6 ? "hidden" : "visible";
+        for (var j = 0; j < L.rows.length; j++) {
+          var er = k(0.6 + j * 0.024, 0.635 + j * 0.024);
+          L.rows[j].style.transform = "translate3d(0," + ((1 - er) * 110).toFixed(1) + "%,0)";
+          L.rows[j].style.filter = bl(er, 12);
+        }
+        var ea = k(0.78, 0.81), ez = k(0.8, 0.97);
+        L.wall.style.clipPath = "inset(0 0 " + ((1 - ea) * 100).toFixed(2) + "% 0)";
+        L.wallIn.style.transform = "scale(" + (3.4 - ez * 2.4).toFixed(3) + ")";
+        for (var w = 0; w < L.wrows.length; w++) {
+          L.wrows[w].style.transform = "translate3d(" + ((w % 2 ? -1 : 1) * (q - 0.78) * 60).toFixed(2) + "%,0,0)";
+        }
+        var eout = k(0.86, 0.97);
+        L.out.style.opacity = String(eout);
+        L.wallIn.style.filter = bl(eout, 14);
+        L.chrome.style.opacity = String(1 - eout);
+        var stp = "0" + Math.max(1, [0.05, 0.2, 0.37, 0.48, 0.6, 0.78].filter(function (b) { return q >= b; }).length) + " / 06";
+        if (L.step.textContent !== stp) L.step.textContent = stp;
+      });
+
+      /* finale: hold the last picture, burn it, then say so */
+      if (finale) {
+        var fr = finale.getBoundingClientRect();
+        if (fr.bottom > 0 && fr.top < vh) {
+          var fq = clamp(-fr.top / Math.max(1, finale.offsetHeight - vh));
+          var fb = clamp((fq - 0.12) / 0.7);
+          if (finBurn) finBurn.p = fb * 0.98;
+          else { var fim = finale._im || (finale._im = $(".fin-stage img", finale)); fim.style.opacity = String(1 - fb); }
+          var fc = finale._c || (finale._c = $(".fin-cap", finale));
+          if (fc) fc.style.opacity = String(1 - clamp(fb * 2.5));
+          var fe2 = finale._e || (finale._e = $(".fin-end", finale));
+          fe2.style.opacity = String(clamp((fq - 0.72) / 0.18));
+          fe2.style.transform = "translate3d(0," + ((1 - clamp((fq - 0.72) / 0.22)) * 30).toFixed(1) + "px,0)";
+        }
+      }
+
+      /* flight: each post leaves the vanishing point, grows past the camera and is gone */
+      flights.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var ps = s._p || (s._p = [].slice.call(s.querySelectorAll(".fl-post")));
+        var wd = s._w || (s._w = s.querySelectorAll(".fl-words span"));
+        var L = 0.3, n = ps.length;
+        ps.forEach(function (p, i) {
+          var u = (q - (-0.18 + i / (n - 1) * (1 - L + 0.18))) / L;
+          if (u <= 0 || u >= 1) { if (p._on) { p.style.opacity = "0"; p._on = false; } return; }
+          p._on = true;
+          var e = u * u;
+          p.style.transform = "translate(-50%,-50%) translate3d(" + (p._dx * e * vw * 0.52).toFixed(1) + "px," + (p._dy * e * vh * 0.62).toFixed(1) + "px,0) scale(" + (0.06 + e * 1.2).toFixed(3) + ")";
+          p.style.opacity = String(Math.min(1, u * 5, (1 - u) / 0.12));
+          p.style.zIndex = String(10 + Math.round(u * 80));
+        });
+        var spread = (q * 16).toFixed(2);
+        wd[0].style.transform = "translate3d(-" + spread + "vw,0,0)";
+        wd[wd.length - 1].style.transform = "translate3d(" + spread + "vw,0,0)";
+      });
+
+      /* feeds slide sideways while the section is pinned */
+      if (pinStrips) strips.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s._dist));
+        $(".strip-track", s).style.transform = "translate3d(" + (-q * s._dist).toFixed(1) + "px,0,0)";
+        var figs = s._f || (s._f = s.querySelectorAll("figure"));
+        var label = pad2(1 + Math.round(q * (figs.length - 1))) + " / " + pad2(figs.length);
+        var cnt = s._c || (s._c = $(".strip-count", s));
+        if (cnt.textContent !== label) cnt.textContent = label;
+      });
+    }
+
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", function () { vh = innerHeight; vw = innerWidth; sizeStrips(); burns.forEach(function (b) { b.resize(); }); request(); });
+    /* strip widths depend on the pictures, so measure again as each arrives */
+    [].forEach.call(document.querySelectorAll(".strip-track img, .is-tall img"), function (i) {
+      i.addEventListener("load", function () { sizeStrips(); request(); });
+    });
+    /* when feeds are swiped by hand, the counter follows the swipe */
+    strips.forEach(function (s) {
+      var track = $(".strip-track", s), cnt = $(".strip-count", s), figs = s.querySelectorAll("figure");
+      track.addEventListener("scroll", function () {
+        var max = track.scrollWidth - track.clientWidth;
+        var q = max > 0 ? track.scrollLeft / max : 0;
+        cnt.textContent = pad2(1 + Math.round(q * (figs.length - 1))) + " / " + pad2(figs.length);
+      }, { passive: true });
+    });
+    sizeStrips();
+    frame();
+  }
+
+  /* --------------------------------------------------------------- boot */
   $(".foot-name").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
 
-  /* Case studies that used to live here. Their links are out in the world, and
-     the work is still in the archive, so point each one at its project. */
+  /* Case studies that used to live here. Their links are out in the world. */
   var RETIRED = { "rove": "rove-campaigns" };
 
   var id = new URLSearchParams(location.search).get("story");
   var story = STORIES.filter(function (s) { return s.id === id; })[0];
+
   if (story) {
     render(story);
+    if (window.Lenis && !reduce) {
+      lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+    menu(story.id);
+    motion();
+    var cover = $(".hero-bg img"), done = false;
+    var ready = function () {
+      if (done) return; done = true;
+      setTimeout(function () { $(".hero").classList.add("is-ready"); }, 30);   // not rAF: it stalls in background tabs
+    };
+    if (cover.complete) ready(); else { cover.addEventListener("load", ready); cover.addEventListener("error", ready); }
+    setTimeout(ready, 1800);           // never leave the title hidden behind a slow image
+    $("[data-top]").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(0); else scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
   } else if (RETIRED[id]) {
-    location.replace("index.html#" + RETIRED[id]);
-  } else if (typeof PROJECTS !== "undefined" &&
-             PROJECTS.some(function (p) { return p.id === id; })) {
-    /* A story that has been retired still has a live link out in the world.
-       The work itself is still in the archive, so send the reader there
-       instead of to a dead end. */
-    location.replace("index.html#" + id);
+    location.replace("work.html#" + RETIRED[id]);
+  } else if (typeof PROJECTS !== "undefined" && PROJECTS.some(function (p) { return p.id === id; })) {
+    location.replace("work.html#" + id);
   } else {
+    menu(null);
     $(".case-missing").hidden = false;
   }
 })();

@@ -3,46 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study — Luis Moreno</title>
-<meta name="description" content="A case study from the portfolio of Luis Moreno, graphic and digital designer.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f0f0d'/><text y='71' x='50' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='58' fill='%23f3f2f0'>M</text></svg>">
+<title>Case study, Luis Moreno</title>
+<meta name="description" content="A case study from the portfolio of Luis Moreno, production designer and graphic designer.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text y='71' x='50' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='58' fill='%23ff2e17'>M</text></svg>">
+<script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612011604">
-<link rel="stylesheet" href="case.css?v=202612011604">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="case.css?v=202612150230">
 </head>
-<body class="case-body">
+<body>
 
 <a class="skip" href="#case-main">Skip to the case study</a>
 
-<header class="masthead">
-  <a class="wordmark" href="index.html">
-    <span class="wordmark-name"></span>
-    <span class="wordmark-role"></span>
-  </a>
-  <nav class="site-nav">
-    <a class="nav-work" href="index.html#archive">Work</a>
-    <a href="index.html#systems"><span class="nav-long">Production </span>Systems</a>
-    <a href="index.html#capabilities">Capabilities</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
+<!-- The bar sits clear over the hero, then turns to frosted glass once the
+     page moves under it, so the name and the menu stay readable on any image. -->
+<header class="bar" id="bar">
+  <a class="bar-name" href="index.html">Luis Moreno</a>
+  <button class="bar-menu" id="menu-open" type="button" aria-expanded="false" aria-controls="menu">
+    <span>Menu</span><i aria-hidden="true"></i>
+  </button>
 </header>
+
+<!-- Menu: the page blurs and dims behind a glass panel. -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="menu-scrim" data-close></div>
+  <div class="menu-panel">
+    <div class="menu-top">
+      <span class="mono">Luis Moreno</span>
+      <button class="menu-close" type="button" data-close>Close</button>
+    </div>
+    <nav class="menu-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="menu-cases">
+      <p class="mono menu-lbl">Case studies</p>
+      <ul id="menu-cases"></ul>
+    </div>
+    <div class="menu-foot mono">
+      <a href="mailto:moreno.luisrz@gmail.com">moreno.luisrz@gmail.com</a>
+      <a href="https://www.linkedin.com/in/luismorenorz/">LinkedIn</a>
+    </div>
+  </div>
+</div>
 
 <main id="case-main">
   <article class="case"></article>
-  <p class="case-missing" hidden>That production system does not exist. <a href="index.html#systems">Back to the systems</a>.</p>
+  <p class="case-missing" hidden>That case study does not exist. <a href="work.html">See all the work</a>.</p>
 </main>
 
-<footer class="site-foot">
-  <p class="foot-name"></p>
-  <p class="foot-note">A static site. Anyone with the link can see the work.</p>
+<footer class="foot">
+  <p class="mono foot-name"></p>
+  <a class="mono" href="#case-main" data-top>Back to top</a>
 </footer>
 
-<script src="data/images.js?v=202612011604"></script>
-<script src="data/videos.js?v=202612011604"></script>
-<script src="data/projects.js?v=202612011604"></script>
-<script src="data/stories.js?v=202612011604"></script>
-<script src="case.js?v=202612011604"></script>
+<script src="data/images.js?v=202612150230"></script>
+<script src="data/videos.js?v=202612150230"></script>
+<script src="data/projects.js?v=202612150230"></script>
+<script src="data/stories.js?v=202612150230"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="v3/burn.js?v=202612150230"></script>
+<script src="case.js?v=202612150230"></script>
 </body>
 </html>

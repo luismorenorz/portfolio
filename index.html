@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="v2/assets/hero-fondo.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="v2/assets/hero-recorte.webp" fetchpriority="high">
-<link rel="stylesheet" href="v3/v3.css?v=202612011604">
+<link rel="preload" as="image" href="assets/hero-seq/d/000.webp" fetchpriority="high" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/hero-seq/m/000.webp" fetchpriority="high" media="(max-width: 760px)">
+<link rel="stylesheet" href="v3/v3.css?v=202612150230">
 </head>
 <body>
 
@@ -53,13 +53,22 @@
 
 <main>
 
-  <!-- 1. HERO: the photo, the name behind Luis, and the burn. Scrolling
-       burns the photograph down to the page black. -->
+  <!-- 1. HERO: one camera move cut into 121 stills (assets/hero-seq), scrubbed by
+       scroll on a canvas; then a zoom, and the burn down to the page black. -->
   <section class="hero-track" id="top">
     <div class="hero">
-      <img class="hero-bg" src="v2/assets/hero-fondo.jpg" alt="" width="1920" height="1117" fetchpriority="high" decoding="async">
-      <h1 class="hero-name"><span class="hn"><span class="hn-w">Luis</span></span> <span class="hn"><span class="hn-w">Moreno</span></span></h1>
-      <img class="hero-cut" src="v2/assets/hero-recorte.webp" alt="Luis Moreno lying on stacks of archive folders and papers." width="1920" height="1117" decoding="async">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/hero-seq/m/000.webp">
+        <img class="hero-bg" src="assets/hero-seq/d/000.webp" alt="A man in a black cowboy hat and white shirt with a ribbon tie, in front of a blurred red sun." width="1920" height="1080" fetchpriority="high" decoding="async">
+      </picture>
+      <canvas class="hero-seq" aria-hidden="true"></canvas>
+      <!-- small white name either side of his face; the roles change with the scroll -->
+      <h1 class="hero-name"><span class="hn hn-l"><span class="hn-w">luis</span></span> <span class="hn hn-r"><span class="hn-w">moreno</span></span></h1>
+      <p class="hero-idx mono" aria-hidden="true"><span class="hero-idx-n">01</span>/05</p>
+      <ul class="hero-roles" aria-label="What I do">
+        <li>production designer</li><li>creative director</li><li>art director</li><li>graphic designer</li><li>email marketing designer</li>
+      </ul>
+      <div class="hero-dark" aria-hidden="true"></div>
 
       <div class="hero-ui">
         <p class="hero-role">Production Designer<br>&amp; Graphic Designer</p>
@@ -126,9 +135,9 @@
         <span class="win-box"><span class="win-frame"><video class="win-media" src="assets/preview/generac-ai-film-01.mp4" poster="assets/poster/generac-ai-film-01.webp" muted loop playsinline preload="none" aria-label="Generac AI campaign film, silent preview."></video></span></span>
         <span class="win-cap"><span class="win-tags mono"><span class="tag tag-on">ai</span><span class="tag">motion</span><span class="tag">campaign film</span></span><span class="win-name">Generac</span><span class="win-what">AI-generated campaign film, 2026</span></span>
       </a>
-      <a class="win" href="case.html?story=greenhouse" style="--ar:3/4">
+      <a class="win" href="work.html#greenhouse-fridge" style="--ar:3/4">
         <span class="win-box"><span class="win-frame"><img class="win-media" src="assets/full/171-31.webp" srcset="assets/full/171-31.webp 1200w, v2/assets/171-31-2145.webp 2145w" sizes="(max-width: 760px) 50vw, 33vw" alt="A Greenhouse cooler wrap in a grocery store aisle." style="object-position:50% 55%" decoding="async"></span></span>
-        <span class="win-cap"><span class="win-tags mono"><span class="tag tag-on">retail</span><span class="tag">ads</span><span class="tag">case study</span></span><span class="win-name">Greenhouse</span><span class="win-what">Campaign ecosystem, 2025 to 2026</span></span>
+        <span class="win-cap"><span class="win-tags mono"><span class="tag tag-on">retail</span><span class="tag">ads</span><span class="tag">display</span></span><span class="win-name">Greenhouse</span><span class="win-what">Campaign ecosystem, 2025 to 2026</span></span>
       </a>
       <a class="win" href="work.html#gelmoment-packaging-video" style="--ar:9/16">
         <span class="win-box"><span class="win-frame"><video class="win-media" src="assets/preview/gelmoment-packaging-video-01.mp4" poster="assets/poster/gelmoment-packaging-video-01.webp" muted loop playsinline preload="none" aria-label="GelMoment packaging range animation, silent preview."></video></span></span>
@@ -155,7 +164,31 @@
         <span class="win-cap"><span class="win-tags mono"><span class="tag tag-on">email</span><span class="tag">campaign</span><span class="tag">food &amp; beverage</span></span><span class="win-name">Kauai Gourmet Nuts</span><span class="win-what">Holiday email campaigns, 2026</span></span>
       </a>
       </div>
+    </div>
+  </section>
 
+  <!-- 3a. CASES: the five case studies ride a wheel at the foot of the
+       screen. Scroll turns it, the card on top is the one named above;
+       further down they leave the wheel and line up as an index.
+       Cards are built from data/stories.js in v3/cases.js. -->
+  <section class="cases" id="cases" data-tone="white" aria-label="Case studies">
+    <div class="cases-stage">
+      <h2 class="cases-big">case <em>studies</em></h2>
+      <div class="cases-head">
+        <p class="cases-label mono">case studies<span class="cases-n"><span class="cases-i">01</span>/05</span></p>
+        <div class="cases-info" aria-live="polite">
+          <h3 class="cases-client"></h3>
+          <p class="cases-title"></p>
+          <p class="cases-meta mono"></p>
+        </div>
+      </div>
+      <p class="cases-end">start <em>here.</em></p>
+      <div class="cases-ring"></div>
+    </div>
+  </section>
+
+  <section class="types-sec" data-tone="white">
+    <div class="types-in">
       <!-- 3b. PICK A TYPE: the whole archive, one click per discipline -->
       <div class="pick" id="types">
         <div class="pick-head">
@@ -176,6 +209,23 @@
         </ul>
         <a class="pick-all" href="work.html"><span>All 98 projects</span><span class="ico ico-arrow" aria-hidden="true"></span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- 3b. RIDER: a light room between the black ones. The pointer, or the
+       scroll, paints the second look through the first; two lines of type
+       run behind him in opposite directions. -->
+  <section class="rider" data-tone="white" aria-label="Two looks: hover or scroll to reveal the second one">
+    <div class="rider-stage">
+      <div class="rider-rows" aria-hidden="true">
+        <p class="rider-row ghost"><span>production designer · art direction · production designer · art direction · </span><span>production designer · art direction · production designer · art direction · </span></p>
+        <p class="rider-row solid"><span>graphic designer · brand systems · graphic designer · brand systems · </span><span>graphic designer · brand systems · graphic designer · brand systems · </span></p>
+      </div>
+      <div class="rider-fig" data-front="assets/rider/front.webp" data-back="assets/rider/back.webp">
+        <img src="assets/rider/front.webp" alt="Luis in a black beanie and a brown sweater with two silver chains." width="1448" height="1086" loading="lazy" decoding="async">
+        <canvas class="rider-cv" aria-hidden="true"></canvas>
+      </div>
+      <p class="rider-hint mono"><i></i>move or scroll to suit up</p>
     </div>
   </section>
 
@@ -209,6 +259,15 @@
   <!-- 5. BRANDS & RESULTS: the numerals fill from the baseline up. The 45
        brands light up as they are read; a window opens beside the name under
        the pointer. -->
+  <!-- 4b. ROOM: the Dra. Nancy and Idunna posts hang on two walls, the camera
+       walks in, then they float around one line. Cards are built in v3/room.js. -->
+  <section class="room" data-tone="white" aria-label="Instagram posts I designed, floating in a room">
+    <div class="room-stage">
+      <div class="room-cam"></div>
+      <p class="room-bio">I make content too, so I design social for the person scrolling: posts that stop the thumb, and give a community a reason to stay.</p>
+    </div>
+  </section>
+
   <section class="brands" id="brands" data-tone="white">
     <h2 class="brands-title lines">Brands <em>&amp;</em> results</h2>
     <dl class="stats">
@@ -217,7 +276,12 @@
       <div class="stat"><dt class="mono">Brands</dt><dd><span class="num">45</span></dd></div>
       <div class="stat"><dt class="mono">Years in production</dt><dd><span class="num">13+</span></dd></div>
     </dl>
-    <p class="blist"><span class="b" data-img="assets/poster/zillow-product-motion-01.webp">Zillow</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/156-113.webp">Greenhouse</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-10.webp">Rove</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/18-2.webp">Ben Bridge Jeweler</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/sky18-rebrand-04.webp">Sky 18 Capital</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/equilibrio-gut1-01.webp">equilibri-o</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/vysen-summer-01.webp">Vysen</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/156-100.webp">Spartan</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/98-419.webp">Generac</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-19.webp">Organic India</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-23.webp">BBQGuys</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-20.webp">Capri Tools</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/242-187.webp">Wink</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/137-1475.webp">Alpha Lion</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-4.webp">The Sports Edit</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/snow-emails-01.webp">SNOW</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/puregenius-emails-01.webp">Pure Genius</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/ff-emails-01.webp">Finding Ferdinand</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/140-31.webp">Songer</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-16.webp">Golden Hour Hemp</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/179-30.webp">Cheers</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/poster/gelmoment-packaging-video-01.webp">GelMoment</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/poster/cne-deals-video-01.webp">CNE</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/137-618.webp">Doctronic</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-19.webp">IDUNA</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/argento-registry-01.webp">il&apos;argento</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/polar-monkeys-one-01.webp">Polar Monkeys</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-17-01.webp">Café Café</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-2.webp">Manara</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/213-33.webp">Trace AI</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/213-32.webp">Orbitoshift</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-5.webp">Avenue</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-3.webp">Wyne</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/9-3.webp">NOLE</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/244-1536.webp">Carevio</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-41.webp">Villa Stari Mlin</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/morelia-paletas-01.webp">Morelia Gourmet Paletas</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-4.webp">Adapt Cafe</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-42.webp">easynerdy</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/poster/blaze-product-video-01.webp">The Blaze BZ3</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/pro-performance-md-01.webp">Pro Performance MD</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/18-5.webp">Ananda Beauty Spot</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/18-10.webp">Cosmédica</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/3-25.webp">Dra. Nancy Valdés</span> <i aria-hidden="true">/</i> <span class="b" data-img="assets/thumb/2-12.webp">CompressionSale</span></p>
+    <!-- logos as white silhouettes in three rows that never stop, alternating direction; each row is written twice so the loop has no seam -->
+    <div class="blist logo-rows">
+      <div class="lrow"><div class="ltrack"><span class="bl"><img class="b-logo" style="--k:0.83" src="assets/brand/logos/zillow.svg" alt="Zillow"></span><span class="bl"><img class="b-logo" style="--k:1.39" src="assets/brand/logos/greenhouse.png" alt="Greenhouse"></span><span class="bl"><img class="b-logo" style="--k:0.87" src="assets/brand/logos/rove.png" alt="Rove"></span><span class="bl"><img class="b-logo" style="--k:0.84" src="assets/brand/logos/ben-bridge-jeweler.png" alt="Ben Bridge Jeweler"></span><span class="bl"><img class="b-logo" style="--k:1.07" src="assets/brand/logos/sky-18-capital.svg" alt="Sky 18 Capital"></span><span class="bl"><img class="b-logo" style="--k:0.96" src="assets/brand/logos/equilibri-o.svg" alt="equilibri-o"></span><span class="bl"><img class="b-logo" style="--k:0.62" src="assets/brand/logos/vysen.png" alt="Vysen"></span><span class="bl"><img class="b-logo" style="--k:0.85" src="assets/brand/logos/spartan.png" alt="Spartan"></span><span class="bl"><img class="b-logo" style="--k:0.85" src="assets/brand/logos/generac.svg" alt="Generac"></span><span class="bl"><img class="b-logo" style="--k:1.49" src="assets/brand/logos/organic-india.svg" alt="Organic India"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.83" src="assets/brand/logos/zillow.svg" data-alt="Zillow" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.39" src="assets/brand/logos/greenhouse.png" data-alt="Greenhouse" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.87" src="assets/brand/logos/rove.png" data-alt="Rove" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.84" src="assets/brand/logos/ben-bridge-jeweler.png" data-alt="Ben Bridge Jeweler" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.07" src="assets/brand/logos/sky-18-capital.svg" data-alt="Sky 18 Capital" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.96" src="assets/brand/logos/equilibri-o.svg" data-alt="equilibri-o" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.62" src="assets/brand/logos/vysen.png" data-alt="Vysen" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.85" src="assets/brand/logos/spartan.png" data-alt="Spartan" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.85" src="assets/brand/logos/generac.svg" data-alt="Generac" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.49" src="assets/brand/logos/organic-india.svg" data-alt="Organic India" loading="lazy"></span></div></div>
+      <div class="lrow"><div class="ltrack"><span class="bl"><img class="b-logo" style="--k:0.99" src="assets/brand/logos/capri-tools.png" alt="Capri Tools"></span><span class="bl"><img class="b-logo" style="--k:0.83" src="assets/brand/logos/wink.png" alt="Wink"></span><span class="bl"><img class="b-logo" style="--k:0.91" src="assets/brand/logos/alpha-lion.png" alt="Alpha Lion"></span><span class="bl"><img class="b-logo" style="--k:0.62" src="assets/brand/logos/the-sports-edit.svg" alt="The Sports Edit"></span><span class="bl"><img class="b-logo" style="--k:0.93" src="assets/brand/logos/snow.svg" alt="SNOW"></span><span class="bl"><img class="b-logo" style="--k:1.23" src="assets/brand/logos/pure-genius.svg" alt="Pure Genius"></span><span class="bl"><img class="b-logo" style="--k:0.62" src="assets/brand/logos/finding-ferdinand.svg" alt="Finding Ferdinand"></span><span class="bl"><img class="b-logo" style="--k:0.68" src="assets/brand/logos/songer.svg" alt="Songer"></span><span class="bl"><img class="b-logo" style="--k:0.67" src="assets/brand/logos/cheers.svg" alt="Cheers"></span><span class="bl"><img class="b-logo" style="--k:1.15" src="assets/brand/logos/cne.svg" alt="CNE"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.99" src="assets/brand/logos/capri-tools.png" data-alt="Capri Tools" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.83" src="assets/brand/logos/wink.png" data-alt="Wink" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.91" src="assets/brand/logos/alpha-lion.png" data-alt="Alpha Lion" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.62" src="assets/brand/logos/the-sports-edit.svg" data-alt="The Sports Edit" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.93" src="assets/brand/logos/snow.svg" data-alt="SNOW" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.23" src="assets/brand/logos/pure-genius.svg" data-alt="Pure Genius" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.62" src="assets/brand/logos/finding-ferdinand.svg" data-alt="Finding Ferdinand" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.68" src="assets/brand/logos/songer.svg" data-alt="Songer" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.67" src="assets/brand/logos/cheers.svg" data-alt="Cheers" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.15" src="assets/brand/logos/cne.svg" data-alt="CNE" loading="lazy"></span></div></div>
+      <div class="lrow"><div class="ltrack"><span class="bl"><img class="b-logo" style="--k:0.78" src="assets/brand/logos/doctronic.svg" alt="Doctronic"></span><span class="bl"><img class="b-logo" style="--k:0.95" src="assets/brand/logos/iduna.svg" alt="IDUNA"></span><span class="bl"><img class="b-logo" style="--k:0.92" src="assets/brand/logos/il-argento.png" alt="il&apos;argento"></span><span class="bl"><img class="b-logo" style="--k:1.00" src="assets/brand/logos/polar-monkeys.svg" alt="Polar Monkeys"></span><span class="bl"><img class="b-logo" style="--k:1.04" src="assets/brand/logos/cafe-cafe.svg" alt="Café Café"></span><span class="bl"><img class="b-logo" style="--k:0.99" src="assets/brand/logos/nole.png" alt="NOLE"></span><span class="bl"><img class="b-logo" style="--k:0.80" src="assets/brand/logos/villa-stari-mlin.png" alt="Villa Stari Mlin"></span><span class="bl"><img class="b-logo" style="--k:0.85" src="assets/brand/logos/morelia-gourmet-paletas.png" alt="Morelia Gourmet Paletas"></span><span class="bl"><img class="b-logo" style="--k:1.74" src="assets/brand/logos/ananda-beauty-spot.svg" alt="Ananda Beauty Spot"></span><span class="bl"><img class="b-logo" style="--k:0.96" src="assets/brand/logos/dra-nancy-valdes.svg" alt="Dra. Nancy Valdés"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.78" src="assets/brand/logos/doctronic.svg" data-alt="Doctronic" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.95" src="assets/brand/logos/iduna.svg" data-alt="IDUNA" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.92" src="assets/brand/logos/il-argento.png" data-alt="il&apos;argento" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.00" src="assets/brand/logos/polar-monkeys.svg" data-alt="Polar Monkeys" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.04" src="assets/brand/logos/cafe-cafe.svg" data-alt="Café Café" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.99" src="assets/brand/logos/nole.png" data-alt="NOLE" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.80" src="assets/brand/logos/villa-stari-mlin.png" data-alt="Villa Stari Mlin" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.85" src="assets/brand/logos/morelia-gourmet-paletas.png" data-alt="Morelia Gourmet Paletas" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:1.74" src="assets/brand/logos/ananda-beauty-spot.svg" data-alt="Ananda Beauty Spot" loading="lazy"></span><span class="bl" aria-hidden="true"><img alt="" class="b-logo" style="--k:0.96" src="assets/brand/logos/dra-nancy-valdes.svg" data-alt="Dra. Nancy Valdés" loading="lazy"></span></div></div>
+    </div>
   </section>
 
   <!-- 6. EXPERIENCE: an index. Each row floods red from the side the
@@ -317,7 +381,11 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="v3/burn.js?v=202612011604"></script>
-<script src="v3/v3.js?v=202612011604"></script>
+<script src="v3/burn.js?v=202612150230"></script>
+<script src="v3/v3.js?v=202612150230"></script>
+<script src="v3/rider.js?v=202612150230"></script>
+<script src="v3/room.js?v=202612150230"></script>
+<script src="data/stories.js?v=202612150230"></script>
+<script src="v3/cases.js?v=202612150230"></script>
 </body>
 </html>

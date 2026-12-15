@@ -38,12 +38,18 @@
 
   var lenis = null;
   if (window.Lenis && !reduce) lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+  window.__lenis = lenis;   // cases.js scrolls to a card through it
 
   /* ---------------------------------------------------------- elements */
   var bar = $(".bar");
   var heroTrack = $(".hero-track");
   var hero = $(".hero", heroTrack);
-  var heroImgs = $$(".hero-bg, .hero-cut", hero);
+  var heroImgs = $$(".hero-bg, .hero-seq", hero);
+  var heroDark = $(".hero-dark", hero);
+  var heroIdx = $(".hero-idx-n", hero);
+  var heroRoles = $$(".hero-roles li", hero);
+  var rider = $(".rider");
+  var seqCv = $(".hero-seq", hero);
   var heroName = $(".hero-name", hero);
   var hnW = $$(".hn-w", heroName);
   var heroUi = $(".hero-ui", hero);
@@ -65,7 +71,7 @@
   var workIn = $(".work-in", work);
   var wall = $(".wall", work);
   var wins = $$(".win", wall);
-  var pick = $(".pick", work);
+  var pick = $(".pick");
   var pickWins = $$(".pk-win", pick).map(function (w) { return { el: w, strip: $(".pk-strip", w) }; });
 
   var about = $(".about");
@@ -148,16 +154,40 @@
   var sayRed = sayWords.map(function (w) { return !!w.querySelector("em"); });   // the emphasis ends red
   sayWins.forEach(function (w) { w.strip = $(".tick-strip", w.el); w.last = -1; });
 
-  /* the stats: an outline, and a solid copy that rises through it */
+  /* the stats: each digit is a reel that spins through 0-9 and lands on its
+     value, the units fastest, like an old counter. The numeral is an outline;
+     a solid copy rises through it behind a wavy edge, like liquid filling it. */
   var nums = $$(".num", brands).map(function (n) {
-    var t = n.textContent;
+    var t = n.textContent, reels = [], digits = t.replace(/\D/g, "").length;
     n.textContent = "";
+    n.setAttribute("aria-label", t);
     var o = el("span", "num-o"), f = el("span", "num-f");
-    o.textContent = t; f.textContent = t;
-    f.setAttribute("aria-hidden", "true");
+    o.setAttribute("aria-hidden", "true"); f.setAttribute("aria-hidden", "true");
+    [o, f].forEach(function (layer, li) {
+      var di = 0;
+      t.split("").forEach(function (ch) {
+        if (!/\d/.test(ch)) { var x = el("span", "num-x"); x.textContent = ch; layer.appendChild(x); return; }
+        var v = +ch, laps = 1 + (digits - 1 - di);   // units spin the most laps
+        var win = el("span", "num-r"), strip = el("span", "num-s"), seq = "";
+        for (var k = 0; k <= laps * 10 + v; k++) seq += (k % 10) + "\n";
+        strip.textContent = seq;
+        win.appendChild(strip); layer.appendChild(win);
+        if (li === 0) reels.push({ strips: [strip], steps: laps * 10 + v }); else reels[di].strips.push(strip);
+        di++;
+      });
+    });
     n.appendChild(o); n.appendChild(f);
-    return { host: n, fill: f, last: -1 };
+    return { host: n, fill: f, reels: reels, last: -1, seed: Math.random() * 6 };
   });
+  // the fill's top edge: a soft wave that rolls as it rises, flat when empty or full
+  function waveClip(k, ph) {
+    var top = (1 - k) * 112 - 6, amp = 7 * Math.sin(Math.PI * Math.min(1, k * 1.15)), pts = [];
+    for (var x = 0; x <= 100; x += 5) {
+      var y = top + amp * (Math.sin(x / 100 * Math.PI * 2.4 + ph) * .7 + Math.sin(x / 100 * Math.PI * 5.3 - ph * 1.6) * .3);
+      pts.push((x * 1.1 - 5).toFixed(1) + "% " + y.toFixed(2) + "%");
+    }
+    return "polygon(" + pts.join(",") + ",105% 110%,-5% 110%)";
+  }
 
   /* the brands: they light up as they are read, and the one under the
      pointer opens a window beside its name */
@@ -200,29 +230,60 @@
   try { glow = window.createGlow ? window.createGlow($(".end-glow", end)) : null; } catch (err2) { glow = null; }
 
   /* -------------------------------------------------------------- layout */
-  /* The name is fitted to the width, then its baseline is put on Luis's eye
-     line in the photograph, wherever object-fit has placed it, so his head
-     always cuts into the letters. */
-  var IMG_W = 1920, IMG_H = 1117, EYE = .345;
-  function fitName() {
-    heroName.style.fontSize = "";
-    var fs = parseFloat(getComputedStyle(heroName).fontSize);
-    var a = hnW[0].getBoundingClientRect(), b = hnW[1].getBoundingClientRect();
-    var w = mobile ? Math.max(a.width, b.width) : b.right - a.left;
-    var target = W * (mobile ? .88 : .93);
-    heroName.style.fontSize = (fs * target / Math.max(1, w)).toFixed(2) + "px";
-  }
+  /* The name goes either side of his face in the last frame: the ears sit at
+     about x 850 and 1090, y 520 of the 1920 frame (the phone set is a crop of
+     it from x 656, scaled 1.579), mapped through object-fit: cover. */
   function placeName() {
-    var img = heroImgs[0];
-    var bw = img.clientWidth, bh = img.clientHeight;
-    var sc = Math.max(bw / IMG_W, bh / IMG_H);
-    var pos = getComputedStyle(img).objectPosition.split(" ");
-    var py = (parseFloat(pos[1]) || 50) / 100;
-    var eyeY = img.offsetTop + (bh - IMG_H * sc) * py + EYE * IMG_H * sc;
-    var fs = parseFloat(getComputedStyle(heroName).fontSize);
-    var lh = fs * .8;
-    var lines = Math.max(1, Math.round(heroName.offsetHeight / lh));
-    heroName.style.top = (eyeY - (lines - 1) * lh - .74 * fs).toFixed(1) + "px";
+    var cw = seqCv.clientWidth, ch = seqCv.clientHeight;
+    var iw = mobile ? 960 : 1920, ih = mobile ? 1705 : 1080;
+    var k = mobile ? 1.579 : 1, o = mobile ? 656 : 0;
+    var sc = Math.max(cw / iw, ch / ih), ox = (cw - iw * sc) / 2, oy = (ch - ih * sc) / 2;
+    var gap = Math.max(12, cw * .012);
+    hero.style.setProperty("--xl", (ox + (820 - o) * k * sc - gap).toFixed(1) + "px");
+    hero.style.setProperty("--xr", (ox + (1120 - o) * k * sc + gap).toFixed(1) + "px");
+    hero.style.setProperty("--y", (oy + 520 * k * sc).toFixed(1) + "px");
+  }
+
+  /* ------------------------------------------------------ hero sequence
+     121 stills of one camera move, drawn on a canvas by scroll. Every 8th
+     frame loads first, then the gaps fill, so a fast scroll always has a
+     picture: the nearest loaded frame stands in. */
+  var SEQ_N = 121, seqSet = matchMedia("(max-width: 760px)").matches ? "m" : "d";
+  // the preloader waits for every frame, so the scroll never lands on a gap
+  var seqDone = 0, seqAllDone, seqAll = new Promise(function (r) { seqAllDone = r; });
+  var seqFr = new Array(SEQ_N), seqCtx = seqCv.getContext("2d"), seqDrawn = -1;
+  (function () {
+    var order = [], seen = {}, k = 0;
+    [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < SEQ_N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+    if (!seen[SEQ_N - 1]) order.push(SEQ_N - 1);
+    function next() {
+      if (k >= order.length) return;
+      var i = order[k++], im = new Image();
+      im.onload = function () { seqFr[i] = im; seqDrawn = -1; done(); next(); };
+      im.onerror = function () { done(); next(); };
+      im.src = "assets/hero-seq/" + seqSet + "/" + ("00" + i).slice(-3) + ".webp";
+    }
+    function done() { if (++seqDone >= SEQ_N) seqAllDone(); }
+    for (var c = 0; c < 8; c++) next();
+  })();
+  function seqSize() {
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    seqCv.width = Math.round(seqCv.clientWidth * d);
+    seqCv.height = Math.round(seqCv.clientHeight * d);
+    seqDrawn = -1;
+  }
+  function seqDraw(i) {
+    var k = -1;
+    for (var d = 0; d < SEQ_N; d++) {
+      if (seqFr[i - d]) { k = i - d; break; }
+      if (seqFr[i + d]) { k = i + d; break; }
+    }
+    if (k < 0 || k === seqDrawn) return;
+    var im = seqFr[k], cw = seqCv.width, ch = seqCv.height;
+    var s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+    var w = im.naturalWidth * s, h = im.naturalHeight * s;
+    seqCtx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+    seqDrawn = k;
   }
 
   /* The wall is a flat list in the markup. Here it is dealt into columns,
@@ -291,7 +352,7 @@
     H = window.innerHeight;
     mobile = W < 761;
     buildWall();
-    fitName();
+    seqSize();
     placeName();
     measureMask();
     frames.forEach(function (f) {
@@ -340,8 +401,8 @@
       return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
     }));
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    Promise.all([decoded, fonts]).then(function () { ready = true; });
-    setTimeout(function () { ready = true; }, 4000);
+    Promise.all([decoded, fonts, seqAll]).then(function () { ready = true; });
+    setTimeout(function () { ready = true; }, 9000);   // shortcut: on a very slow line it opens anyway; frames keep filling in
 
     var start = performance.now(), shown = 0, MIN = /[?&]slow\b/.test(location.search) ? 4000 : 1150;
     (function tick(now) {
@@ -388,28 +449,46 @@
 
     /* ---- 1. hero + burn */
     var hr = heroTrack.getBoundingClientRect();
-    var bp = 1;
+    var bp = 1, heroP = 1;
     if (hr.bottom > 0) {
       var p = clamp(-hr.top / Math.max(1, hr.height - H), 0, 1);
-      bp = p * .86;   // the flames clear the top at about .7; the rest is afterglow
-      var s = lerp(1.07, 1, ease.out3(intro)) * (1 + p * .05);
+      heroP = p;
+      /* 0-.04  out of a close-up of the hat (dark grey) to the frame
+         .04-.34 the camera move, frames 0-120
+         .34-.62 name and roles; each role is one swing 120 > 98 > 120
+                 (his eyes start to close at 70 and are open again by 94)
+         .62-.87 a slight push and the burn; the black says it ends there */
+      var zq = range(p, .62, .87);
+      bp = zq * .86;
+      var ROLES = heroRoles.length, seg = range(p, .34, .62) * ROLES;
+      var swing = p < .34 || p >= .62 ? 0 : (1 - Math.cos((seg % 1) * Math.PI * 2)) / 2;
+      seqDraw(p < .34 ? Math.round(range(p, .04, .34) * (SEQ_N - 1)) : Math.round(SEQ_N - 1 - (SEQ_N - 1 - 98) * swing));
+      var s = lerp(7, 1, ease.out3(range(p, 0, .04))) * (1 + .06 * zq);
+      heroDark.style.opacity = (1 - range(p, 0, .03)).toFixed(3);
+      var nameIn = ease.out3(range(p, .33, .37));
+      heroName.style.opacity = nameIn > 0 ? 1 : 0;
+      heroIdx.parentNode.style.opacity = nameIn.toFixed(3);
+      var cur = Math.min(ROLES - 1, Math.floor(seg));
+      heroIdx.textContent = "0" + (cur + 1);
+      for (var rj = 0; rj < ROLES; rj++) {   // each role rises in, then leaves upward for the next
+        var rin = rj === 0 ? nameIn : ease.out3(range(seg, rj, rj + .22));
+        var rout = rj === ROLES - 1 ? 0 : ease.out3(range(seg, rj + .78, rj + 1));
+        heroRoles[rj].style.transform = "translate3d(0," + ((1 - rin) * 110 - rout * 110).toFixed(2) + "%,0)";
+      }
       // depth with the pointer: the photo one way, the name behind him the other
       var hx = ptr.sx, hy = ptr.sy;
       for (var i = 0; i < heroImgs.length; i++) {
         heroImgs[i].style.transform = "translate3d(" + (-hx * 10).toFixed(2) + "px," + (-hy * 6).toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
       }
-      heroName.style.transform = "translate3d(" + (hx * 18).toFixed(2) + "px,calc(" + (-p * 5).toFixed(3) + "vh + " + (hy * 8).toFixed(2) + "px),0)";
-      if (intro !== lastIntro) {      // the two words rise, one after the other
-        lastIntro = intro;
-        for (var c = 0; c < hnW.length; c++) {
-          var kc = ease.out4(range(intro, c * .2, .72 + c * .28));
-          hnW[c].style.transform = "translate3d(0," + ((1 - kc) * 114).toFixed(2) + "%,0)";
-        }
+      heroName.style.transform = "translate3d(" + (hx * 6).toFixed(2) + "px," + (hy * 4).toFixed(2) + "px,0)";
+      for (var c = 0; c < hnW.length; c++) {   // the two words rise, one after the other
+        var kc = ease.out4(range(p, .33 + c * .015, .37 + c * .015));
+        hnW[c].style.transform = "translate3d(0," + ((1 - kc) * 114).toFixed(2) + "%,0)";
       }
       heroUi.style.opacity = (range(intro, .5, 1) * (1 - range(p, .02, .14))).toFixed(3);
       if (burn) burn.render(bp, time, hx);
       else fallback.style.setProperty("--r", (30 + bp * 260).toFixed(1));
-      heroEnd.style.opacity = range(p, .9, 1).toFixed(3);
+      heroEnd.style.opacity = range(p, .8, .86).toFixed(3);   // page black before the next section slides over
     }
 
     /* ---- 2. the statement inks in */
@@ -418,7 +497,7 @@
       var sp = clamp(-sr.top / Math.max(1, sr.height - H), 0, 1);
       var n = sayWords.length;
       // the first words are already white as the sentence reaches its place
-      var f = range((H - sr.top) / H, .5, 1) * 3 + range(sp, .02, .8) * n;
+      var f = range((H - sr.top) / H, .5, 1) * 3 + range(sp, .02, .96) * n;   // the last word lands right as the pin lets go
       for (var j = 0; j < n; j++) {
         var q = reduce ? 20 : Math.round(clamp((f - j) / 2, 0, 1) * 20);
         if (q === sayState[j]) continue;
@@ -537,11 +616,15 @@
       }
       for (var d = 0; d < nums.length; d++) {
         var nr = nums[d].host.getBoundingClientRect();
-        var kn = reduce ? 1 : ease.out3(range((H - nr.top) / H, .1 + d * .05, .52 + d * .05));
+        var kn = reduce ? 1 : ease.out3(range((H - nr.top) / H, .05 + d * .06, .7 + d * .06));
         var qn = Math.round(kn * 200);
         if (qn !== nums[d].last) {
           nums[d].last = qn;
-          nums[d].fill.style.clipPath = "inset(" + ((1 - kn) * 104 - 4).toFixed(1) + "% -4% -8% -4%)";
+          for (var rr = 0; rr < nums[d].reels.length; rr++) {
+            var rl = nums[d].reels[rr], tf = "translate3d(0," + (-kn * rl.steps).toFixed(3) + "em,0)";
+            rl.strips[0].style.transform = tf; rl.strips[1].style.transform = tf;
+          }
+          nums[d].fill.style.clipPath = waveClip(kn, nums[d].seed + kn * 9);
         }
       }
     }
@@ -550,7 +633,7 @@
        under the pointer, or in a slow wave when there is none */
     var er = end.getBoundingClientRect();
     if (er.top < H && er.bottom > 0) {
-      if (glow) glow.render(.015 + clamp((H - er.top) / H, 0, 1) * .06, time, ptr.sx);   // kept low, under the name
+      if (glow) glow.render(.03 + clamp((H - er.top) / H, 0, 1) * .15, time, ptr.sx);   // rises to about a fifth, under the name
       if (!reduce) {
         var mr = mark.getBoundingClientRect();
         var near = fine && ptr.seen && ptr.y > mr.top - H * .3;
@@ -572,7 +655,7 @@
     }
 
     /* ---- the bar takes the colour that reads on what is under it */
-    var want = hr.bottom > 30 && bp <= .6 ? "ink" : "white";
+    var want = hr.bottom > 30 && heroP > .03 && bp <= .6 ? "ink" : "white";
     if (want !== tone) { tone = want; bar.setAttribute("data-tone", want); }
     // ...and steps aside on the way down, once the hero is behind
     var away = barAway;
@@ -636,7 +719,7 @@
   /* --------------------------------------------------------- navigation */
   function targetY(name) {
     if (name === "work") return work.offsetTop + (reduce ? 0 : MK.len + 2);   // past the fly-through
-    if (name === "types") return work.offsetTop + workIn.offsetTop + pick.offsetTop + (reduce ? 0 : MK.len * HOLD) - H * .12;
+    if (name === "types") return pick.getBoundingClientRect().top + scrollY - H * .12;
     if (name === "about") return about.offsetTop;
     if (name === "brands") return brands.offsetTop;
     if (name === "experience") return exp.offsetTop;
