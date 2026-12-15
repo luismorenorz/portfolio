@@ -127,7 +127,8 @@
     return m;
   }
 
-  function igPost(key, alt, acct) {
+  /* sizes given: lazy, and the 720px thumb when the screen does not need the full file */
+  function igPost(key, alt, acct, sizes) {
     var f = el("figure", "ig-post");
     var head = el("div", "ig-head");
     var av = el("img", "ig-av");
@@ -137,7 +138,9 @@
     head.appendChild(igIcon("more", "ig-more"));
     f.appendChild(head);
     var media = el("div", "ig-media");
-    media.appendChild(img(key, alt, true));
+    var pic = img(key, alt, !sizes);
+    if (sizes) { var d = dims(key); pic.srcset = thumbSrc(key) + " 720w, " + fullSrc(key) + " " + (d ? d[2] : 1080) + "w"; pic.sizes = sizes; }
+    media.appendChild(pic);
     f.appendChild(media);
     var act = el("div", "ig-act");
     ["like", "comment", "share"].forEach(function (n) { act.appendChild(igIcon(n)); });
@@ -184,7 +187,7 @@
     var hm = el("div", "hero-meta mono");
     hm.appendChild(el("p", null, story.disciplines.join(" / ")));
     var cue = el("p", "hero-cue");
-    cue.appendChild(el("span", null, "Scroll"));
+    cue.appendChild(el("span", null, "scroll"));
     cue.appendChild(el("i"));
     hm.appendChild(cue);
     hm.appendChild(el("p", null, story.year));
@@ -197,14 +200,14 @@
     root.appendChild(intro);
 
     var facts = el("dl", "facts");
-    [["Client", story.client], ["Year", story.year], ["Role", story.role]].forEach(function (pair) {
+    [["client", story.client], ["year", story.year], ["role", story.role]].forEach(function (pair) {
       var d = el("div");
       d.appendChild(el("dt", "mono", pair[0]));
       d.appendChild(el("dd", null, pair[1]));
       facts.appendChild(d);
     });
     var dv = el("div");
-    dv.appendChild(el("dt", "mono", "Deliverables"));
+    dv.appendChild(el("dt", "mono", "deliverables"));
     var dd = el("dd"), ul = el("ul");
     story.deliverables.forEach(function (x) { ul.appendChild(el("li", null, x)); });
     dd.appendChild(ul); dv.appendChild(dd); facts.appendChild(dv);
@@ -354,7 +357,7 @@
         sec.palette.forEach(function (c) {
           var row = el("div", "bf-row"); row.style.background = c.hex; row.style.color = c.ink;
           row.appendChild(el("span", "bf-name", c.name));
-          row.appendChild(el("span", "mono", c.hex.replace("#", "") + " · " + c.use));
+          row.appendChild(el("span", "mono", c.hex.replace("#", "").toLowerCase() + " · " + c.use));
           pal.appendChild(row);
         });
         var wall = layer("bf-wall", C.deep);
@@ -381,7 +384,7 @@
         fst.appendChild(burnCanvases());
         if (sec.caption) fst.appendChild(el("p", "mono cap fin-cap", sec.caption));
         var fe = el("div", "fin-end");
-        fe.appendChild(el("p", "mono", "End of case"));
+        fe.appendChild(el("p", "mono", "end of case"));
         fe.appendChild(el("p", "fin-name", story.client));
         fst.appendChild(fe);
         s.appendChild(fst);
@@ -392,7 +395,7 @@
         var track = el("div", "strip-track");
         if (sec.ig) track.classList.add("is-ig");
         sec.images.forEach(function (k) {
-          var sf = sec.ig ? igPost(k, alt, sec.ig) : el("figure");
+          var sf = sec.ig ? igPost(k, alt, sec.ig, "(max-width: 700px) 80vw, 460px") : el("figure");
           if (!sec.ig) sf.appendChild(img(k, alt, true));
           track.appendChild(sf);
         });
@@ -411,7 +414,7 @@
           c.setAttribute("data-speed", [-0.1, 0.07, -0.05, 0.11][i]);
           return c;
         });
-        sec.images.forEach(function (k, i) { cols[i % 4].appendChild(igPost(k, alt, sec.ig)); });
+        sec.images.forEach(function (k, i) { cols[i % 4].appendChild(igPost(k, alt, sec.ig, "(max-width: 700px) 50vw, 25vw")); });
         var grid = el("div", "wall-grid");
         cols.forEach(function (c) { grid.appendChild(c); });
         s.appendChild(grid);
@@ -427,7 +430,7 @@
       a.href = "case.html?story=" + nextStory.id;
       a.appendChild(img(nextStory.cover.image, ""));
       var card = el("span", "next-card");
-      card.appendChild(el("span", "mono", "Next case study"));
+      card.appendChild(el("span", "mono", "next case study"));
       card.appendChild(el("strong", null, nextStory.client));
       card.appendChild(el("span", null, nextStory.title));
       a.appendChild(card);

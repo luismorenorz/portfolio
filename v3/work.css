@@ -86,7 +86,6 @@ body.is-viewing { overflow: hidden; }
   font-size: 15.5px;
   line-height: 42px;
   letter-spacing: -.005em;
-  text-transform: lowercase;
   white-space: nowrap;
   cursor: pointer;
   transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s var(--ease-out);
@@ -179,7 +178,6 @@ body.is-viewing { overflow: hidden; }
   color: var(--ink);
   line-height: 44px;
   white-space: nowrap;
-  text-transform: lowercase;
   cursor: pointer;
   opacity: 0;
   transform: translate3d(-50%, 14px, 0);
@@ -230,7 +228,6 @@ body.is-viewing { overflow: hidden; }
   font-weight: 600;
   font-size: 14.5px;
   line-height: 1;
-  text-transform: lowercase;
   cursor: pointer;
   transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s var(--ease-out);
 }
@@ -311,7 +308,6 @@ body.is-viewing { overflow: hidden; }
   color: var(--paper);
   font-family: var(--display);
   text-align: left;
-  text-transform: lowercase;
   cursor: pointer;
   transition: color .2s ease;
 }

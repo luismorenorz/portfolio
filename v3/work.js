@@ -45,28 +45,28 @@
      category name used in data/projects.js. AI overlaps: a project counts
      under it when its category is AI or it is marked isAI. */
   var TYPES = [
-    { slug: "all", label: "All work", chip: "All", cat: null,
-      note: "Every project, newest first. Pick a type to narrow it down." },
-    { slug: "email", label: "Email", chip: "Email", cat: "Email",
-      note: "Campaign, lifecycle and product education emails for ecommerce brands." },
-    { slug: "advertising", label: "Ads", chip: "Ads", cat: "Advertising",
-      note: "Paid social sets, carousels and display banners, resized for every placement." },
-    { slug: "motion", label: "Motion", chip: "Motion", cat: "Motion",
-      note: "Animated email heroes, campaign video and brand film." },
-    { slug: "web-ui", label: "Web & UI", chip: "Web & UI", cat: "Web & UI",
-      note: "Landing pages, ecommerce sites and app UI." },
-    { slug: "branding", label: "Branding", chip: "Branding", cat: "Branding",
-      note: "Identity systems, logos and rebrands." },
-    { slug: "packaging", label: "Packaging", chip: "Packaging", cat: "Packaging",
-      note: "Cartons and printer-ready dielines, several of them bilingual EN/FR." },
-    { slug: "social", label: "Social", chip: "Social", cat: "Social",
-      note: "Organic feed systems for clinics and wellness brands, in Spanish." },
-    { slug: "retail", label: "Retail", chip: "Retail", cat: "Retail",
-      note: "Free-standing displays, cooler wraps and shelf blades, render through to dielines." },
-    { slug: "presentations", label: "Decks", chip: "Decks", cat: "Presentations",
-      note: "Pitch, investor and company decks." },
-    { slug: "ai", label: "AI", chip: "AI", cat: "AI",
-      note: "Generated film, image-to-video tests and AI-assisted product imagery." }
+    { slug: "all", label: "all work", chip: "all", cat: null,
+      note: "every project, newest first. pick a type to narrow it down." },
+    { slug: "email", label: "email", chip: "email", cat: "Email",
+      note: "campaign, lifecycle and product education emails for ecommerce brands." },
+    { slug: "advertising", label: "ads", chip: "ads", cat: "Advertising",
+      note: "paid social sets, carousels and display banners, resized for every placement." },
+    { slug: "motion", label: "motion", chip: "motion", cat: "Motion",
+      note: "animated email heroes, campaign video and brand film." },
+    { slug: "web-ui", label: "web & ui", chip: "web & ui", cat: "Web & UI",
+      note: "landing pages, ecommerce sites and app ui." },
+    { slug: "branding", label: "branding", chip: "branding", cat: "Branding",
+      note: "identity systems, logos and rebrands." },
+    { slug: "packaging", label: "packaging", chip: "packaging", cat: "Packaging",
+      note: "cartons and printer-ready dielines, several of them bilingual en/fr." },
+    { slug: "social", label: "social", chip: "social", cat: "Social",
+      note: "organic feed systems for clinics and wellness brands, in Spanish." },
+    { slug: "retail", label: "retail", chip: "retail", cat: "Retail",
+      note: "free-standing displays, cooler wraps and shelf blades, render through to dielines." },
+    { slug: "presentations", label: "decks", chip: "decks", cat: "Presentations",
+      note: "pitch, investor and company decks." },
+    { slug: "ai", label: "ai", chip: "ai", cat: "AI",
+      note: "generated film, image-to-video tests and ai-assisted product imagery." }
   ];
   var bySlug = {}, byCat = {}, byId = {};
   TYPES.forEach(function (t) { bySlug[t.slug] = t; if (t.cat) byCat[t.cat] = t; });
@@ -135,7 +135,7 @@
       return { t: t, k: k === -1 ? 100 + i : k };
     }).sort(function (a, b) { return a.k - b.k; });
     if (max) ranked = ranked.slice(0, max);
-    return ranked.map(function (r) { return SAY[r.t] || r.t; });
+    return ranked.map(function (r) { var t = SAY[r.t] || r.t; return /^(Spanish|LinkedIn|Instagram)$/.test(t) ? t : t.toLowerCase(); });
   }
   function tagRow(host, p, max) {
     host.textContent = "";
@@ -236,7 +236,7 @@
     return { t: (m && bySlug[m[1]]) || TYPES[0], id: byId[id] ? id : null };
   }
   function pageTitle() {
-    return (state.type && state.type.cat ? state.type.label + " work" : "Work") + ", Luis Moreno";
+    return (state.type && state.type.cat ? state.type.label + " work" : "work") + ", Luis Moreno";
   }
 
   /* -------------------------------------------------------- choose a type */
@@ -279,7 +279,7 @@
     var t = typeOf(p), list = navList(), at = 0, n = pieces(p);
     for (var i = 0; i < list.length; i++) if (list[i].id === p.id) at = i;
 
-    $("#vw-where").textContent = (list === state.list && state.type.cat ? state.type.chip : "All work") +
+    $("#vw-where").textContent = (list === state.list && state.type.cat ? state.type.chip : "all work") +
       " · " + (at + 1) + " / " + list.length;
     tagRow($("#vw-tags"), p, 0);
     $("#vw-title").textContent = p.client;
@@ -288,21 +288,21 @@
 
     var facts = $("#vw-facts");
     facts.textContent = "";
-    if (p.year) fact(facts, "Year", p.year);
-    fact(facts, "Type", t.label);
-    fact(facts, "Pieces", String(n));
+    if (p.year) fact(facts, "year", p.year);
+    fact(facts, "type", t.label);
+    fact(facts, "pieces", String(n));
 
     var links = $("#vw-links");
     links.textContent = "";
     var story = storyFor(p.id);
     if (story) {
-      var cs = el("a", "", "Read the " + story.client + " case study ");
+      var cs = el("a", "", "read the " + story.client + " case study ");
       cs.href = "case.html?story=" + story.id;
       cs.appendChild(el("span", "ico ico-arrow"));
       links.appendChild(cs);
     }
     if (p.link) {
-      var lv = el("a", "", (p.linkLabel || "Open the live prototype") + " ");
+      var lv = el("a", "", (p.linkLabel || "open the live prototype") + " ");
       lv.href = p.link;
       lv.target = "_blank";
       lv.rel = "noopener";

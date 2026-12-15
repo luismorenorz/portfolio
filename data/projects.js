@@ -7,12 +7,12 @@
 
      {
        id:       "unique-slug",              // used in the URL (#unique-slug)
-       title:    "What the project is",
+       title:    "what the project is",
        client:   "Client or brand name",
        category: "Email",                    // ONE of the CATEGORIES below
        tags:     ["Email", "Campaign"],      // AS MANY as you like
        year:     "2025",                     // optional, delete if unknown
-       summary:  "One or two sentences.",
+       summary:  "one or two sentences.",
        images:   ["2-10", "2-5"]             // file names in assets/full + assets/thumb
      }
 
@@ -41,7 +41,7 @@
 
 const SITE = {
   name: "Luis Moreno",
-  role: "Production Designer & Graphic Designer",
+  role: "production designer & graphic designer",
   location: "San Pedro Garza García, Nuevo León, México",
   issue: "Selected work · 2025–2026",
 
@@ -53,7 +53,7 @@ const SITE = {
   email: "moreno.luisrz@gmail.com",
   links: [
     // Delete any line you don't want shown, or add another.
-    { label: "Email", url: "mailto:moreno.luisrz@gmail.com" },
+    { label: "email", url: "mailto:moreno.luisrz@gmail.com" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/luismorenorz/" }
   ],
 
@@ -100,57 +100,57 @@ const PROJECTS = [
   /* ------------------------------- EMAIL ------------------------------- */
   {
     id: "rove-campaigns",
-    title: "Cannabis lifestyle email campaigns",
+    title: "cannabis lifestyle email campaigns",
     client: "Rove",
     category: "Email",
     tags: ["Email", "Campaign", "Art Direction", "Cannabis", "Ecommerce"],
     year: "2025",
     summary:
-      "Six promotional emails for a cannabis brand, through to the October Breast Cancer Awareness edition.",
+      "six promotional emails for a cannabis brand, through to the October Breast Cancer Awareness edition.",
     images: ["2-5", "2-6", "2-8", "2-9", "140-33", "140-34"]
   },
   {
     id: "rove-education",
-    title: "Product education emails",
+    title: "product education emails",
     client: "Rove",
     category: "Email",
     tags: ["Email", "Art Direction", "Cannabis", "Editorial"],
     year: "2025",
     summary:
-      "Four long-form emails on how the products work, covering sleep, muscle recovery and the Drink Loud line. Illustration carries the layout instead of product photography.",
+      "four long-form emails on how the products work, covering sleep, muscle recovery and the Drink Loud line. illustration carries the layout instead of product photography.",
     images: ["18-4", "2-7", "140-32", "2-11"]
   },
   {
     id: "songer-lifecycle",
-    title: "Lifecycle emails for a music creator app",
+    title: "lifecycle emails for a music creator app",
     client: "Songer",
     category: "Email",
     tags: ["Email", "Campaign", "Tech", "App"],
     year: "2025",
     summary:
-      "Six lifecycle emails for a songwriting app. The set runs from a creator-type quiz through testimonial layouts to countdown sales on credit packs.",
+      "six lifecycle emails for a songwriting app. the set runs from a creator-type quiz through testimonial layouts to countdown sales on credit packs.",
     images: ["140-31", "140-30", "18-917", "18-918", "18-920", "18-919"]
   },
   {
     id: "compressionsale-emails",
-    title: "Compression wear email program",
+    title: "compression wear email program",
     client: "CompressionSale",
     category: "Email",
     tags: ["Email", "Campaign", "Ecommerce", "Health"],
     year: "2025",
     summary:
-      "Four emails for a medical compression retailer, mixing sale pushes with product education, including the JOBST Comfort Collection launch.",
+      "four emails for a medical compression retailer, mixing sale pushes with product education, including the JOBST Comfort Collection launch.",
     images: ["2-12", "2-13", "2-14", "18-921"]
   },
   {
     id: "ff-emails",
-    title: "Finding Ferdinand Email Campaigns",
+    title: "Finding Ferdinand email campaigns",
     client: "Finding Ferdinand",
     category: "Email",
     tags: ["Email", "Beauty", "Cosmetics", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Fourteen campaign emails for a New York lip-colour brand, from Spring's Softest Shade and the Black Lip Balm story through Mother's Day, two restocks, balm and gloss pairings, a Pride edit, National Lipstick Day and National Kiss & Make Up Day. Beauty crops carry the hero, product rows carry the shade story.",
+      "fourteen campaign emails for a New York lip-colour brand, from Spring's Softest Shade and the Black Lip Balm story through Mother's Day, two restocks, balm and gloss pairings, a Pride edit, National Lipstick Day and National Kiss & Make Up Day. beauty crops carry the hero, product rows carry the shade story.",
     images: [
       "ff-emails-01", "ff-emails-02", "ff-emails-03", "ff-emails-04",
       "ff-emails-05", "ff-emails-06", "ff-emails-07", "ff-emails-08",
@@ -160,13 +160,13 @@ const PROJECTS = [
   },
   {
     id: "puregenius-emails",
-    title: "Pure Genius Email Campaigns",
+    title: "Pure Genius email campaigns",
     client: "Pure Genius",
     category: "Email",
     tags: ["Email", "Wellness", "Supplements", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Sixteen emails for a protein and fiber shot: the Green Apple flavour drop, a back-in-stock send, a first-order welcome, the Protein + Fiber early-access launch, bundle building, a subscribe-and-save flash sale, the brand story, a GLP-1 education send, a comparison against powders, site-abandonment and subscriber order updates.",
+      "sixteen emails for a protein and fiber shot: the Green Apple flavour drop, a back-in-stock send, a first-order welcome, the Protein + Fiber early-access launch, bundle building, a subscribe-and-save flash sale, the brand story, a GLP-1 education send, a comparison against powders, site-abandonment and subscriber order updates.",
     images: [
       "puregenius-emails-15", "puregenius-emails-16", "puregenius-emails-01", "puregenius-emails-02", "puregenius-emails-03", "puregenius-emails-04",
       "puregenius-emails-05", "puregenius-emails-06", "puregenius-emails-07", "puregenius-emails-08",
@@ -176,13 +176,13 @@ const PROJECTS = [
   },
   {
     id: "snow-emails",
-    title: "SNOW Email Campaigns",
+    title: "SNOW email campaigns",
     client: "SNOW",
     category: "Email",
     tags: ["Email", "Beauty", "Oral Care", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Seven campaign emails for a teeth-whitening brand: the Cyber Monday last call, a Black Friday subscribe-and-save offer, a best-sellers spotlight, a back-to-school send, an extra-strength results email, a 48-hour BOGO strip flash and a VIP early-access invite. Close beauty portraits do the selling; the product sits underneath.",
+      "seven campaign emails for a teeth-whitening brand: the Cyber Monday last call, a Black Friday subscribe-and-save offer, a best-sellers spotlight, a back-to-school send, an extra-strength results email, a 48-hour BOGO strip flash and a VIP early-access invite. close beauty portraits do the selling; the product sits underneath.",
     images: [
       "snow-emails-06", "snow-emails-07", "snow-emails-01", "snow-emails-02", "snow-emails-03",
       "snow-emails-04", "snow-emails-05"
@@ -190,13 +190,13 @@ const PROJECTS = [
   },
   {
     id: "oneoff-emails",
-    title: "Single-send email designs",
-    client: "Various",
+    title: "single-send email designs",
+    client: "various",
     category: "Email",
     tags: ["Email", "Art Direction", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Five standalone emails outside the larger programs: a Black Friday early-access send for a fashion label, a post-purchase upsell for a luxury tableware retailer, a spring tailoring send for a menswear house, a hydration launch and a sun-care welcome offer.",
+      "five standalone emails outside the larger programs: a Black Friday early-access send for a fashion label, a post-purchase upsell for a luxury tableware retailer, a spring tailoring send for a menswear house, a hydration launch and a sun-care welcome offer.",
     images: [
       "oneoff-emails-05", "oneoff-emails-06", "oneoff-emails-01", "oneoff-emails-02", "oneoff-emails-04"
     ]
@@ -209,7 +209,7 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Food & Beverage", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Three holiday emails for a Hawaiian snack brand: the whole crispy lineup in one box, a coupon race and a gingerbread flavour send. Illustration and product cut-outs keep the tone playful.",
+      "three holiday emails for a Hawaiian snack brand: the whole crispy lineup in one box, a coupon race and a gingerbread flavour send. illustration and product cut-outs keep the tone playful.",
     images: ["kauai-emails-01", "kauai-emails-02", "kauai-emails-03"]
   },
   {
@@ -220,7 +220,7 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Beauty", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Two holiday sends for a body-glitter brand: a sparkle gift guide and an early-access reminder.",
+      "two holiday sends for a body-glitter brand: a sparkle gift guide and an early-access reminder.",
     images: ["unicorn-emails-01", "unicorn-emails-02"]
   },
   {
@@ -231,7 +231,7 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Food & Beverage", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Two emails for a Hawaiian macadamia farm, built around gifting and the buttery crunch of the nuts.",
+      "two emails for a Hawaiian macadamia farm, built around gifting and the buttery crunch of the nuts.",
     images: ["ahualoa-emails-01", "ahualoa-emails-02"]
   },
   {
@@ -242,7 +242,7 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Beauty", "Editorial", "Email Production"],
     year: "2026",
     summary:
-      "Three emails for a salon group: a holiday self-care send, a holiday gift guide and the one-year anniversary of the Brooklyn showroom.",
+      "three emails for a salon group: a holiday self-care send, a holiday gift guide and the one-year anniversary of the Brooklyn showroom.",
     images: ["milano-emails-01", "milano-emails-02", "oneoff-emails-03"]
   },
   {
@@ -253,7 +253,7 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Beauty", "CPG", "Email Production"],
     year: "2026",
     summary:
-      "Two emails for a natural hair care line: Shampoo Day as self-care and a Hispanic Heritage Month send on the brand's Guatemalan roots.",
+      "two emails for a natural hair care line: Shampoo Day as self-care and a Hispanic Heritage Month send on the brand's Guatemalan roots.",
     images: ["nole-emails-01", "nole-emails-02"]
   },
   {
@@ -264,93 +264,93 @@ const PROJECTS = [
     tags: ["Email", "Campaign", "Fashion", "Ecommerce", "Email Production"],
     year: "2026",
     summary:
-      "Three campaign emails for a women's apparel label: The Scoop newsletter, a styling send and a summer Cucumber Rosé Spritz edit.",
+      "three campaign emails for a women's apparel label: The Scoop newsletter, a styling send and a summer Cucumber Rosé Spritz edit.",
     images: ["c365-emails-01", "c365-emails-02", "c365-emails-03"]
   },
 
   {
     id: "golden-hour-hemp",
-    title: "Wholesale promo emails",
+    title: "wholesale promo emails",
     client: "Golden Hour Hemp",
     category: "Email",
     tags: ["Email", "Campaign", "Cannabis", "B2B", "Illustration"],
     year: "2025",
     summary:
-      "Two deal emails for a hemp wholesaler: Wax Wednesday and the Moonrocks & Snowballs launch.",
+      "two deal emails for a hemp wholesaler: Wax Wednesday and the Moonrocks & Snowballs launch.",
     images: ["2-16", "2-18"]
   },
   {
     id: "sports-edit",
-    title: "Running launch emails",
+    title: "running launch emails",
     client: "The Sports Edit",
     category: "Email",
     tags: ["Email", "Campaign", "Sports", "Ecommerce"],
     year: "2025",
     summary:
-      "Product-drop emails for a running retailer, covering the HOKA Challenger 8 launch and the Saucony Hurricane 24.",
+      "product-drop emails for a running retailer, covering the HOKA Challenger 8 launch and the Saucony Hurricane 24.",
     images: ["2-4", "450-34", "450-35"]
   },
   {
     id: "alpha-lion-emails",
-    title: "Supplement email campaigns",
+    title: "supplement email campaigns",
     client: "Alpha Lion",
     category: "Email",
     tags: ["Email", "Campaign", "Supplements", "Fitness"],
     year: "2025",
     summary:
-      "Welcome-flow and product emails for a sports supplement brand. Dark, high-contrast layout throughout.",
+      "welcome-flow and product emails for a sports supplement brand. dark, high-contrast layout throughout.",
     images: ["137-1475", "137-1476"]
   },
   {
     id: "bbqguys",
-    title: "Welcome and lifecycle emails",
+    title: "welcome and lifecycle emails",
     client: "BBQGuys",
     category: "Email",
     tags: ["Email", "Ecommerce", "Home"],
     year: "2025",
     summary:
-      "Onboarding emails introducing an outdoor living retailer and its kitchen range.",
+      "onboarding emails introducing an outdoor living retailer and its kitchen range.",
     images: ["2-22"]
   },
   {
     id: "capri-tools",
-    title: "Tool brand emails",
+    title: "tool brand emails",
     client: "Capri Tools",
     category: "Email",
     tags: ["Email", "Ecommerce", "Tools", "B2B"],
     year: "2025",
     summary:
-      "Welcome and product emails for a hand tool brand, set in heavy industrial type.",
+      "welcome and product emails for a hand tool brand, set in heavy industrial type.",
     images: ["2-20", "2-21"]
   },
   {
     id: "organic-india",
-    title: "Loyalty reward email",
+    title: "loyalty reward email",
     client: "Organic India",
     category: "Email",
     tags: ["Email", "Wellness", "CPG"],
     year: "2025",
-    summary: "Loyalty offer email for a herbal supplement brand, live for three days.",
+    summary: "loyalty offer email for a herbal supplement brand, live for three days.",
     images: ["2-19"]
   },
   {
     id: "cheers-health",
-    title: "Editorial wellness email",
+    title: "editorial wellness email",
     client: "Cheers",
     category: "Email",
     tags: ["Email", "Wellness", "Editorial"],
     year: "2025",
-    summary: "Long-form email on sleep and alcohol, written to read like an article rather than a promo.",
+    summary: "long-form email on sleep and alcohol, written to read like an article rather than a promo.",
     images: ["179-30"]
   },
   {
     id: "ben-bridge",
-    title: "New arrivals email",
+    title: "new arrivals email",
     client: "Ben Bridge Jeweler",
     category: "Email",
     tags: ["Email", "Jewelry", "Luxury", "Editorial"],
     year: "2025",
-    summary: "New arrivals email for a fine jewelry retailer: type on white above a single product shot, with the hero animated.",
+    summary: "new arrivals email for a fine jewelry retailer: type on white above a single product shot, with the hero animated.",
     images: ["18-2"],
     videos: ["ben-bridge-01"]
   },
@@ -364,7 +364,7 @@ const PROJECTS = [
     tags: ["Advertising", "Paid Social", "Campaign", "Luxury", "Ecommerce"],
     year: "2026",
     summary:
-      "Five 4:5 paid-social frames for a luxury tableware retailer's Black Friday: 20% off sitewide carried through silver, glassware, hosting and gifting scenes.",
+      "five 4:5 paid-social frames for a luxury tableware retailer's Black Friday: 20% off sitewide carried through silver, glassware, hosting and gifting scenes.",
     images: ["argento-bf-01", "argento-bf-02", "argento-bf-03", "argento-bf-04", "argento-bf-05"]
   },
   {
@@ -375,18 +375,18 @@ const PROJECTS = [
     tags: ["Advertising", "Paid Social", "Campaign", "Fashion", "Ecommerce"],
     year: "2026",
     summary:
-      "Four 4:5 paid-social frames for a women's apparel label's Black Friday, each pairing 20% off and a free tote with a night-in story.",
+      "four 4:5 paid-social frames for a women's apparel label's Black Friday, each pairing 20% off and a free tote with a night-in story.",
     images: ["c365-bf-01", "c365-bf-02", "c365-bf-03", "c365-bf-04"]
   },
   {
     id: "generac-dealer-ads",
-    title: "Home standby generator offers",
+    title: "home standby generator offers",
     client: "Generac dealer",
     category: "Advertising",
     tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services"],
     year: "2026",
     summary:
-      "Five 4:5 lead-generation ads for a Generac dealer: a free EV charger with installation, financing from $189 a month, replacement and new-install savings, and a Black Friday offer.",
+      "five 4:5 lead-generation ads for a Generac dealer: a free EV charger with installation, financing from $189 a month, replacement and new-install savings, and a Black Friday offer.",
     images: ["generac-dealer-01", "generac-dealer-02", "generac-dealer-03", "generac-dealer-04", "generac-dealer-05"]
   },
   {
@@ -397,7 +397,7 @@ const PROJECTS = [
     tags: ["Advertising", "Paid Social", "Wellness", "Supplements", "CPG"],
     year: "2026",
     summary:
-      "Five 4:5 ads for a gut-health supplement made for people on GLP-1 medication: the ritual, the five-in-one comparison and the one-scoop promise.",
+      "five 4:5 ads for a gut-health supplement made for people on GLP-1 medication: the ritual, the five-in-one comparison and the one-scoop promise.",
     images: ["eq-gut1-ads-01", "eq-gut1-ads-02", "eq-gut1-ads-03", "eq-gut1-ads-04", "eq-gut1-ads-05"]
   },
   {
@@ -408,19 +408,19 @@ const PROJECTS = [
     tags: ["Advertising", "Art Direction", "Product Photography", "Accessories", "Ecommerce"],
     year: "2025",
     summary:
-      "Eight paid social and display assets for premium Apple Watch bands, all running the line \"when the occasion calls for something sharper\".",
+      "eight paid social and display assets for premium Apple Watch bands, all running the line \"when the occasion calls for something sharper\".",
     images: ["156-100", "156-101", "156-102", "156-103", "156-104", "156-97", "156-98", "156-99"]
   },
   {
     id: "vysen-summer",
-    title: "Vysen Summer Campaign",
+    title: "Vysen summer campaign",
     client: "Vysen",
     category: "Advertising",
     tags: ["Advertising", "Beauty", "AI-Assisted", "Eyewear", "Paid Social"],
     year: "2026",
     isAI: true,
     summary:
-      "Sixteen 4:5 paid-social frames for an eyewear brand, cut across three campaign lines: heat and craftsmanship, summer looks and leave your mark. Editorial portraits and product-only frames run on the same grid, and most of the set was built with AI-assisted imagery.",
+      "sixteen 4:5 paid-social frames for an eyewear brand, cut across three campaign lines: heat and craftsmanship, summer looks and leave your mark. editorial portraits and product-only frames run on the same grid, and most of the set was built with ai-assisted imagery.",
     images: [
       "vysen-summer-01", "vysen-summer-02", "vysen-summer-03", "vysen-summer-04",
       "vysen-summer-05", "vysen-summer-06", "vysen-summer-07", "vysen-summer-08",
@@ -430,14 +430,14 @@ const PROJECTS = [
   },
   {
     id: "equilibrio-gut1",
-    title: "Gut 1 AI Product Imagery",
+    title: "Gut 1 ai product imagery",
     client: "equilibri-o",
     category: "Advertising",
     tags: ["Advertising", "AI-Assisted", "Product Imagery", "Wellness", "Supplements"],
     year: "2026",
     isAI: true,
     summary:
-      "Fifteen AI-assisted product images for a gut-health supplement tub: studio shots on plinths, flat lays, stacked and grouped packs, and in-home lifestyle frames. One sage palette holds the whole library together.",
+      "fifteen ai-assisted product images for a gut-health supplement tub: studio shots on plinths, flat lays, stacked and grouped packs, and in-home lifestyle frames. one sage palette holds the whole library together.",
     images: [
       "equilibrio-gut1-01", "equilibrio-gut1-02", "equilibrio-gut1-03", "equilibrio-gut1-04",
       "equilibrio-gut1-05", "equilibrio-gut1-06", "equilibrio-gut1-07", "equilibrio-gut1-08",
@@ -447,13 +447,13 @@ const PROJECTS = [
   },
   {
     id: "vysen-boss",
-    title: "Vysen The Boss Campaign",
+    title: "Vysen The Boss campaign",
     client: "Vysen",
     category: "Advertising",
     tags: ["Advertising", "Beauty", "Eyewear", "Paid Social", "Campaign Production"],
     year: "2026",
     summary:
-      "Six 4:5 frames for the brand's statement-frame line. One editorial portrait, one message and one call to action per frame, shot against tailoring, clay and low light.",
+      "six 4:5 frames for the brand's statement-frame line. one editorial portrait, one message and one call to action per frame, shot against tailoring, clay and low light.",
     images: [
       "vysen-boss-01", "vysen-boss-02", "vysen-boss-03", "vysen-boss-04",
       "vysen-boss-05", "vysen-boss-06"
@@ -461,24 +461,24 @@ const PROJECTS = [
   },
   {
     id: "greenhouse-smoothies",
-    title: "Smoothie launch carousel",
+    title: "smoothie launch carousel",
     client: "Greenhouse",
     category: "Advertising",
     tags: ["Advertising", "Social", "Carousel", "CPG", "Food & Beverage"],
     year: "2025",
     summary:
-      "Six-slide carousel launching an organic smoothie line, opening on the brand claim and then one slide per flavour.",
+      "six-slide carousel launching an organic smoothie line, opening on the brand claim and then one slide per flavour.",
     images: ["156-113", "156-112", "156-114", "156-115", "156-116", "156-117"]
   },
   {
     id: "greenhouse-promos",
-    title: "Subscribe & save promo assets",
+    title: "subscribe & save promo assets",
     client: "Greenhouse",
     category: "Advertising",
     tags: ["Advertising", "Ecommerce", "Banner", "CPG", "Food & Beverage"],
     year: "2026",
     summary:
-      "Subscription and sitewide-discount promos, resized across web banner and social formats.",
+      "subscription and sitewide-discount promos, resized across web banner and social formats.",
     images: ["156-105", "156-106", "156-108", "156-109", "156-110", "156-118"]
   },
   {
@@ -489,12 +489,12 @@ const PROJECTS = [
     tags: ["Advertising", "Retail", "Campaign", "CPG", "Food & Beverage"],
     year: "2025",
     summary:
-      "Digital assets for the Defend The Day ginger-shot platform, including a gifting push and a shelf blade for retail.",
+      "digital assets for the Defend The Day ginger-shot platform, including a gifting push and a shelf blade for retail.",
     images: ["156-96", "156-95", "156-107", "156-111"]
   },
   {
     id: "generac-ads",
-    title: "Home standby generator ads",
+    title: "home standby generator ads",
     client: "Generac dealer",
     category: "Advertising",
     tags: ["Advertising", "Paid Social", "Home Services", "Lead Generation"],
@@ -505,8 +505,8 @@ const PROJECTS = [
   },
   {
     id: "cuddle-sale",
-    title: "Days of Cuddle Sale",
-    client: "Custom blanket brand",
+    title: "days of cuddle sale",
+    client: "custom blanket brand",
     category: "Advertising",
     tags: ["Advertising", "Ecommerce", "Home", "Seasonal"],
     year: "2025",
@@ -518,13 +518,13 @@ const PROJECTS = [
   /* ------------------------------- MOTION ------------------------------- */
   {
     id: "gh-campaign-video",
-    title: "Product and campaign video",
+    title: "product and campaign video",
     client: "Greenhouse",
     category: "Motion",
     tags: ["Motion", "Advertising", "CPG", "Food & Beverage", "Paid Social"],
     year: "2025",
     summary:
-      "Seven cuts for a juice and protein brand across vertical, square and widescreen: the microplastics explainer, the Green Ritual banner, a Union Station screen, an Instacart shoppable spot.",
+      "seven cuts for a juice and protein brand across vertical, square and widescreen: the microplastics explainer, the Green Ritual banner, a Union Station screen, an Instacart shoppable spot.",
     videos: ["gh-campaign-video-01", "gh-campaign-video-02",
              "gh-campaign-video-03", "gh-campaign-video-04",
              "gh-campaign-video-05", "gh-campaign-video-06",
@@ -537,223 +537,223 @@ const PROJECTS = [
     category: "Motion",
     tags: ["Motion", "Email", "CPG", "Product Photography"],
     year: "2025",
-    summary: "Two animated email heroes for the Protein+ shake launch, built on the line \"we solved the protein problem\".",
+    summary: "two animated email heroes for the Protein+ shake launch, built on the line \"we solved the protein problem\".",
     videos: ["gh-protein-heroes-01", "gh-protein-heroes-02"]
   },
   {
     id: "rove-heroes",
-    title: "Animated email heroes",
+    title: "animated email heroes",
     client: "Rove",
     category: "Motion",
     tags: ["Motion", "Email", "Cannabis", "Art Direction", "Ecommerce"],
     year: "2025",
     summary:
-      "Nine looping heroes for a cannabis lifestyle brand, covering the apparel drops and the Drink Loud beverage line.",
+      "nine looping heroes for a cannabis lifestyle brand, covering the apparel drops and the Drink Loud beverage line.",
     videos: ["rove-heroes-01", "rove-heroes-02", "rove-heroes-03", "rove-heroes-04", "rove-heroes-05",
              "rove-heroes-06", "rove-heroes-07", "rove-heroes-08", "rove-heroes-09"]
   },
   {
     id: "songer-heroes",
-    title: "Animated email heroes",
+    title: "animated email heroes",
     client: "Songer",
     category: "Motion",
     tags: ["Motion", "Email", "Tech", "App", "Campaign"],
     year: "2025",
     summary:
-      "Six heroes for a songwriting app, most of them countdown-driven: Halloween, Black Friday, and the 92%-off early access run.",
+      "six heroes for a songwriting app, most of them countdown-driven: Halloween, Black Friday, and the 92%-off early access run.",
     videos: ["songer-heroes-01", "songer-heroes-02", "songer-heroes-03", "songer-heroes-04", "songer-heroes-05", "songer-heroes-06"]
   },
   {
     id: "puregenius-heroes",
-    title: "Animated email heroes",
+    title: "animated email heroes",
     client: "Pure Genius",
     category: "Motion",
     tags: ["Motion", "Email", "CPG", "Ecommerce", "Health"],
     year: "2025",
-    summary: "Four heroes for a 23g protein drink, from a back-in-stock alert to a daily-habit push carried by review screenshots.",
+    summary: "four heroes for a 23g protein drink, from a back-in-stock alert to a daily-habit push carried by review screenshots.",
     videos: ["puregenius-heroes-01", "puregenius-heroes-02", "puregenius-heroes-03", "puregenius-heroes-04"]
   },
   {
     id: "zillow-rentals-motion",
-    title: "Rentals campaign motion",
+    title: "rentals campaign motion",
     client: "Zillow Rentals",
     category: "Motion",
     tags: ["Motion", "Advertising", "Campaign", "Real Estate", "B2B"],
     year: "2025",
     summary:
-      "Seven pieces for the leasing-season launch, from teaser bumpers to a 79-second sizzle reel aimed at property managers.",
+      "seven pieces for the leasing-season launch, from teaser bumpers to a 79-second sizzle reel aimed at property managers.",
     videos: ["zillow-rentals-motion-01", "zillow-rentals-motion-02", "zillow-rentals-motion-03",
              "zillow-rentals-motion-04", "zillow-rentals-motion-05", "zillow-rentals-motion-06", "zillow-rentals-motion-07"]
   },
   {
     id: "zillow-product-motion",
-    title: "Product UI motion",
+    title: "product ui motion",
     client: "Zillow",
     category: "Motion",
     tags: ["Motion", "UI/UX", "Product Design", "Real Estate", "Tech"],
     year: "2025",
     summary:
-      "Screen-recorded product walkthroughs cut to music, including the property-management integrations flow and the OpenAI demo.",
+      "screen-recorded product walkthroughs cut to music, including the property-management integrations flow and the OpenAI demo.",
     videos: ["zillow-product-motion-01", "zillow-product-motion-02", "zillow-product-motion-03"]
   },
   {
     id: "dtc-email-heroes",
-    title: "Promotional email heroes",
-    client: "Various DTC brands",
+    title: "promotional email heroes",
+    client: "various dtc brands",
     category: "Motion",
     tags: ["Motion", "Email", "Ecommerce", "Jewelry", "Apparel", "Beauty"],
     year: "2025",
-    summary: "Three animated heroes built around a countdown: a flash sale, a sample sale and a swimwear push led by customer reviews.",
+    summary: "three animated heroes built around a countdown: a flash sale, a sample sale and a swimwear push led by customer reviews.",
     videos: ["dtc-email-heroes-01", "dtc-email-heroes-02", "dtc-email-heroes-03"]
   },
   {
     id: "gelmoment-packaging-video",
-    title: "Packaging range animation",
+    title: "packaging range animation",
     client: "GelMoment",
     category: "Motion",
     tags: ["Motion", "Packaging", "Beauty", "Product Photography"],
     year: "2026",
-    summary: "A vertical spot walking the full product range, one pack at a time.",
+    summary: "a vertical spot walking the full product range, one pack at a time.",
     videos: ["gelmoment-packaging-video-01"]
   },
   {
     id: "generac-promo-video",
-    title: "Generator promotion video",
+    title: "generator promotion video",
     client: "Generac dealer",
     category: "Motion",
     tags: ["Motion", "Advertising", "Home Services", "Lead Generation"],
     year: "2026",
-    summary: "A January promotion spot pricing out a home standby generator and its seven-year warranty.",
+    summary: "a January promotion spot pricing out a home standby generator and its seven-year warranty.",
     videos: ["generac-promo-video-01"]
   },
   {
     id: "sky18-film",
-    title: "Brand film",
+    title: "brand film",
     client: "Sky 18 Capital",
     category: "Motion",
     tags: ["Motion", "Finance", "B2B", "Brand Film"],
     year: "2026",
-    summary: "A 78-second film introducing a private lending firm.",
+    summary: "a 78-second film introducing a private lending firm.",
     videos: ["sky18-film-01"]
   },
   {
     id: "cne-deals-video",
-    title: "Season deals promo",
+    title: "season deals promo",
     client: "CNE",
     category: "Motion",
     tags: ["Motion", "Advertising", "Campaign", "Events"],
     year: "2025",
-    summary: "A widescreen promo for an annual insider list, with a PS5 and a ticket upgrade as the hook.",
+    summary: "a widescreen promo for an annual insider list, with a PS5 and a ticket upgrade as the hook.",
     videos: ["cne-deals-video-01"]
   },
   {
     id: "blaze-product-video",
-    title: "Product reveal",
+    title: "product reveal",
     client: "The Blaze BZ3",
     category: "Motion",
     tags: ["Motion", "Product Photography", "Accessories"],
     year: "2025",
-    summary: "A short reveal for an eyewear release, shot against black.",
+    summary: "a short reveal for an eyewear release, shot against black.",
     videos: ["blaze-product-video-01"]
   },
   {
     id: "sko-film",
-    title: "Marketing Challenger SKO film",
-    client: "Self-initiated",
+    title: "marketing Challenger SKO film",
+    client: "self-initiated",
     category: "Motion",
     tags: ["Motion", "Presentation", "Data Visualisation", "B2B"],
     year: "2026",
-    summary: "A sales-kickoff opener, built to run before the deck rather than inside it.",
+    summary: "a sales-kickoff opener, built to run before the deck rather than inside it.",
     videos: ["sko-film-01"]
   },
 
   /* --------------------------------- AI --------------------------------- */
   {
     id: "generac-ai-film",
-    title: "AI-generated campaign film",
+    title: "ai-generated campaign film",
     client: "Generac dealer",
     category: "AI",
     tags: ["AI", "Motion", "Advertising", "Home Services", "Character Design"],
     year: "2026",
     summary:
-      "A mascot-led campaign generated end to end with AI video, cut in four versions: two vertical, two widescreen, the longest running just under three minutes.",
+      "a mascot-led campaign generated end to end with ai video, cut in four versions: two vertical, two widescreen, the longest running just under three minutes.",
     videos: ["generac-ai-film-01", "generac-ai-film-02", "generac-ai-film-03", "generac-ai-film-04"]
   },
   {
     id: "ai-experiments",
-    title: "Image-to-video experiments",
-    client: "Self-initiated",
+    title: "image-to-video experiments",
+    client: "self-initiated",
     category: "AI",
     tags: ["AI", "Motion", "Product Photography", "R&D"],
     year: "2026",
-    summary: "Two tests turning a single still into motion, checking how far a generated camera move holds up on a product shot.",
+    summary: "two tests turning a single still into motion, checking how far a generated camera move holds up on a product shot.",
     videos: ["ai-experiments-01", "ai-experiments-02"]
   },
 
   /* ------------------------------- SOCIAL ------------------------------ */
   {
     id: "nancy-valdes-2026",
-    title: "Aesthetic medicine feed, 2026",
+    title: "aesthetic medicine feed, 2026",
     client: "Dra. Nancy Valdés",
     category: "Social",
     tags: ["Social", "Art Direction", "Healthcare", "Beauty", "Editorial", "Spanish"],
     year: "2026",
     summary:
-      "Five feed posts for an aesthetic medicine practice, in Spanish: hair loss, three biostimulators, Botox myths, laser hair removal in summer and peptides as a medical indication.",
+      "five feed posts for an aesthetic medicine practice, in Spanish: hair loss, three biostimulators, Botox myths, laser hair removal in summer and peptides as a medical indication.",
     images: ["nancy-2026-01", "nancy-2026-02", "nancy-2026-03", "nancy-2026-04", "nancy-2026-05"]
   },
   {
     id: "idunna-social-2026",
-    title: "Regenerative medicine feed",
+    title: "regenerative medicine feed",
     client: "IDUNNA",
     category: "Social",
     tags: ["Social", "Art Direction", "Healthcare", "Wellness", "Editorial", "Spanish"],
     year: "2026",
     summary:
-      "Seven feed posts for a regenerative medicine clinic, in Spanish: valuation before treatment, stem cells, a 59-ingredient session, peptides, real results and a September promotion.",
+      "seven feed posts for a regenerative medicine clinic, in Spanish: valuation before treatment, stem cells, a 59-ingredient session, peptides, real results and a September promotion.",
     images: ["idunna-2026-01", "idunna-2026-02", "idunna-2026-03", "idunna-2026-04", "idunna-2026-05", "idunna-2026-06", "idunna-2026-07"]
   },
   {
     id: "cosmedica-social",
-    title: "Aesthetic clinic social system",
+    title: "aesthetic clinic social system",
     client: "Cosmédica · Dra. Cristal Miranda",
     category: "Social",
     tags: ["Social", "Art Direction", "Beauty", "Healthcare", "Editorial", "Spanish"],
     year: "2025",
     summary:
-      "Ongoing Instagram system for an aesthetic medicine clinic, in Spanish. Treatment explainers, before-and-after comparisons and service menus.",
+      "ongoing Instagram system for an aesthetic medicine clinic, in Spanish. treatment explainers, before-and-after comparisons and service menus.",
     images: ["18-10", "18-17", "18-18", "18-13", "18-7", "18-16", "18-15", "18-11", "18-8", "18-9"]
   },
   {
     id: "nancy-valdes-social",
-    title: "Hormonal and aesthetic medicine social",
+    title: "hormonal and aesthetic medicine social",
     client: "Dra. Nancy Valdés",
     category: "Social",
     tags: ["Social", "Art Direction", "Healthcare", "Beauty", "Spanish"],
     year: "2025",
     summary:
-      "Feed content for a hormonal-optimisation and aesthetic medicine practice, including a filler-versus-biostimulator comparison and a Christmas campaign.",
+      "feed content for a hormonal-optimisation and aesthetic medicine practice, including a filler-versus-biostimulator comparison and a Christmas campaign.",
     images: ["3-25", "3-27", "3-28", "3-29", "3-30", "3-26", "3-31", "3-32", "3-34"]
   },
   {
     id: "iduna-social",
-    title: "Wellness brand feed",
+    title: "wellness brand feed",
     client: "IDUNA",
     category: "Social",
     tags: ["Social", "Art Direction", "Beauty", "Wellness", "Editorial", "Spanish"],
     year: "2025",
     summary:
-      "Monochrome social system for a body and wellness brand, positioned as \"a new approach to beauty and health\".",
+      "monochrome social system for a body and wellness brand, positioned as \"a new approach to beauty and health\".",
     images: ["3-19", "3-20", "3-21", "3-22", "3-23", "3-24", "3-33"]
   },
   {
     id: "ananda-social",
-    title: "Body treatment social posts",
+    title: "body treatment social posts",
     client: "Ananda Beauty Spot",
     category: "Social",
     tags: ["Social", "Beauty", "Spanish"],
     year: "2025",
-    summary: "Feed posts for a body-contouring and advanced aesthetics studio, in Spanish.",
+    summary: "feed posts for a body-contouring and advanced aesthetics studio, in Spanish.",
     images: ["18-5", "18-6"]
   },
 
@@ -766,18 +766,18 @@ const PROJECTS = [
     tags: ["Retail", "POS", "Print", "Dielines", "3D Mockup", "CPG", "Food & Beverage"],
     year: "2025",
     summary:
-      "Free-standing display units for a ginger-shot launch. Three structural options, each shown as a render plus the flat print panels that build it.",
+      "free-standing display units for a ginger-shot launch. three structural options, each shown as a render plus the flat print panels that build it.",
     images: ["171-36", "171-37", "171-38", "171-42", "171-44", "171-45"]
   },
   {
     id: "greenhouse-fridge",
-    title: "Grocery fridge takeovers",
+    title: "grocery fridge takeovers",
     client: "Greenhouse",
     category: "Retail",
     tags: ["Retail", "POS", "Print", "In-store", "CPG", "Food & Beverage"],
     year: "2025",
     summary:
-      "Full cooler wraps for a juice brand, photographed after install in grocery aisles.",
+      "full cooler wraps for a juice brand, photographed after install in grocery aisles.",
     images: ["171-31", "171-32", "171-33", "171-34"]
   },
   {
@@ -788,255 +788,255 @@ const PROJECTS = [
     tags: ["Retail", "POS", "3D Mockup", "Print", "CPG"],
     year: "2025",
     summary:
-      "Cooler graphics for the Protein+ shake launch, rendered side by side for retailer sign-off.",
+      "cooler graphics for the Protein+ shake launch, rendered side by side for retailer sign-off.",
     images: ["171-35", "171-39", "171-40"]
   },
 
   /* ------------------------------ PACKAGING ---------------------------- */
   {
     id: "pkg-vibrance",
-    title: "Vibrance hair dye packaging",
+    title: "vibrance hair dye packaging",
     client: "GelMoment",
     category: "Packaging",
     tags: ["Packaging", "Dielines", "Print", "Beauty", "Bilingual EN/FR"],
     year: "2025",
     summary:
-      "Carton and label system for a temporary hair dye range, dielines through to retail and social collateral.",
+      "carton and label system for a temporary hair dye range, dielines through to retail and social collateral.",
     images: ["156-30"]
   },
   {
     id: "pkg-contour",
-    title: "Highlight & contour stick packaging",
+    title: "highlight & contour stick packaging",
     client: "GelMoment",
     category: "Packaging",
     tags: ["Packaging", "Dielines", "Print", "Beauty", "Bilingual EN/FR"],
     year: "2025",
-    summary: "Bilingual carton and usage collateral for a duo highlight and contour stick.",
+    summary: "bilingual carton and usage collateral for a duo highlight and contour stick.",
     images: ["156-40"]
   },
   {
     id: "pkg-tea",
-    title: "Tea Time sampler packaging",
+    title: "tea time sampler packaging",
     client: "GelMoment",
     category: "Packaging",
     tags: ["Packaging", "Dielines", "Print", "Illustration", "Bilingual EN/FR"],
     year: "2025",
     summary:
-      "Illustrated sampler pack for the seasonal tea collection, with matching promo assets.",
+      "illustrated sampler pack for the seasonal tea collection, with matching promo assets.",
     images: ["156-50"]
   },
   {
     id: "pkg-nailwraps",
-    title: "Glam & Go nail wraps packaging",
+    title: "glam & go nail wraps packaging",
     client: "GelMoment",
     category: "Packaging",
     tags: ["Packaging", "Dielines", "Print", "Beauty"],
     year: "2025",
-    summary: "Sleeve and insert for a gel nail wrap line, plus the pattern range presentation.",
+    summary: "sleeve and insert for a gel nail wrap line, plus the pattern range presentation.",
     images: ["156-61"]
   },
   {
     id: "pkg-eyeliner",
-    title: "Gel eyeliner packaging",
+    title: "gel eyeliner packaging",
     client: "GelMoment",
     category: "Packaging",
     tags: ["Packaging", "Dielines", "Print", "Beauty", "Bilingual EN/FR"],
     year: "2025",
-    summary: "Carton, spec sheet and launch collateral for the Gel Eyeliner and Instigator liner.",
+    summary: "carton, spec sheet and launch collateral for the Gel Eyeliner and Instigator liner.",
     images: ["156-72"]
   },
   {
     id: "pkg-lashes",
-    title: "Lashes & tweezers packaging",
+    title: "lashes & tweezers packaging",
     client: "GelMoment",
     category: "Packaging",
     tags: ["Packaging", "Dielines", "Print", "Beauty"],
     year: "2025",
     summary:
-      "One-step lash and tweezer kit. Pack layout, sticker application spec and the campaign imagery.",
+      "one-step lash and tweezer kit. pack layout, sticker application spec and the campaign imagery.",
     images: ["156-82"]
   },
 
   /* ------------------------------ WEB & UI ----------------------------- */
   {
     id: "ugc-julia-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Julia Andrade",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://julia-andrade-ugc.lovable.app/",
     images: ["ugc-julia-01"]
   },
   {
     id: "ugc-elena-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Elena Duarte",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://elena-duarte-ugc.lovable.app/",
     images: ["ugc-elena-01"]
   },
   {
     id: "ugc-valeria-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Valeria Ríos",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://portafolio-ugc-esencial.lovable.app/",
     images: ["ugc-valeria-01"]
   },
   {
     id: "ugc-renata-solis-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Renata Solís",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://renata-solis-ugc.lovable.app/",
     images: ["ugc-renata-solis-01"]
   },
   {
     id: "ugc-camila-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Camila Ferrer",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://camila-ferrer-ugc.lovable.app/",
     images: ["ugc-camila-01"]
   },
   {
     id: "ugc-renata-vidal-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Renata Vidal",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://renata-vidal-ugc.lovable.app/",
     images: ["ugc-renata-vidal-01"]
   },
   {
     id: "ugc-sofia-portfolio",
-    title: "UGC creator portfolio template",
+    title: "ugc creator portfolio template",
     client: "Sofía Marín",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Spanish"],
     year: "2026",
     summary:
-      "One-page portfolio for a UGC creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. Part of a set of portfolio templates sold to creators.",
+      "one-page portfolio for a ugc creator, in Spanish: vertical video gallery, brands, services and rates, reviews and a WhatsApp contact. part of a set of portfolio templates sold to creators.",
     link: "https://sofia-marin-ugc.lovable.app/",
     images: ["ugc-sofia-01"]
   },
   {
     id: "ananda-site",
-    title: "Aesthetic clinic website",
+    title: "aesthetic clinic website",
     client: "Ananda Beauty Spot",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Beauty", "Healthcare", "Spanish"],
     year: "2026",
     summary:
-      "Mobile-first site for a body-contouring clinic in Monclova, in Spanish: treatments with prices, the founder's story, FAQs and WhatsApp booking.",
+      "mobile-first site for a body-contouring clinic in Monclova, in Spanish: treatments with prices, the founder's story, FAQs and WhatsApp booking.",
     link: "https://anandabeautyspot.com/",
     images: ["ananda-site-01"]
   },
   {
     id: "coastal-turf",
-    title: "Synthetic turf website",
+    title: "synthetic turf website",
     client: "Coastal Synthetic Turf",
     category: "Web & UI",
     tags: ["Web & UI", "Landing Page", "Lead Generation", "Home Services"],
     year: "2026",
     summary:
-      "Homepage and putting-greens page for a Florida synthetic turf installer: surfaces by use, project gallery, warranty and a free-quote path from six locations.",
+      "homepage and putting-greens page for a Florida synthetic turf installer: surfaces by use, project gallery, warranty and a free-quote path from six locations.",
     link: "https://coastal-turf-home.lovable.app/",
     images: ["coastal-turf-01", "coastal-turf-02"]
   },
   {
     id: "doctronic",
-    title: "Telehealth landing page",
+    title: "telehealth landing page",
     client: "Doctronic",
     category: "Web & UI",
     tags: ["Web", "Landing Page", "Responsive", "UI/UX", "Healthcare"],
     year: "2025",
     summary:
-      "GLP-1 telehealth evaluation flow for desktop and mobile. Licensing and privacy signals sit above the form, and the first step asks for one field.",
+      "GLP-1 telehealth evaluation flow for desktop and mobile. licensing and privacy signals sit above the form, and the first step asks for one field.",
     images: ["137-618", "137-1477"]
   },
   {
     id: "argento-registry",
-    title: "Luxury wedding registry site",
+    title: "luxury wedding registry site",
     client: "il'argento",
     category: "Web & UI",
     tags: ["Web & UI", "Ecommerce", "Luxury", "Landing Page", "Jewelry"],
-    summary: "A guided registry experience for a luxury tableware retailer: curated brand partners, in-person design sessions, cash funds and a registry finder.",
+    summary: "a guided registry experience for a luxury tableware retailer: curated brand partners, in-person design sessions, cash funds and a registry finder.",
     link: "https://argent-whisper.lovable.app/",
     images: ["argento-registry-01"]
   },
   {
     id: "polar-monkeys-one",
-    title: "Cold plunge product page",
+    title: "cold plunge product page",
     client: "Polar Monkeys",
     category: "Web & UI",
     tags: ["Web & UI", "Ecommerce", "Product Design", "Landing Page", "Wellness"],
-    summary: "A single-product page built around one claim: temperature. Specs, comparison table and configuration carry the argument from headline to order.",
+    summary: "a single-product page built around one claim: temperature. specs, comparison table and configuration carry the argument from headline to order.",
     link: "https://polar-one-zen.lovable.app/polar-monkeys-one",
     images: ["polar-monkeys-one-01"]
   },
   {
     id: "pro-performance-md",
-    title: "Wholesale provider homepage",
+    title: "wholesale provider homepage",
     client: "Pro Performance MD",
     category: "Web & UI",
     tags: ["Web & UI", "B2B", "Healthcare", "Landing Page", "Ecommerce"],
-    summary: "A gated wholesale homepage for licensed providers: verification flow, product catalogue, account management and a four-step onboarding path.",
+    summary: "a gated wholesale homepage for licensed providers: verification flow, product catalogue, account management and a four-step onboarding path.",
     link: "https://perform-access-app.lovable.app/",
     images: ["pro-performance-md-01"]
   },
   {
     id: "morelia-paletas",
-    title: "Gourmet paletas ecommerce site",
+    title: "gourmet paletas ecommerce site",
     client: "Morelia Gourmet Paletas",
     category: "Web & UI",
     tags: ["Web & UI", "Ecommerce", "Food & Beverage", "Landing Page", "Franchise"],
-    summary: "A full storefront for a handcrafted paleta brand: build-your-own flavour flow, a shop finder across three countries, franchise enquiry and gift cards.",
+    summary: "a full storefront for a handcrafted paleta brand: build-your-own flavour flow, a shop finder across three countries, franchise enquiry and gift cards.",
     link: "https://paleta-joyful-redo.lovable.app/",
     images: ["morelia-paletas-01"]
   },
   {
     id: "sky18-site",
-    title: "Private lending website",
+    title: "private lending website",
     client: "Sky 18 Capital",
     category: "Web & UI",
     tags: ["Web & UI", "Finance", "B2B", "Landing Page", "Lead Generation"],
-    summary: "The live site for a Florida private lender: the three loan programs, a five-step funding review, a document checklist, a market map and a deal-submission form.",
+    summary: "the live site for a Florida private lender: the three loan programs, a five-step funding review, a document checklist, a market map and a deal-submission form.",
     link: "https://sky18capital.com/",
-    linkLabel: "Open the live site",
+    linkLabel: "open the live site",
     images: ["sky18-site-01"]
   },
   {
     id: "carevio",
-    title: "Healthcare app UI",
+    title: "healthcare app ui",
     client: "Carevio",
     category: "Web & UI",
     tags: ["UI/UX", "Product Design", "Mobile App", "Healthcare", "Design System"],
     year: "2026",
     summary:
-      "Onboarding, dashboard and account screens for a care-management app, shown with the component and colour foundations underneath.",
+      "onboarding, dashboard and account screens for a care-management app, shown with the component and colour foundations underneath.",
     images: ["244-1536"]
   },
   {
@@ -1047,71 +1047,71 @@ const PROJECTS = [
     tags: ["Web", "Landing Page", "Ecommerce", "Supplements", "Fitness"],
     year: "2025",
     summary:
-      "Product page for the BURN20 fat burner programme, running the daily routine, then the results timeline, then 136,000 customer reviews.",
+      "product page for the BURN20 fat burner programme, running the daily routine, then the results timeline, then 136,000 customer reviews.",
     images: ["137-1478"]
   },
   {
     id: "generac-landing",
-    title: "Generator dealer landing pages",
+    title: "generator dealer landing pages",
     client: "Generac dealer",
     category: "Web & UI",
     tags: ["Web", "Landing Page", "Lead Generation", "Home Services"],
     year: "2025",
     summary:
-      "Two lead-generation pages for home standby generators, one led by the offer and one by service area. Both end in a free assessment form.",
+      "two lead-generation pages for home standby generators, one led by the offer and one by service area. both end in a free assessment form.",
     images: ["61-3", "97-418"]
   },
   {
     id: "nole",
-    title: "Hair care sampling landing page",
+    title: "hair care sampling landing page",
     client: "NOLE",
     category: "Web & UI",
     tags: ["Web", "Landing Page", "Ecommerce", "Beauty", "CPG"],
     year: "2025",
     summary:
-      "Free-sample landing page for a natural hair care line, walking through the five scents and the plastic-free promise.",
+      "free-sample landing page for a natural hair care line, walking through the five scents and the plastic-free promise.",
     images: ["9-3"]
   },
   {
     id: "fragrance-sampler",
-    title: "Fragrance sampler landing page",
-    client: "Fragrance brand",
+    title: "fragrance sampler landing page",
+    client: "fragrance brand",
     category: "Web & UI",
     tags: ["Web", "Landing Page", "Ecommerce", "Beauty", "Editorial"],
     year: "2025",
     summary:
-      "Sampling page for three signature scents, told through still life.",
+      "sampling page for three signature scents, told through still life.",
     images: ["9-6"]
   },
   {
     id: "villa-stari-mlin",
-    title: "Villa website",
+    title: "villa website",
     client: "Villa Stari Mlin",
     category: "Web & UI",
     tags: ["Web", "Hospitality", "Editorial", "Travel"],
     year: "2025",
-    summary: "Booking site for a Mediterranean holiday villa. Large photography, short copy.",
+    summary: "booking site for a Mediterranean holiday villa. large photography, short copy.",
     images: ["3-41"]
   },
   {
     id: "easynerdy",
-    title: "B2B services website",
+    title: "b2b services website",
     client: "easynerdy",
     category: "Web & UI",
     tags: ["Web", "B2B", "Tech", "Lead Generation"],
     year: "2025",
-    summary: "Productivity-consulting site covering services, process and client proof.",
+    summary: "productivity-consulting site covering services, process and client proof.",
     images: ["3-42"]
   },
 
   /* ------------------------------ BRANDING ----------------------------- */
   {
     id: "sky18-rebrand",
-    title: "Rebrand and identity system",
+    title: "rebrand and identity system",
     client: "Sky 18 Capital",
     category: "Branding",
     tags: ["Branding", "Identity", "Logo", "Finance", "Design System", "Email", "Social"],
-    summary: "A rebrand for a private lending firm: a skyline mark with horizontal, stacked and symbol-only lockups, light and dark applications, a five-colour palette, and the system carried into the website, email newsletter, email signature and LinkedIn graphics.",
+    summary: "a rebrand for a private lending firm: a skyline mark with horizontal, stacked and symbol-only lockups, light and dark applications, a five-colour palette, and the system carried into the website, email newsletter, email signature and LinkedIn graphics.",
     images: [
       "sky18-rebrand-01", "sky18-rebrand-02", "sky18-rebrand-03", "sky18-rebrand-04",
       "sky18-rebrand-05", "sky18-rebrand-06", "sky18-rebrand-07", "sky18-rebrand-08"
@@ -1119,13 +1119,13 @@ const PROJECTS = [
   },
   {
     id: "cafe-cafe",
-    title: "Brand identity",
+    title: "brand identity",
     client: "Café Café",
     category: "Branding",
     tags: ["Branding", "Art Direction", "Print", "Logo", "Hospitality", "Spanish"],
     year: "2025",
     summary:
-      "Full identity for a neighbourhood coffee shop. Hand-drawn smile mark, an ochre and maroon palette, uniforms and signage, and a voice that repeats itself: \"repite después de mí\".",
+      "full identity for a neighbourhood coffee shop. hand-drawn smile mark, an ochre and maroon palette, uniforms and signage, and a voice that repeats itself: \"repite después de mí\".",
     images: [
       "3-17-01", "3-17-02", "3-17-03", "3-17-04", "3-17-05",
       "3-17-06", "3-17-07", "3-17-08", "3-17-09", "3-17-10"
@@ -1133,32 +1133,32 @@ const PROJECTS = [
   },
   {
     id: "manara",
-    title: "Brand identity",
+    title: "brand identity",
     client: "Manara",
     category: "Branding",
     tags: ["Branding", "Logo", "Interior", "Retail"],
     year: "2025",
-    summary: "Identity and applications for a furniture and homeware brand, using a soft gradient-lit palette.",
+    summary: "identity and applications for a furniture and homeware brand, using a soft gradient-lit palette.",
     images: ["3-2"]
   },
   {
     id: "wyne",
-    title: "Brand identity",
+    title: "brand identity",
     client: "Wyne",
     category: "Branding",
     tags: ["Branding", "Logo", "Print", "Hospitality", "Menu Design"],
     year: "2025",
-    summary: "Dark identity for a wine bar, applied to menus, labels, uniforms and signage.",
+    summary: "dark identity for a wine bar, applied to menus, labels, uniforms and signage.",
     images: ["3-3"]
   },
   {
     id: "adapt-cafe",
-    title: "Brand identity",
+    title: "brand identity",
     client: "Adapt Cafe",
     category: "Branding",
     tags: ["Branding", "Logo", "Hospitality", "Editorial"],
     year: "2025",
-    summary: "Black-and-white identity for a specialty cafe, shown on signage, packaging and print.",
+    summary: "black-and-white identity for a specialty cafe, shown on signage, packaging and print.",
     images: ["3-4"]
   },
   {
@@ -1169,53 +1169,53 @@ const PROJECTS = [
     tags: ["Branding", "Logo", "Wellness", "Print", "Editorial"],
     year: "2025",
     summary:
-      "Identity for a pilates studio: serif wordmark, one red accent, photography of bodies in motion.",
+      "identity for a pilates studio: serif wordmark, one red accent, photography of bodies in motion.",
     images: ["3-5"]
   },
   {
     id: "nancy-valdes-brand",
-    title: "Personal practice identity",
+    title: "personal practice identity",
     client: "Dra. Nancy Valdés",
     category: "Branding",
     tags: ["Branding", "Logo", "Healthcare", "Beauty", "Spanish"],
     year: "2025",
     summary:
-      "Personal-practice identity for an aesthetic medicine doctor, monogram and palette through to social and print.",
+      "personal-practice identity for an aesthetic medicine doctor, monogram and palette through to social and print.",
     images: ["3-6"]
   },
 
   /* ---------------------------- PRESENTATIONS -------------------------- */
   {
     id: "deck-digital-transformation",
-    title: "Digital transformation pitch deck",
-    client: "Consulting",
+    title: "digital transformation pitch deck",
+    client: "consulting",
     category: "Presentations",
     tags: ["Presentation", "Pitch Deck", "Data Visualisation", "Consulting", "B2B"],
     year: "2026",
     summary:
-      "Pitch deck on reinventing business through technology. Orange on black, with before-and-after data slides.",
+      "pitch deck on reinventing business through technology. orange on black, with before-and-after data slides.",
     images: ["213-31"]
   },
   {
     id: "deck-orbitoshift",
-    title: "Crypto investor deck",
+    title: "crypto investor deck",
     client: "Orbitoshift",
     category: "Presentations",
     tags: ["Presentation", "Pitch Deck", "Finance", "Crypto", "Data Visualisation"],
     year: "2026",
     summary:
-      "Investor deck for decentralised financial infrastructure, blue 3D motif and hard numbers.",
+      "investor deck for decentralised financial infrastructure, blue 3D motif and hard numbers.",
     images: ["213-32"]
   },
   {
     id: "deck-trace-ai",
-    title: "Company overview deck",
+    title: "company overview deck",
     client: "Trace AI",
     category: "Presentations",
     tags: ["Presentation", "Pitch Deck", "AI", "Tech", "B2B"],
     year: "2026",
     summary:
-      "Capabilities and company-overview deck for an AI business: market thesis, core capabilities, founding team.",
+      "capabilities and company-overview deck for an ai business: market thesis, core capabilities, founding team.",
     images: ["213-33"]
   }
 ];

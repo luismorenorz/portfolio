@@ -41,7 +41,6 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  text-transform: lowercase;            /* the whole site is set in lowercase */
 }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -295,13 +294,12 @@ html.lenis, html.lenis body { height: auto; }
   font-size: clamp(20px, 1.95vw, 29px);
   line-height: 1.38;
   letter-spacing: -.012em;
-  text-transform: none;                 /* long reading copy keeps its capitals */
   color: var(--paper);
 }
 .js .rise { opacity: 0; transform: translate3d(0, 36px, 0); filter: blur(6px); transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out), filter 1.1s var(--ease-out); }
 .js .rise.in { opacity: 1; transform: none; filter: none; }
 
-.cap { margin-top: 14px; max-width: 70ch; color: var(--dim); text-transform: none; }
+.cap { margin-top: 14px; max-width: 70ch; color: var(--dim); }
 
 /* full bleed: the frame opens as it arrives, the picture drifts inside it */
 .sec-full figure { position: relative; overflow: hidden; border-radius: 6px; will-change: clip-path; }
@@ -335,7 +333,6 @@ html.lenis, html.lenis body { height: auto; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
   font-size: 14px;
   line-height: 1.4;
-  text-transform: none;
 }
 
 .row { display: grid; gap: var(--gap); align-items: start; }
@@ -352,7 +349,7 @@ html.lenis, html.lenis body { height: auto; }
 .sec-aside img { width: 100%; height: auto; }
 .sec-aside div { grid-column: 8 / span 4; }
 .sec-aside h3 { font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.025em; line-height: 1.05; margin-bottom: 18px; }
-.sec-aside p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; text-transform: none; color: var(--dim); }
+.sec-aside p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; color: var(--dim); }
 
 .sec-quote { padding: 0 var(--pad); margin-top: var(--air); }
 .quote { max-width: 18ch; margin-left: auto; text-align: right; }
