@@ -813,6 +813,7 @@
 
   /* Case studies that used to live here. Their links are out in the world. */
   var RETIRED = { "rove": "rove-campaigns" };
+  STORIES_ALL.forEach(function (s) { if (s.paused) RETIRED[s.id] = s.projects[0]; });
 
   var id = new URLSearchParams(location.search).get("story");
   var story = STORIES.filter(function (s) { return s.id === id; })[0];

@@ -11,12 +11,8 @@
       cTitle = sec.querySelector(".cases-title"), cMeta = sec.querySelector(".cases-meta"),
       info = sec.querySelector(".cases-info");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // the strongest first; anything not named here follows in data order
-  var ORDER = ["nancy", "gsc", "coastal", "gut1", "sky18"];
-  var LIST = STORIES.slice().sort(function (a, b) {
-    var ia = ORDER.indexOf(a.id), ib = ORDER.indexOf(b.id);
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-  });
+  // order lives in data/stories.js
+  var LIST = STORIES.slice();
   var N = LIST.length;
   var big = sec.querySelector(".cases-big"), head = sec.querySelector(".cases-head");
   function num(i) { return (i < 9 ? "0" : "") + (i + 1); }

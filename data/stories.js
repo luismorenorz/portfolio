@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
    SELECTED STORIES
    ---------------------------------------------------------------------------
-   Four long-form case studies. Everything here is written from what is
+   The long-form case studies, in the order the site shows them. Everything here is written from what is
    actually visible in the work: no invented results, metrics or testimonials.
 
    Each story reuses assets that already exist in the portfolio. `projects`
@@ -23,222 +23,10 @@
      { kind: "carousel", images, ig, caption }       one post, its slides sliding through the frame
 --------------------------------------------------------------------------- */
 
-const STORIES = [
-  {
-    id: "coastal",
-    number: "01",
-    client: "Coastal Synthetic Turf",
-    title: "a site brought up to date",
-    disciplines: ["web & ui", "advertising", "motion"],
-    year: "2026",
-    role: "designer",
-    deliverables: [
-      "homepage redesign",
-      "putting-greens page",
-      "Meta static ads",
-      "city versions for six markets",
-      "Google display for Top Turf",
-      "before-and-after film"
-    ],
-    line: "a turf installer's website made modern, and everything that points to it.",
-    cover: { image: "coastal-film-still" },
-    next: "gut1",
-    projects: ["coastal-turf"],
-    sections: [
-      { kind: "text", title: "overview",
-        body: "Coastal Synthetic Turf installs artificial grass across Florida, from Tampa and Orlando to Naples, Jupiter and Jacksonville. in 2026 i redesigned their website, a new homepage and a page of its own for putting greens, and made the ads and the short film that send people to it." },
-
-      { kind: "full", video: "coastal-film-01",
-        caption: "from bare, to barefoot: a dry backyard turns green in sixteen seconds, then closes on a free estimate." },
-
-      { kind: "text", title: "challenge",
-        body: "a turf company sells a finished yard, and the website is where a homeowner decides whether to believe it. the brief was to bring the site up to date: a cleaner, modern layout, real installs up front instead of promises, surfaces sorted by what people actually use them for, and the free estimate never more than one tap away, from any of six locations." },
-
-      { kind: "full", image: "coastal-turf-01",
-        caption: "the new homepage, top to bottom." },
-
-      { kind: "text", title: "sorted by use",
-        body: "nobody shops for turf in the abstract. they shop for a yard the dog can run on, a pool deck that stays cool, a front lawn that never needs mowing. the homepage leads with those uses, backs each one with a project photo, and lets the warranty and the six locations answer the last questions before the form." },
-
-      { kind: "full", image: "coastal-turf-02",
-        caption: "putting greens, on a page of their own." },
-
-      { kind: "quote", text: "show the finished yard first." },
-
-      { kind: "text", title: "putting greens",
-        body: "putting greens are a different buyer with a different budget, so they got their own page instead of a line on the homepage. it speaks to the golfer: short game, custom shapes, the green in the backyard at golden hour, and the same free estimate at the end." },
-
-      { kind: "text", title: "what points to it",
-        body: "every ad ends on a free estimate, so every ad is a door into the new site. the statics keep the same look: real yards, the green of the logo, a dog on the lawn, mud that dries in an hour, an evening on the patio, five reasons to switch. each one ships in 4:5 and 9:16." },
-
-      { kind: "flight", words: ["feed", "yard"], tag: "Instagram · @coastalsyntheticturf",
-        ig: [{ prefix: "coastal", handle: "coastalsyntheticturf", avatar: "coastal-avatar" }],
-        images: ["coastal-r1-01", "coastal-ad-01", "coastal-ad-03", "coastal-ad-05", "coastal-r1-02", "coastal-ad-08", "coastal-ad-09", "coastal-ad-02", "coastal-r1-03", "coastal-ad-04", "coastal-ad-06", "coastal-ad-11", "coastal-ad-07", "coastal-ad-10"],
-        caption: "paid social for the free estimate." },
-
-      { kind: "text", title: "one ad, six cities",
-        body: "Florida is not one market. the city static runs the same layout in Tampa, Orlando, Naples, Jacksonville, Jupiter and Fort Myers, each with its own phone number, so the ad reads as local and the call goes to the market it came from." },
-
-      { kind: "strip", ig: { handle: "coastalsyntheticturf", avatar: "coastal-avatar" },
-        images: ["coastal-city-01", "coastal-city-02", "coastal-city-03", "coastal-city-04", "coastal-city-05", "coastal-city-06"],
-        caption: "one layout, six markets, six phone numbers." },
-
-      { kind: "text", title: "Top Turf",
-        body: "Top Turf is the factory side of the business, in Doral, and it runs on Google instead of the feed. same look, other placements: where the turf comes from, the rating, and a Spanish version for South Florida." },
-
-      { kind: "trio", images: ["topturf-01", "topturf-02", "topturf-03"],
-        caption: "Google display: straight from the source, 4.7 stars from 220 reviews, and the Spanish version." },
-
-      { kind: "text", title: "holding it together",
-        body: "the film, the ads in six cities, the Google placements and both pages share one green, one photo style and one ending: a free estimate. whatever a homeowner sees first, the site they land on looks like the company they were promised." },
-
-      { kind: "finale", image: "coastal-film-end",
-        caption: "golden hour on a backyard putting green, a frame from the film work." }
-    ]
-  },
-
-  {
-    id: "gut1",
-    number: "02",
-    client: "equilibri-o",
-    title: "ai product universe",
-    disciplines: ["advertising", "ai-assisted", "product imagery"],
-    year: "2026",
-    role: "designer",
-    deliverables: [
-      "studio product imagery",
-      "texture and ingredient shots",
-      "packaging-format concepts",
-      "lifestyle scenes",
-      "atmospheric brand imagery",
-      "one-palette art direction"
-    ],
-    line: "a whole product world for one tub, generated rather than shot.",
-    cover: { image: "equilibrio-gut1-01" },
-    next: "sky18",
-    projects: ["equilibrio-gut1"],
-    sections: [
-      { kind: "text", title: "overview",
-        body: "Gut 1 is a single product: a 435 g tub of lemon-lychee powder, a fiber, prebiotic, enzyme, electrolyte and amino-acid blend. fifteen images build the entire visual world around it, all ai-assisted, all held to one palette." },
-
-      { kind: "text", title: "challenge",
-        body: "a launch product has no photo library, and a campaign needs one before it can start. there is no budget logic in booking a studio, a stylist, a model and a location for a single sku with no history. the pack design is real and fixed. everything around it had to be made." },
-
-      { kind: "text", title: "creative approach",
-        body: "rather than generate fifteen unrelated images, i worked in four families: studio, texture, format and life. each answers a different question a buyer asks, and together they cover a launch. what is it, what is inside, how does it arrive, and who is it for." },
-
-      { kind: "trio", images: ["equilibrio-gut1-04", "equilibrio-gut1-05", "equilibrio-gut1-06"],
-        caption: "studio: a reflective sweep, a plinth in hard light, and a block with the shadow thrown long." },
-
-      { kind: "text", title: "one light, one palette",
-        body: "what makes a generated set read as one shoot is discipline about light. every studio frame takes the same key from the upper left and the same sage-on-bone palette, so the shadows fall the same way from image to image and the label holds the same value. nothing here is warmer or cooler than anything else." },
-
-      { kind: "quote", text: "the pack never changes. everything around it does." },
-
-      { kind: "aside", image: "equilibrio-gut1-11", title: "what is inside",
-        body: "three tubs stacked with the middle one tipped and the powder running out onto the surface. it is the only frame that opens the product, and it is the one that makes the other fourteen credible: without it the tub is a shape, and with it there is something to buy." },
-
-      { kind: "trio", images: ["equilibrio-gut1-09", "equilibrio-gut1-10", "equilibrio-gut1-14"],
-        caption: "format: a moulded pulp tray, a loose flat lay, and a clear carry bag." },
-
-      { kind: "text", title: "how it arrives",
-        body: "the format family does work beyond advertising. a pulp tray, a scattered set and a transparent multipack are three subscription and retail scenarios rendered before anyone commits to tooling. they are proposals as much as they are assets, and they cost nothing to revise." },
-
-      { kind: "trio", images: ["equilibrio-gut1-03", "equilibrio-gut1-07", "equilibrio-gut1-08"],
-        caption: "life: a hand reaching across a kitchen counter, the tub held at the waist in activewear, and a glass poured at home." },
-
-      { kind: "text", title: "people, kept quiet",
-        body: "the lifestyle frames stay deliberately low-key. no faces held to camera, no expression selling a feeling. a hand reaching, a torso, someone drinking while looking away. that keeps the product as the subject and stays out of the uncanny territory that generated faces walk into." },
-
-      { kind: "duo", images: ["equilibrio-gut1-13", "equilibrio-gut1-15"],
-        caption: "atmosphere: caustics through shallow water, and the tub held up against cloud." },
-
-      { kind: "duo", images: ["equilibrio-gut1-01", "equilibrio-gut1-02"],
-        caption: "carried: a string market bag with lemons, and the tub going into a gym bag." },
-
-      { kind: "flight", words: ["fifteen", "frames"], tag: "studio, texture, format, life",
-        images: ["equilibrio-gut1-04", "equilibrio-gut1-11", "equilibrio-gut1-09", "equilibrio-gut1-03", "equilibrio-gut1-13", "equilibrio-gut1-05", "equilibrio-gut1-10", "equilibrio-gut1-07", "equilibrio-gut1-01", "equilibrio-gut1-06", "equilibrio-gut1-14", "equilibrio-gut1-08", "equilibrio-gut1-15", "equilibrio-gut1-02", "equilibrio-gut1-12"],
-        caption: "the whole set, one tub in every frame." },
-
-      { kind: "text", title: "what the library was for",
-        body: "the challenge was a launch with nothing to show, and the fifteen frames were never the end product. they were what let the campaign start. the same tub, the same light and the same sage carried straight into paid social: twenty-one ads, each a different way into one claim, five bottles or one scoop. a notes-app list, a text thread, a search bar, the co-founder holding the tub. because the product already existed as a rendered asset, a new angle cost a layout, not a shoot." },
-
-      { kind: "wall", ig: { handle: "equilibri.o", avatar: "eq-avatar" },
-        images: ["eq-ad-11", "eq-gut1-ads-01", "eq-ad-01", "eq-ad-05", "eq-ad-12", "eq-gut1-ads-02", "eq-ad-02", "eq-ad-08", "eq-ad-13", "eq-gut1-ads-03", "eq-ad-03", "eq-ad-06", "eq-ad-14", "eq-gut1-ads-04", "eq-ad-04", "eq-ad-07", "eq-ad-15", "eq-gut1-ads-05", "eq-ad-09", "eq-ad-10", "eq-ad-16"],
-        caption: "twenty-one ads from the Gut 1 launch." },
-
-      { kind: "text", title: "holding it together",
-        body: "fifteen images, one sage green, one light direction, one pack rendered consistently enough that the label reads the same in every frame. the set is meant to be used together, and the rule that makes that possible is the one it never breaks." },
-
-      { kind: "finale", image: "equilibrio-gut1-12",
-        caption: "one tub, one pedestal, nothing else in the room." }
-    ]
-  },
-
-  {
-    id: "sky18",
-    number: "03",
-    client: "Sky 18 Capital",
-    title: "rebrand and rollout",
-    disciplines: ["branding", "web & ui", "motion"],
-    year: "2026",
-    role: "designer",
-    deliverables: [
-      "logotype and mark",
-      "colour and type system",
-      "website design",
-      "email newsletter and signature",
-      "LinkedIn graphics",
-      "brand film"
-    ],
-    line: "a private lender rebuilt from the mark out to the live site.",
-    cover: { image: "sky18-rebrand-01" },
-    next: "nancy",
-    projects: ["sky18-rebrand", "sky18-site", "sky18-film"],
-    sections: [
-      { kind: "text", title: "overview",
-        body: "Sky 18 Capital is a private lending firm in North Miami that funds real estate investors. the rebrand covers the mark, the palette, the website, the email system and the social graphics, and ends with the live site at sky18capital.com and a brand film." },
-
-      { kind: "text", title: "challenge",
-        body: "private lending sells on trust and speed at the same time. the identity had to look like an institution a broker would send a deal to, and still move at the pace the category promises. nothing in the category's usual toolkit — stock skylines, gold gradients — does both." },
-
-      { kind: "duo", images: ["sky18-rebrand-01", "sky18-rebrand-03"],
-        caption: "the lockup set on charcoal and on white: horizontal, stacked and the mark on its own." },
-
-      { kind: "text", title: "the mark",
-        body: "the symbol reads two ways at once: a skyline of vertical bars and a bar chart. it carries the property side and the capital side in one shape, and it survives being shrunk to a favicon or a LinkedIn avatar because it has no detail to lose." },
-
-      { kind: "quote", text: "capital that moves as fast as your next deal." },
-
-      { kind: "aside", image: "sky18-rebrand-05", title: "palette",
-        body: "five named colours: Charcoal Trust, Skyline Blue, Capital Blue, Limestone White and Sandstone Beige. the blues carry the finance signal, and the two warm neutrals keep the documents and long-form pages from reading as cold." },
-
-      { kind: "text", title: "the site",
-        body: "the website was designed around the questions an investor actually arrives with. three loan programs — fix and flip, bridge loans and ground-up construction — then a five-step funding review, a checklist of the documents to prepare before requesting terms, a map of the Florida markets served, a comparison table across programs, and a form to submit a deal." },
-
-      { kind: "full", image: "sky18-site-01",
-        caption: "the live site at sky18capital.com, top to bottom." },
-
-      { kind: "text", title: "the system in use",
-        body: "beyond the site, the identity had to hold in the places a lender actually appears: a campaign newsletter, an email signature that doubles as a business card, and a LinkedIn set covering the profile banner, the post format and the profile frame." },
-
-      { kind: "trio", images: ["sky18-rebrand-06", "sky18-rebrand-07", "sky18-rebrand-08"],
-        caption: "email newsletter, email signature and the LinkedIn graphics." },
-
-      { kind: "text", title: "motion",
-        body: "a 78-second brand film closes the rollout, introducing the firm and the three programs in the same palette and type the rest of the system uses." },
-
-      { kind: "reel", videos: ["sky18-film-01"],
-        caption: "the brand film." },
-
-      { kind: "full", image: "sky18-rebrand-02",
-        caption: "we are private lenders." }
-    ]
-  },
-
+const STORIES_ALL = [
   {
     id: "nancy",
-    number: "04",
+    number: "01",
     client: "Dra. Nancy Valdés",
     title: "beauty from the inside out",
     disciplines: ["branding", "art direction", "social"],
@@ -255,7 +43,7 @@ const STORIES = [
     ],
     line: "an anti-ageing doctor who wanted to look like medicine and feel like beauty.",
     cover: { image: "nancy-brand-04" },
-    next: "gsc",
+    next: "revive",
     projects: ["nancy-valdes-brand", "nancy-valdes-social", "nancy-valdes-2026"],
     sections: [
       { kind: "text", title: "overview",
@@ -350,9 +138,157 @@ const STORIES = [
         caption: "campaign imagery: light split across the skin." }
     ]
   },
+
+  {
+    id: "revive",
+    number: "02",
+    client: "Revive",
+    title: "the shoot that never happened",
+    disciplines: ["ai imagery", "social", "art direction"],
+    year: "2026",
+    role: "ai image designer",
+    deliverables: [
+      "ai lifestyle images",
+      "instagram posts and carousels",
+      "seasonal campaigns",
+      "holiday gift guide",
+      "product education graphics"
+    ],
+    line: "the brand had its jars rendered on white, and a feed asking for a new world every week. none of the worlds below exist: each one was made with ai, around the real label.",
+    cover: { image: "revive-tennis-net", pos: "50% 92%" },
+    next: "gut1",
+    projects: ["revive-ai-campaign"],
+    sections: [
+      { kind: "text", title: "overview",
+        body: "Revive makes supplements: tubs, packs and powders, all wearing the same white label and teal drop mark. when the work started there was no photo shoot behind the brand, no models, no locations. there were renders of the products on a white background, and a feed that needed a new picture every few days." },
+
+      { kind: "before", label: "before", title: "this was everything",
+        body: "3d renders of the products on white. not one lifestyle photo.",
+        images: ["revive-render-01", "revive-render-02", "revive-render-03", "revive-render-04", "revive-render-05", "revive-render-06", "revive-render-07", "revive-render-08", "revive-render-09", "revive-render-10"] },
+
+      { kind: "quote", text: "everything after this line was made with ai." },
+
+      { kind: "trio", images: ["revive-tennis-net", "revive-tennis-flatlay", "revive-creatine-bag"],
+        caption: "game day: Creatine + HMB courtside, Daily Greens after the match, a tub on its way to the gym." },
+
+      { kind: "duo", images: ["revive-magnesium-in-sky", "revive-cozy-calm"],
+        caption: "calm, explained: magnesium glycinate written in the sky, K2 & D3 on a slow morning." },
+
+      { kind: "text", title: "the label stays true",
+        body: "every image starts from a render. the label, the drop mark and the type stay exactly as the brand made them; only the world around the jar is generated: the hands, the light, the snow, the clay of a tennis court. each picture went to the client for review, and only the approved ones were posted." },
+
+      { kind: "trio", images: ["revive-christmas-tree", "revive-gift-stack", "revive-hot-cocoa"],
+        caption: "the holidays: under the tree, a stack of gifts, a cocoa night in with Sleep." },
+
+      { kind: "carousel", ig: { handle: "revivemd", avatar: "revive-avatar" },
+        images: ["revive-gift-01", "revive-gift-02", "revive-gift-03", "revive-gift-04", "revive-gift-05"],
+        caption: "the holiday gift guide, a five-slide carousel: for him, for her, essentials, longevity, sleep." },
+
+      { kind: "trio", images: ["revive-snow-02", "revive-snow-03", "revive-snow-04"],
+        caption: "winter, one jar at a time: Multi Vitamin, K2 & D3, OptiZinc." },
+
+      { kind: "duo", images: ["revive-missed-text", "revive-coffee"],
+        caption: "the line goes in the picture: a reply people send their friends, a tower of coffees." },
+
+      { kind: "trio", images: ["revive-pantry", "revive-essentials-counter", "revive-longevity-cabinet"],
+        caption: "at home: the pantry shelf, the morning counter, the bathroom cabinet." },
+
+      { kind: "duo", images: ["revive-halloween", "revive-immune-winter"],
+        caption: "two seasons: halloween bags with Fiber and Digest Aid, then three jars in fresh snow." },
+
+      { kind: "text", title: "a season for every jar",
+        body: "the calendar kept asking for new scenes: halloween candy bags, a gift guide, snow for the immune line, a sunny afternoon on the court. none of them needed a shoot, so the brand could say yes to all of them, and keep every label pixel-true." },
+
+      { kind: "room", ig: { handle: "revivemd", avatar: "revive-avatar" },
+        line: "none of these were photographed. every hand, room and shadow was generated around the real label.",
+        images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-magnesium-in-sky", "revive-missed-text", "revive-gift-01", "revive-creatine-bag", "revive-snow-02", "revive-pantry", "revive-halloween", "revive-longevity-cabinet", "revive-gift-02", "revive-cozy-calm", "revive-snow-03", "revive-coffee", "revive-gift-stack", "revive-tennis-flatlay", "revive-gift-03", "revive-essentials-counter", "revive-immune-winter", "revive-gift-04", "revive-snow-04", "revive-gift-05"] },
+
+      { kind: "finale", image: "revive-hot-cocoa",
+        caption: "a cocoa night in with Sleep. none of it was ever photographed." }
+    ]
+  },
+
+  {
+    id: "gut1",
+    number: "03",
+    client: "equilibri-o",
+    title: "ai product universe",
+    disciplines: ["advertising", "ai-assisted", "product imagery"],
+    year: "2026",
+    role: "designer",
+    deliverables: [
+      "studio product imagery",
+      "texture and ingredient shots",
+      "packaging-format concepts",
+      "lifestyle scenes",
+      "atmospheric brand imagery",
+      "one-palette art direction"
+    ],
+    line: "a whole product world for one tub, generated rather than shot.",
+    cover: { image: "equilibrio-gut1-01" },
+    next: "gsc",
+    projects: ["equilibrio-gut1"],
+    sections: [
+      { kind: "text", title: "overview",
+        body: "Gut 1 is a single product: a 435 g tub of lemon-lychee powder, a fiber, prebiotic, enzyme, electrolyte and amino-acid blend. fifteen images build the entire visual world around it, all ai-assisted, all held to one palette." },
+
+      { kind: "text", title: "challenge",
+        body: "a launch product has no photo library, and a campaign needs one before it can start. there is no budget logic in booking a studio, a stylist, a model and a location for a single sku with no history. the pack design is real and fixed. everything around it had to be made." },
+
+      { kind: "text", title: "creative approach",
+        body: "rather than generate fifteen unrelated images, i worked in four families: studio, texture, format and life. each answers a different question a buyer asks, and together they cover a launch. what is it, what is inside, how does it arrive, and who is it for." },
+
+      { kind: "trio", images: ["equilibrio-gut1-04", "equilibrio-gut1-05", "equilibrio-gut1-06"],
+        caption: "studio: a reflective sweep, a plinth in hard light, and a block with the shadow thrown long." },
+
+      { kind: "text", title: "one light, one palette",
+        body: "what makes a generated set read as one shoot is discipline about light. every studio frame takes the same key from the upper left and the same sage-on-bone palette, so the shadows fall the same way from image to image and the label holds the same value. nothing here is warmer or cooler than anything else." },
+
+      { kind: "quote", text: "the pack never changes. everything around it does." },
+
+      { kind: "aside", image: "equilibrio-gut1-11", title: "what is inside",
+        body: "three tubs stacked with the middle one tipped and the powder running out onto the surface. it is the only frame that opens the product, and it is the one that makes the other fourteen credible: without it the tub is a shape, and with it there is something to buy." },
+
+      { kind: "trio", images: ["equilibrio-gut1-09", "equilibrio-gut1-10", "equilibrio-gut1-14"],
+        caption: "format: a moulded pulp tray, a loose flat lay, and a clear carry bag." },
+
+      { kind: "text", title: "how it arrives",
+        body: "the format family does work beyond advertising. a pulp tray, a scattered set and a transparent multipack are three subscription and retail scenarios rendered before anyone commits to tooling. they are proposals as much as they are assets, and they cost nothing to revise." },
+
+      { kind: "trio", images: ["equilibrio-gut1-03", "equilibrio-gut1-07", "equilibrio-gut1-08"],
+        caption: "life: a hand reaching across a kitchen counter, the tub held at the waist in activewear, and a glass poured at home." },
+
+      { kind: "text", title: "people, kept quiet",
+        body: "the lifestyle frames stay deliberately low-key. no faces held to camera, no expression selling a feeling. a hand reaching, a torso, someone drinking while looking away. that keeps the product as the subject and stays out of the uncanny territory that generated faces walk into." },
+
+      { kind: "duo", images: ["equilibrio-gut1-13", "equilibrio-gut1-15"],
+        caption: "atmosphere: caustics through shallow water, and the tub held up against cloud." },
+
+      { kind: "duo", images: ["equilibrio-gut1-01", "equilibrio-gut1-02"],
+        caption: "carried: a string market bag with lemons, and the tub going into a gym bag." },
+
+      { kind: "flight", words: ["fifteen", "frames"], tag: "studio, texture, format, life",
+        images: ["equilibrio-gut1-04", "equilibrio-gut1-11", "equilibrio-gut1-09", "equilibrio-gut1-03", "equilibrio-gut1-13", "equilibrio-gut1-05", "equilibrio-gut1-10", "equilibrio-gut1-07", "equilibrio-gut1-01", "equilibrio-gut1-06", "equilibrio-gut1-14", "equilibrio-gut1-08", "equilibrio-gut1-15", "equilibrio-gut1-02", "equilibrio-gut1-12"],
+        caption: "the whole set, one tub in every frame." },
+
+      { kind: "text", title: "what the library was for",
+        body: "the challenge was a launch with nothing to show, and the fifteen frames were never the end product. they were what let the campaign start. the same tub, the same light and the same sage carried straight into paid social: twenty-one ads, each a different way into one claim, five bottles or one scoop. a notes-app list, a text thread, a search bar, the co-founder holding the tub. because the product already existed as a rendered asset, a new angle cost a layout, not a shoot." },
+
+      { kind: "wall", ig: { handle: "equilibri.o", avatar: "eq-avatar" },
+        images: ["eq-ad-11", "eq-gut1-ads-01", "eq-ad-01", "eq-ad-05", "eq-ad-12", "eq-gut1-ads-02", "eq-ad-02", "eq-ad-08", "eq-ad-13", "eq-gut1-ads-03", "eq-ad-03", "eq-ad-06", "eq-ad-14", "eq-gut1-ads-04", "eq-ad-04", "eq-ad-07", "eq-ad-15", "eq-gut1-ads-05", "eq-ad-09", "eq-ad-10", "eq-ad-16"],
+        caption: "twenty-one ads from the Gut 1 launch." },
+
+      { kind: "text", title: "holding it together",
+        body: "fifteen images, one sage green, one light direction, one pack rendered consistently enough that the label reads the same in every frame. the set is meant to be used together, and the rule that makes that possible is the one it never breaks." },
+
+      { kind: "finale", image: "equilibrio-gut1-12",
+        caption: "one tub, one pedestal, nothing else in the room." }
+    ]
+  },
+
   {
     id: "gsc",
-    number: "05",
+    number: "04",
     client: "Generator Supercenter",
     title: "ai campaign series",
     disciplines: ["creative direction", "ai video", "storyboarding"],
@@ -368,7 +304,7 @@ const STORIES = [
     ],
     line: "a whole ad campaign made with ai, starring a dealer and a talking outlet.",
     cover: { image: "gsc-hero" },
-    next: "revive",
+    next: "coastal",
     projects: ["generac-ai-film"],
     sections: [
       { kind: "text", title: "overview",
@@ -424,72 +360,143 @@ const STORIES = [
         caption: "a standby generator, installed, and nobody worried." }
     ]
   },
+
   {
-    id: "revive",
-    number: "06",
-    client: "Revive",
-    title: "the shoot that never happened",
-    disciplines: ["ai imagery", "social", "art direction"],
+    id: "coastal",
+    number: "05",
+    client: "Coastal Synthetic Turf",
+    title: "a site brought up to date",
+    disciplines: ["web & ui", "advertising", "motion"],
     year: "2026",
-    role: "ai image designer",
+    role: "designer",
     deliverables: [
-      "ai lifestyle images",
-      "instagram posts and carousels",
-      "seasonal campaigns",
-      "holiday gift guide",
-      "product education graphics"
+      "homepage redesign",
+      "putting-greens page",
+      "Meta static ads",
+      "city versions for six markets",
+      "Google display for Top Turf",
+      "before-and-after film"
     ],
-    line: "the brand had its jars rendered on white, and a feed asking for a new world every week. none of the worlds below exist: each one was made with ai, around the real label.",
-    cover: { image: "revive-tennis-net", pos: "50% 92%" },
-    next: "coastal",
-    projects: ["revive-ai-campaign"],
+    line: "a turf installer's website made modern, and everything that points to it.",
+    cover: { image: "coastal-film-still" },
+    next: "nancy",
+    projects: ["coastal-turf"],
     sections: [
       { kind: "text", title: "overview",
-        body: "Revive makes supplements: tubs, packs and powders, all wearing the same white label and teal drop mark. when the work started there was no photo shoot behind the brand, no models, no locations. there were renders of the products on a white background, and a feed that needed a new picture every few days." },
+        body: "Coastal Synthetic Turf installs artificial grass across Florida, from Tampa and Orlando to Naples, Jupiter and Jacksonville. in 2026 i redesigned their website, a new homepage and a page of its own for putting greens, and made the ads and the short film that send people to it." },
 
-      { kind: "before", label: "before", title: "this was everything",
-        body: "3d renders of the products on white. not one lifestyle photo.",
-        images: ["revive-render-01", "revive-render-02", "revive-render-03", "revive-render-04", "revive-render-05", "revive-render-06", "revive-render-07", "revive-render-08", "revive-render-09", "revive-render-10"] },
+      { kind: "full", video: "coastal-film-01",
+        caption: "from bare, to barefoot: a dry backyard turns green in sixteen seconds, then closes on a free estimate." },
 
-      { kind: "quote", text: "everything after this line was made with ai." },
+      { kind: "text", title: "challenge",
+        body: "a turf company sells a finished yard, and the website is where a homeowner decides whether to believe it. the brief was to bring the site up to date: a cleaner, modern layout, real installs up front instead of promises, surfaces sorted by what people actually use them for, and the free estimate never more than one tap away, from any of six locations." },
 
-      { kind: "trio", images: ["revive-tennis-net", "revive-tennis-flatlay", "revive-creatine-bag"],
-        caption: "game day: Creatine + HMB courtside, Daily Greens after the match, a tub on its way to the gym." },
+      { kind: "full", image: "coastal-turf-01",
+        caption: "the new homepage, top to bottom." },
 
-      { kind: "duo", images: ["revive-magnesium-in-sky", "revive-cozy-calm"],
-        caption: "calm, explained: magnesium glycinate written in the sky, K2 & D3 on a slow morning." },
+      { kind: "text", title: "sorted by use",
+        body: "nobody shops for turf in the abstract. they shop for a yard the dog can run on, a pool deck that stays cool, a front lawn that never needs mowing. the homepage leads with those uses, backs each one with a project photo, and lets the warranty and the six locations answer the last questions before the form." },
 
-      { kind: "text", title: "the label stays true",
-        body: "every image starts from a render. the label, the drop mark and the type stay exactly as the brand made them; only the world around the jar is generated: the hands, the light, the snow, the clay of a tennis court. each picture went to the client for review, and only the approved ones were posted." },
+      { kind: "full", image: "coastal-turf-02",
+        caption: "putting greens, on a page of their own." },
 
-      { kind: "trio", images: ["revive-christmas-tree", "revive-gift-stack", "revive-hot-cocoa"],
-        caption: "the holidays: under the tree, a stack of gifts, a cocoa night in with Sleep." },
+      { kind: "quote", text: "show the finished yard first." },
 
-      { kind: "carousel", ig: { handle: "revivemd", avatar: "revive-avatar" },
-        images: ["revive-gift-01", "revive-gift-02", "revive-gift-03", "revive-gift-04", "revive-gift-05"],
-        caption: "the holiday gift guide, a five-slide carousel: for him, for her, essentials, longevity, sleep." },
+      { kind: "text", title: "putting greens",
+        body: "putting greens are a different buyer with a different budget, so they got their own page instead of a line on the homepage. it speaks to the golfer: short game, custom shapes, the green in the backyard at golden hour, and the same free estimate at the end." },
 
-      { kind: "trio", images: ["revive-snow-02", "revive-snow-03", "revive-snow-04"],
-        caption: "winter, one jar at a time: Multi Vitamin, K2 & D3, OptiZinc." },
+      { kind: "text", title: "what points to it",
+        body: "every ad ends on a free estimate, so every ad is a door into the new site. the statics keep the same look: real yards, the green of the logo, a dog on the lawn, mud that dries in an hour, an evening on the patio, five reasons to switch. each one ships in 4:5 and 9:16." },
 
-      { kind: "duo", images: ["revive-missed-text", "revive-coffee"],
-        caption: "the line goes in the picture: a reply people send their friends, a tower of coffees." },
+      { kind: "flight", words: ["feed", "yard"], tag: "Instagram · @coastalsyntheticturf",
+        ig: [{ prefix: "coastal", handle: "coastalsyntheticturf", avatar: "coastal-avatar" }],
+        images: ["coastal-r1-01", "coastal-ad-01", "coastal-ad-03", "coastal-ad-05", "coastal-r1-02", "coastal-ad-08", "coastal-ad-09", "coastal-ad-02", "coastal-r1-03", "coastal-ad-04", "coastal-ad-06", "coastal-ad-11", "coastal-ad-07", "coastal-ad-10"],
+        caption: "paid social for the free estimate." },
 
-      { kind: "trio", images: ["revive-pantry", "revive-essentials-counter", "revive-longevity-cabinet"],
-        caption: "at home: the pantry shelf, the morning counter, the bathroom cabinet." },
+      { kind: "text", title: "one ad, six cities",
+        body: "Florida is not one market. the city static runs the same layout in Tampa, Orlando, Naples, Jacksonville, Jupiter and Fort Myers, each with its own phone number, so the ad reads as local and the call goes to the market it came from." },
 
-      { kind: "duo", images: ["revive-halloween", "revive-immune-winter"],
-        caption: "two seasons: halloween bags with Fiber and Digest Aid, then three jars in fresh snow." },
+      { kind: "strip", ig: { handle: "coastalsyntheticturf", avatar: "coastal-avatar" },
+        images: ["coastal-city-01", "coastal-city-02", "coastal-city-03", "coastal-city-04", "coastal-city-05", "coastal-city-06"],
+        caption: "one layout, six markets, six phone numbers." },
 
-      { kind: "text", title: "a season for every jar",
-        body: "the calendar kept asking for new scenes: halloween candy bags, a gift guide, snow for the immune line, a sunny afternoon on the court. none of them needed a shoot, so the brand could say yes to all of them, and keep every label pixel-true." },
+      { kind: "text", title: "Top Turf",
+        body: "Top Turf is the factory side of the business, in Doral, and it runs on Google instead of the feed. same look, other placements: where the turf comes from, the rating, and a Spanish version for South Florida." },
 
-      { kind: "room", ig: { handle: "revivemd", avatar: "revive-avatar" },
-        line: "none of these were photographed. every hand, room and shadow was generated around the real label.",
-        images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-magnesium-in-sky", "revive-missed-text", "revive-gift-01", "revive-creatine-bag", "revive-snow-02", "revive-pantry", "revive-halloween", "revive-longevity-cabinet", "revive-gift-02", "revive-cozy-calm", "revive-snow-03", "revive-coffee", "revive-gift-stack", "revive-tennis-flatlay", "revive-gift-03", "revive-essentials-counter", "revive-immune-winter", "revive-gift-04", "revive-snow-04", "revive-gift-05"] },
+      { kind: "trio", images: ["topturf-01", "topturf-02", "topturf-03"],
+        caption: "Google display: straight from the source, 4.7 stars from 220 reviews, and the Spanish version." },
 
-      { kind: "finale", image: "revive-hot-cocoa",
-        caption: "a cocoa night in with Sleep. none of it was ever photographed." }
+      { kind: "text", title: "holding it together",
+        body: "the film, the ads in six cities, the Google placements and both pages share one green, one photo style and one ending: a free estimate. whatever a homeowner sees first, the site they land on looks like the company they were promised." },
+
+      { kind: "finale", image: "coastal-film-end",
+        caption: "golden hour on a backyard putting green, a frame from the film work." }
+    ]
+  },
+
+  {
+    id: "sky18",
+    paused: true,   // out of every list; delete this line to bring it back
+    number: "03",
+    client: "Sky 18 Capital",
+    title: "rebrand and rollout",
+    disciplines: ["branding", "web & ui", "motion"],
+    year: "2026",
+    role: "designer",
+    deliverables: [
+      "logotype and mark",
+      "colour and type system",
+      "website design",
+      "email newsletter and signature",
+      "LinkedIn graphics",
+      "brand film"
+    ],
+    line: "a private lender rebuilt from the mark out to the live site.",
+    cover: { image: "sky18-rebrand-01" },
+    next: "nancy",
+    projects: ["sky18-rebrand", "sky18-site", "sky18-film"],
+    sections: [
+      { kind: "text", title: "overview",
+        body: "Sky 18 Capital is a private lending firm in North Miami that funds real estate investors. the rebrand covers the mark, the palette, the website, the email system and the social graphics, and ends with the live site at sky18capital.com and a brand film." },
+
+      { kind: "text", title: "challenge",
+        body: "private lending sells on trust and speed at the same time. the identity had to look like an institution a broker would send a deal to, and still move at the pace the category promises. nothing in the category's usual toolkit — stock skylines, gold gradients — does both." },
+
+      { kind: "duo", images: ["sky18-rebrand-01", "sky18-rebrand-03"],
+        caption: "the lockup set on charcoal and on white: horizontal, stacked and the mark on its own." },
+
+      { kind: "text", title: "the mark",
+        body: "the symbol reads two ways at once: a skyline of vertical bars and a bar chart. it carries the property side and the capital side in one shape, and it survives being shrunk to a favicon or a LinkedIn avatar because it has no detail to lose." },
+
+      { kind: "quote", text: "capital that moves as fast as your next deal." },
+
+      { kind: "aside", image: "sky18-rebrand-05", title: "palette",
+        body: "five named colours: Charcoal Trust, Skyline Blue, Capital Blue, Limestone White and Sandstone Beige. the blues carry the finance signal, and the two warm neutrals keep the documents and long-form pages from reading as cold." },
+
+      { kind: "text", title: "the site",
+        body: "the website was designed around the questions an investor actually arrives with. three loan programs — fix and flip, bridge loans and ground-up construction — then a five-step funding review, a checklist of the documents to prepare before requesting terms, a map of the Florida markets served, a comparison table across programs, and a form to submit a deal." },
+
+      { kind: "full", image: "sky18-site-01",
+        caption: "the live site at sky18capital.com, top to bottom." },
+
+      { kind: "text", title: "the system in use",
+        body: "beyond the site, the identity had to hold in the places a lender actually appears: a campaign newsletter, an email signature that doubles as a business card, and a LinkedIn set covering the profile banner, the post format and the profile frame." },
+
+      { kind: "trio", images: ["sky18-rebrand-06", "sky18-rebrand-07", "sky18-rebrand-08"],
+        caption: "email newsletter, email signature and the LinkedIn graphics." },
+
+      { kind: "text", title: "motion",
+        body: "a 78-second brand film closes the rollout, introducing the firm and the three programs in the same palette and type the rest of the system uses." },
+
+      { kind: "reel", videos: ["sky18-film-01"],
+        caption: "the brand film." },
+
+      { kind: "full", image: "sky18-rebrand-02",
+        caption: "we are private lenders." }
     ]
   }
 ];
+
+/* What the site shows, in this order. A paused story stays above; case.js
+   sends its old links to its first project in the work grid. */
+const STORIES = STORIES_ALL.filter(function (s) { return !s.paused; });
