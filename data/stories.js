@@ -18,6 +18,9 @@
      { kind: "reel",     videos: [...], caption }    motion strip
      { kind: "strip",    images: [...], caption }    pinned sideways gallery
      { kind: "wall",     images: [...], ig, caption } posts in drifting columns
+     { kind: "before",   label, title, body, images } the source renders, on paper, on repeat
+     { kind: "room",     images, ig, line }          the homepage room: walls, then a field of posts
+     { kind: "carousel", images, ig, caption }       one post, its slides sliding through the frame
 --------------------------------------------------------------------------- */
 
 const STORIES = [
@@ -365,7 +368,7 @@ const STORIES = [
     ],
     line: "a whole ad campaign made with ai, starring a dealer and a talking outlet.",
     cover: { image: "gsc-hero" },
-    next: "coastal",
+    next: "revive",
     projects: ["generac-ai-film"],
     sections: [
       { kind: "text", title: "overview",
@@ -419,6 +422,74 @@ const STORIES = [
 
       { kind: "finale", image: "gsc-home",
         caption: "a standby generator, installed, and nobody worried." }
+    ]
+  },
+  {
+    id: "revive",
+    number: "06",
+    client: "Revive",
+    title: "the shoot that never happened",
+    disciplines: ["ai imagery", "social", "art direction"],
+    year: "2026",
+    role: "ai image designer",
+    deliverables: [
+      "ai lifestyle images",
+      "instagram posts and carousels",
+      "seasonal campaigns",
+      "holiday gift guide",
+      "product education graphics"
+    ],
+    line: "the brand had its jars rendered on white, and a feed asking for a new world every week. none of the worlds below exist: each one was made with ai, around the real label.",
+    cover: { image: "revive-tennis-net", pos: "50% 92%" },
+    next: "coastal",
+    projects: ["revive-ai-campaign"],
+    sections: [
+      { kind: "text", title: "overview",
+        body: "Revive makes supplements: tubs, packs and powders, all wearing the same white label and teal drop mark. when the work started there was no photo shoot behind the brand, no models, no locations. there were renders of the products on a white background, and a feed that needed a new picture every few days." },
+
+      { kind: "before", label: "before", title: "this was everything",
+        body: "3d renders of the products on white. not one lifestyle photo.",
+        images: ["revive-render-01", "revive-render-02", "revive-render-03", "revive-render-04", "revive-render-05", "revive-render-06", "revive-render-07", "revive-render-08", "revive-render-09", "revive-render-10"] },
+
+      { kind: "quote", text: "everything after this line was made with ai." },
+
+      { kind: "trio", images: ["revive-tennis-net", "revive-tennis-flatlay", "revive-creatine-bag"],
+        caption: "game day: Creatine + HMB courtside, Daily Greens after the match, a tub on its way to the gym." },
+
+      { kind: "duo", images: ["revive-magnesium-in-sky", "revive-cozy-calm"],
+        caption: "calm, explained: magnesium glycinate written in the sky, K2 & D3 on a slow morning." },
+
+      { kind: "text", title: "the label stays true",
+        body: "every image starts from a render. the label, the drop mark and the type stay exactly as the brand made them; only the world around the jar is generated: the hands, the light, the snow, the clay of a tennis court. each picture went to the client for review, and only the approved ones were posted." },
+
+      { kind: "trio", images: ["revive-christmas-tree", "revive-gift-stack", "revive-hot-cocoa"],
+        caption: "the holidays: under the tree, a stack of gifts, a cocoa night in with Sleep." },
+
+      { kind: "carousel", ig: { handle: "revivemd", avatar: "revive-avatar" },
+        images: ["revive-gift-01", "revive-gift-02", "revive-gift-03", "revive-gift-04", "revive-gift-05"],
+        caption: "the holiday gift guide, a five-slide carousel: for him, for her, essentials, longevity, sleep." },
+
+      { kind: "trio", images: ["revive-snow-02", "revive-snow-03", "revive-snow-04"],
+        caption: "winter, one jar at a time: Multi Vitamin, K2 & D3, OptiZinc." },
+
+      { kind: "duo", images: ["revive-missed-text", "revive-coffee"],
+        caption: "the line goes in the picture: a reply people send their friends, a tower of coffees." },
+
+      { kind: "trio", images: ["revive-pantry", "revive-essentials-counter", "revive-longevity-cabinet"],
+        caption: "at home: the pantry shelf, the morning counter, the bathroom cabinet." },
+
+      { kind: "duo", images: ["revive-halloween", "revive-immune-winter"],
+        caption: "two seasons: halloween bags with Fiber and Digest Aid, then three jars in fresh snow." },
+
+      { kind: "text", title: "a season for every jar",
+        body: "the calendar kept asking for new scenes: halloween candy bags, a gift guide, snow for the immune line, a sunny afternoon on the court. none of them needed a shoot, so the brand could say yes to all of them, and keep every label pixel-true." },
+
+      { kind: "room", ig: { handle: "revivemd", avatar: "revive-avatar" },
+        line: "none of these were photographed. every hand, room and shadow was generated around the real label.",
+        images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-magnesium-in-sky", "revive-missed-text", "revive-gift-01", "revive-creatine-bag", "revive-snow-02", "revive-pantry", "revive-halloween", "revive-longevity-cabinet", "revive-gift-02", "revive-cozy-calm", "revive-snow-03", "revive-coffee", "revive-gift-stack", "revive-tennis-flatlay", "revive-gift-03", "revive-essentials-counter", "revive-immune-winter", "revive-gift-04", "revive-snow-04", "revive-gift-05"] },
+
+      { kind: "finale", image: "revive-hot-cocoa",
+        caption: "a cocoa night in with Sleep. none of it was ever photographed." }
     ]
   }
 ];

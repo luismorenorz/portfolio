@@ -669,6 +669,17 @@ const PROJECTS = [
 
   /* --------------------------------- AI --------------------------------- */
   {
+    id: "revive-ai-campaign",
+    title: "ai lifestyle campaign from 3d renders",
+    client: "Revive",
+    category: "AI",
+    tags: ["AI", "Social", "Supplements", "Wellness", "Product Photography", "Art Direction", "Campaign"],
+    year: "2026",
+    summary:
+      "a supplement brand with nothing but 3d renders of its products. every lifestyle scene, from winter snow to a tennis court and a holiday gift guide, was generated with ai around the real label, then posted on instagram.",
+    images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-magnesium-in-sky", "revive-pantry", "revive-gift-01", "revive-snow-02", "revive-halloween"]
+  },
+  {
     id: "generac-ai-film",
     title: "ai-generated campaign film",
     client: "Generac dealer",

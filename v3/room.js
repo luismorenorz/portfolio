@@ -1,23 +1,13 @@
 /* Photo room: the Dra. Nancy and Idunna posts, framed as Instagram shows them, hang on the two
    walls of a corridor; the camera walks in on scroll, then they let go and
    float around one line of text. The copies sit further back, darker and
-   blurred, to fill the room. */
-(function () {
-  var room = document.querySelector(".room");
-  if (!room) return;
+   blurred, to fill the room. The case studies build their own rooms with createRoom. */
+window.createRoom = function (room, posts, href, DUPES) {
   var cam = room.querySelector(".room-cam"), bio = room.querySelector(".room-bio");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var NANCY = { handle: "dra.nancyvaldes", avatar: "nancy-avatar" };
-  var IDUNNA = { handle: "idunna.mx", avatar: "idunna-avatar" };
-  var posts = [];
-  for (var n = 1; n <= 12; n++) {
-    var nn = (n < 10 ? "0" : "") + n;
-    posts.push({ key: "nancy-ig-nancy-" + nn, acct: NANCY }, { key: "nancy-ig-idunna-" + nn, acct: IDUNNA });
-  }
-  for (n = 1; n <= 5; n++) posts.push({ key: "nancy-2026-0" + n, acct: NANCY });
-  // 13 copies, each of a different post (7 and 29 share no factor), so nothing shows more than twice
-  var ORIG = posts.length, DUPES = 13;
+  // copies step through the posts by 7, so with a post count 7 does not divide, nothing shows more than twice
+  var ORIG = posts.length;
   for (var d = 0; d < DUPES; d++) { var o = posts[(d * 7) % ORIG]; posts.push({ key: o.key, acct: o.acct, dup: true }); }
 
   var ICON = {
@@ -42,9 +32,9 @@
   var order = posts.map(function (_, i) { return i; }).sort(function () { return rnd() - .5; });
   for (var i = 0; i < N; i++) {
     var p = posts[order[i]];
-    var el = document.createElement("a");
+    var el = document.createElement(href ? "a" : "div");
     el.className = "room-card" + (p.dup ? " is-dup" : "");
-    el.href = "case.html?story=nancy";
+    if (href) el.href = href;
     if (p.dup) { el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); }
     el.innerHTML = '<div class="rc-in"><div class="rc-head"><img class="rc-av" src="assets/thumb/' + p.acct.avatar + '.webp" alt="" width="32" height="32"><span>' + p.acct.handle + "</span>" + svg("more", "rc-more") +
       '</div><div class="rc-media"><img src="assets/thumb/' + p.key + '.webp" alt="" loading="lazy" decoding="async"></div><div class="rc-act">' +
@@ -98,4 +88,18 @@
   addEventListener("resize", function () { size(); tick(); });
   room.addEventListener("pointermove", function (e) { mx = e.clientX / W - .5; my = e.clientY / H - .5; tick(); });
   size(); tick();
+};
+
+(function () {
+  var room = document.querySelector(".room:not(.sec-room)");   // case studies build their own
+  if (!room) return;
+  var NANCY = { handle: "dra.nancyvaldes", avatar: "nancy-avatar" };
+  var IDUNNA = { handle: "idunna.mx", avatar: "idunna-avatar" };
+  var posts = [];
+  for (var n = 1; n <= 12; n++) {
+    var nn = (n < 10 ? "0" : "") + n;
+    posts.push({ key: "nancy-ig-nancy-" + nn, acct: NANCY }, { key: "nancy-ig-idunna-" + nn, acct: IDUNNA });
+  }
+  for (n = 1; n <= 5; n++) posts.push({ key: "nancy-2026-0" + n, acct: NANCY });
+  createRoom(room, posts, "case.html?story=nancy", 13);
 })();
