@@ -23,7 +23,7 @@ const EXPERIENCE = {
 
   /* The headline claim, not a sum. Concurrent contract work overlaps two
      staff roles, so adding the individual durations would double-count. */
-  claim: { value: "10+ years", label: "of experience" },
+  claim: { value: "13+ years", label: "of experience" },
   span: { label: "Agency, in-house and contract work" },
 
   note: "Overlapping dates reflect concurrent contract work alongside a staff role.",

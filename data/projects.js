@@ -96,7 +96,7 @@ const CATEGORIES = [
   "Presentations"
 ];
 
-const PROJECTS = [
+const PROJECTS_ALL = [
   /* ------------------------------- EMAIL ------------------------------- */
   {
     id: "rove-campaigns",
@@ -381,7 +381,7 @@ const PROJECTS = [
   {
     id: "generac-dealer-ads",
     title: "home standby generator offers",
-    client: "Generac dealer",
+    client: "Generator Supercenter",
     category: "Advertising",
     tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services"],
     year: "2026",
@@ -420,12 +420,10 @@ const PROJECTS = [
     year: "2026",
     isAI: true,
     summary:
-      "sixteen 4:5 paid-social frames for an eyewear brand, cut across three campaign lines: heat and craftsmanship, summer looks and leave your mark. editorial portraits and product-only frames run on the same grid, and most of the set was built with ai-assisted imagery.",
+      "six 4:5 paid-social frames for an eyewear brand, across two campaign lines: summer looks and leave your mark. editorial portraits and product-only frames share one lockup, the logo over a single line of copy, and most of the set was built with ai-assisted imagery.",
     images: [
-      "vysen-summer-01", "vysen-summer-02", "vysen-summer-03", "vysen-summer-04",
-      "vysen-summer-05", "vysen-summer-06", "vysen-summer-07", "vysen-summer-08",
-      "vysen-summer-09", "vysen-summer-10", "vysen-summer-11", "vysen-summer-12",
-      "vysen-summer-13", "vysen-summer-14", "vysen-summer-15", "vysen-summer-16"
+      "vysen-summer-06", "vysen-summer-10", "vysen-summer-11",
+      "vysen-summer-12", "vysen-summer-13", "vysen-summer-15"
     ]
   },
   {
@@ -458,6 +456,18 @@ const PROJECTS = [
       "vysen-boss-01", "vysen-boss-02", "vysen-boss-03", "vysen-boss-04",
       "vysen-boss-05", "vysen-boss-06"
     ]
+  },
+  {
+    id: "vysen-fall",
+    title: "Vysen fall collection",
+    client: "Vysen",
+    category: "Advertising",
+    tags: ["Advertising", "Beauty", "AI-Assisted", "Eyewear", "Paid Social"],
+    year: "2026",
+    isAI: true,
+    summary:
+      "four 4:5 paid-social frames for the fall launch of four titanium frames: the Silk, the Halo, the Jude and the SKIN collection. one portrait per frame and one lockup on every frame: the logo, a headline and the model line, same size and same place.",
+    images: ["vysen-fall-01", "vysen-fall-02", "vysen-fall-03", "vysen-fall-04"]
   },
   {
     id: "greenhouse-smoothies",
@@ -495,7 +505,7 @@ const PROJECTS = [
   {
     id: "generac-ads",
     title: "home standby generator ads",
-    client: "Generac dealer",
+    client: "Generator Supercenter",
     category: "Advertising",
     tags: ["Advertising", "Paid Social", "Home Services", "Lead Generation"],
     year: "2025",
@@ -619,7 +629,7 @@ const PROJECTS = [
   {
     id: "generac-promo-video",
     title: "generator promotion video",
-    client: "Generac dealer",
+    client: "Generator Supercenter",
     category: "Motion",
     tags: ["Motion", "Advertising", "Home Services", "Lead Generation"],
     year: "2026",
@@ -677,12 +687,12 @@ const PROJECTS = [
     year: "2026",
     summary:
       "a supplement brand with nothing but 3d renders of its products. every lifestyle scene, from winter snow to a tennis court and a holiday gift guide, was generated with ai around the real label, then posted on instagram.",
-    images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-magnesium-in-sky", "revive-pantry", "revive-gift-01", "revive-snow-02", "revive-halloween"]
+    images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-pantry", "revive-gift-01", "revive-snow-02", "revive-halloween"]
   },
   {
     id: "generac-ai-film",
     title: "ai-generated campaign film",
-    client: "Generac dealer",
+    client: "Generator Supercenter",
     category: "AI",
     tags: ["AI", "Motion", "Advertising", "Home Services", "Character Design"],
     year: "2026",
@@ -749,7 +759,7 @@ const PROJECTS = [
   {
     id: "iduna-social",
     title: "wellness brand feed",
-    client: "IDUNA",
+    client: "IDUNNA",
     category: "Social",
     tags: ["Social", "Art Direction", "Beauty", "Wellness", "Editorial", "Spanish"],
     year: "2025",
@@ -871,6 +881,7 @@ const PROJECTS = [
   /* ------------------------------ WEB & UI ----------------------------- */
   {
     id: "ugc-julia-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Julia Andrade",
     category: "Web & UI",
@@ -883,6 +894,7 @@ const PROJECTS = [
   },
   {
     id: "ugc-elena-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Elena Duarte",
     category: "Web & UI",
@@ -895,6 +907,7 @@ const PROJECTS = [
   },
   {
     id: "ugc-valeria-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Valeria Ríos",
     category: "Web & UI",
@@ -907,6 +920,7 @@ const PROJECTS = [
   },
   {
     id: "ugc-renata-solis-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Renata Solís",
     category: "Web & UI",
@@ -919,6 +933,7 @@ const PROJECTS = [
   },
   {
     id: "ugc-camila-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Camila Ferrer",
     category: "Web & UI",
@@ -931,6 +946,7 @@ const PROJECTS = [
   },
   {
     id: "ugc-renata-vidal-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Renata Vidal",
     category: "Web & UI",
@@ -943,6 +959,7 @@ const PROJECTS = [
   },
   {
     id: "ugc-sofia-portfolio",
+    hidden: true, // template with a fictional creator; off the site since Dec 2026
     title: "ugc creator portfolio template",
     client: "Sofía Marín",
     category: "Web & UI",
@@ -993,6 +1010,7 @@ const PROJECTS = [
     title: "luxury wedding registry site",
     client: "il'argento",
     category: "Web & UI",
+    year: "2026",
     tags: ["Web & UI", "Ecommerce", "Luxury", "Landing Page", "Jewelry"],
     summary: "a guided registry experience for a luxury tableware retailer: curated brand partners, in-person design sessions, cash funds and a registry finder.",
     link: "https://argent-whisper.lovable.app/",
@@ -1003,6 +1021,7 @@ const PROJECTS = [
     title: "cold plunge product page",
     client: "Polar Monkeys",
     category: "Web & UI",
+    year: "2026",
     tags: ["Web & UI", "Ecommerce", "Product Design", "Landing Page", "Wellness"],
     summary: "a single-product page built around one claim: temperature. specs, comparison table and configuration carry the argument from headline to order.",
     link: "https://polar-one-zen.lovable.app/polar-monkeys-one",
@@ -1013,6 +1032,7 @@ const PROJECTS = [
     title: "wholesale provider homepage",
     client: "Pro Performance MD",
     category: "Web & UI",
+    year: "2026",
     tags: ["Web & UI", "B2B", "Healthcare", "Landing Page", "Ecommerce"],
     summary: "a gated wholesale homepage for licensed providers: verification flow, product catalogue, account management and a four-step onboarding path.",
     link: "https://perform-access-app.lovable.app/",
@@ -1023,6 +1043,7 @@ const PROJECTS = [
     title: "gourmet paletas ecommerce site",
     client: "Morelia Gourmet Paletas",
     category: "Web & UI",
+    year: "2026",
     tags: ["Web & UI", "Ecommerce", "Food & Beverage", "Landing Page", "Franchise"],
     summary: "a full storefront for a handcrafted paleta brand: build-your-own flavour flow, a shop finder across three countries, franchise enquiry and gift cards.",
     link: "https://paleta-joyful-redo.lovable.app/",
@@ -1033,6 +1054,7 @@ const PROJECTS = [
     title: "private lending website",
     client: "Sky 18 Capital",
     category: "Web & UI",
+    year: "2026",
     tags: ["Web & UI", "Finance", "B2B", "Landing Page", "Lead Generation"],
     summary: "the live site for a Florida private lender: the three loan programs, a five-step funding review, a document checklist, a market map and a deal-submission form.",
     link: "https://sky18capital.com/",
@@ -1064,7 +1086,7 @@ const PROJECTS = [
   {
     id: "generac-landing",
     title: "generator dealer landing pages",
-    client: "Generac dealer",
+    client: "Generator Supercenter",
     category: "Web & UI",
     tags: ["Web", "Landing Page", "Lead Generation", "Home Services"],
     year: "2025",
@@ -1075,7 +1097,7 @@ const PROJECTS = [
   {
     id: "nole",
     title: "hair care sampling landing page",
-    client: "NOLE",
+    client: "NOLÉ",
     category: "Web & UI",
     tags: ["Web", "Landing Page", "Ecommerce", "Beauty", "CPG"],
     year: "2025",
@@ -1121,6 +1143,7 @@ const PROJECTS = [
     title: "rebrand and identity system",
     client: "Sky 18 Capital",
     category: "Branding",
+    year: "2026",
     tags: ["Branding", "Identity", "Logo", "Finance", "Design System", "Email", "Social"],
     summary: "a rebrand for a private lending firm: a skyline mark with horizontal, stacked and symbol-only lockups, light and dark applications, a five-colour palette, and the system carried into the website, email newsletter, email signature and LinkedIn graphics.",
     images: [
@@ -1230,3 +1253,7 @@ const PROJECTS = [
     images: ["213-33"]
   }
 ];
+
+/* `hidden: true` keeps a project in the file but off the site (work index,
+   counts, case links). Delete the flag to bring it back. */
+const PROJECTS = PROJECTS_ALL.filter(function (p) { return !p.hidden; });

@@ -522,7 +522,7 @@
 
     var roles = X.roles.slice().sort(byRecency);
 
-    /* The lead figures. "10+ years" is the stated claim, not a sum of the
+    /* The lead figures. "13+ years" is the stated claim, not a sum of the
        roles: two of them overlap, so adding durations would double-count.
        The span reads from the data so it cannot go stale. */
     var earliest = roles.reduce(function (y, r) { return Math.min(y, r.start.y); }, 9999);

@@ -171,8 +171,8 @@ const STORIES_ALL = [
       { kind: "trio", images: ["revive-tennis-net", "revive-tennis-flatlay", "revive-creatine-bag"],
         caption: "game day: Creatine + HMB courtside, Daily Greens after the match, a tub on its way to the gym." },
 
-      { kind: "duo", images: ["revive-magnesium-in-sky", "revive-cozy-calm"],
-        caption: "calm, explained: magnesium glycinate written in the sky, K2 & D3 on a slow morning." },
+      { kind: "duo", images: ["revive-essentials-counter", "revive-cozy-calm"],
+        caption: "the daily ritual: Essential Vitamins by a glass of water, K2 & D3 on a slow morning." },
 
       { kind: "text", title: "the label stays true",
         body: "every image starts from a render. the label, the drop mark and the type stay exactly as the brand made them; only the world around the jar is generated: the hands, the light, the snow, the clay of a tennis court. each picture went to the client for review, and only the approved ones were posted." },
@@ -201,7 +201,7 @@ const STORIES_ALL = [
 
       { kind: "room", ig: { handle: "revivemd", avatar: "revive-avatar" },
         line: "none of these were photographed. every hand, room and shadow was generated around the real label.",
-        images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-magnesium-in-sky", "revive-missed-text", "revive-gift-01", "revive-creatine-bag", "revive-snow-02", "revive-pantry", "revive-halloween", "revive-longevity-cabinet", "revive-gift-02", "revive-cozy-calm", "revive-snow-03", "revive-coffee", "revive-gift-stack", "revive-tennis-flatlay", "revive-gift-03", "revive-essentials-counter", "revive-immune-winter", "revive-gift-04", "revive-snow-04", "revive-gift-05"] },
+        images: ["revive-tennis-net", "revive-christmas-tree", "revive-hot-cocoa", "revive-missed-text", "revive-gift-01", "revive-creatine-bag", "revive-snow-02", "revive-pantry", "revive-halloween", "revive-longevity-cabinet", "revive-gift-02", "revive-cozy-calm", "revive-snow-03", "revive-coffee", "revive-gift-stack", "revive-tennis-flatlay", "revive-gift-03", "revive-essentials-counter", "revive-immune-winter", "revive-gift-04", "revive-snow-04", "revive-gift-05"] },
 
       { kind: "finale", image: "revive-hot-cocoa",
         caption: "a cocoa night in with Sleep. none of it was ever photographed." }
