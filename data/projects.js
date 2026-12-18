@@ -412,18 +412,26 @@ const PROJECTS_ALL = [
     images: ["156-100", "156-101", "156-102", "156-103", "156-104", "156-97", "156-98", "156-99"]
   },
   {
-    id: "vysen-summer",
-    title: "Vysen summer campaign",
+    id: "vysen",
+    title: "Vysen paid social campaigns",
     client: "Vysen",
     category: "Advertising",
-    tags: ["Advertising", "Beauty", "AI-Assisted", "Eyewear", "Paid Social"],
+    tags: ["Advertising", "Paid Social", "Eyewear", "AI-Assisted", "Beauty", "Campaign Production"],
     year: "2026",
     isAI: true,
     summary:
-      "six 4:5 paid-social frames for an eyewear brand, across two campaign lines: summer looks and leave your mark. editorial portraits and product-only frames share one lockup, the logo over a single line of copy, and most of the set was built with ai-assisted imagery.",
+      "thirty-three 4:5 paid-social frames for an Italian-made eyewear brand, across four campaigns: The Boss, the fall collection, winter and summer. each campaign runs several compositions, portrait-led and product-only, so every line ships with more than one creative to test. The Boss was shot as editorial portraits; fall, winter and summer were built with ai-assisted imagery.",
     images: [
-      "vysen-summer-06", "vysen-summer-10", "vysen-summer-11",
-      "vysen-summer-12", "vysen-summer-13", "vysen-summer-15"
+      "vysen-boss-01", "vysen-boss-02", "vysen-boss-03", "vysen-boss-04",
+      "vysen-boss-05", "vysen-boss-06",
+      "vysen-fall-01", "vysen-fall-02", "vysen-fall-03", "vysen-fall-04",
+      "vysen-fall-05", "vysen-fall-06", "vysen-fall-07", "vysen-fall-08",
+      "vysen-winter-01", "vysen-winter-02", "vysen-winter-03", "vysen-winter-04",
+      "vysen-winter-05",
+      "vysen-summer-01", "vysen-summer-02", "vysen-summer-03", "vysen-summer-04",
+      "vysen-summer-06", "vysen-summer-07", "vysen-summer-08", "vysen-summer-10",
+      "vysen-summer-11", "vysen-summer-12", "vysen-summer-13", "vysen-summer-14",
+      "vysen-summer-15", "vysen-summer-16"
     ]
   },
   {
@@ -442,32 +450,6 @@ const PROJECTS_ALL = [
       "equilibrio-gut1-09", "equilibrio-gut1-10", "equilibrio-gut1-11", "equilibrio-gut1-12",
       "equilibrio-gut1-13", "equilibrio-gut1-14", "equilibrio-gut1-15"
     ]
-  },
-  {
-    id: "vysen-boss",
-    title: "Vysen The Boss campaign",
-    client: "Vysen",
-    category: "Advertising",
-    tags: ["Advertising", "Beauty", "Eyewear", "Paid Social", "Campaign Production"],
-    year: "2026",
-    summary:
-      "six 4:5 frames for the brand's statement-frame line. one editorial portrait, one message and one call to action per frame, shot against tailoring, clay and low light.",
-    images: [
-      "vysen-boss-01", "vysen-boss-02", "vysen-boss-03", "vysen-boss-04",
-      "vysen-boss-05", "vysen-boss-06"
-    ]
-  },
-  {
-    id: "vysen-fall",
-    title: "Vysen fall collection",
-    client: "Vysen",
-    category: "Advertising",
-    tags: ["Advertising", "Beauty", "AI-Assisted", "Eyewear", "Paid Social"],
-    year: "2026",
-    isAI: true,
-    summary:
-      "four 4:5 paid-social frames for the fall launch of four titanium frames: the Silk, the Halo, the Jude and the SKIN collection. one portrait per frame and one lockup on every frame: the logo, a headline and the model line, same size and same place.",
-    images: ["vysen-fall-01", "vysen-fall-02", "vysen-fall-03", "vysen-fall-04"]
   },
   {
     id: "greenhouse-smoothies",
