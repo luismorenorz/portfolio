@@ -1191,11 +1191,12 @@ const PROJECTS_ALL = [
     client: "Sky 18 Capital",
     category: "Branding",
     year: "2026",
-    tags: ["Branding", "Identity", "Logo", "Finance", "Design System", "Email", "Social"],
-    summary: "a rebrand for a private lending firm: a skyline mark with horizontal, stacked and symbol-only lockups, light and dark applications, a five-colour palette, and the system carried into the website, email newsletter, email signature and LinkedIn graphics.",
+    tags: ["Branding", "Identity", "Logo", "Finance", "Design System"],
+    summary: "how the mark for a Florida private lender was thought: five bars on a curved horizon that read as a skyline and as a rising chart, drawn without fine detail so it holds at favicon size. horizontal, stacked, one-colour and symbol-only lockups for light and dark grounds, and five colours named for the business: Charcoal Trust, Skyline Blue, Capital Blue, Limestone White and Sandstone Beige. then the identity in use where deals start: the LinkedIn company page, banner and post format, and the email signature.",
     images: [
-      "sky18-rebrand-01", "sky18-rebrand-02", "sky18-rebrand-03", "sky18-rebrand-04",
-      "sky18-rebrand-05", "sky18-rebrand-06", "sky18-rebrand-07", "sky18-rebrand-08"
+      "sky18-rebrand-02", "sky18-brand-mark", "sky18-brand-lockups",
+      "sky18-brand-palette", "sky18-brand-scale", "sky18-li-profile",
+      "sky18-li-banner", "sky18-li-post", "sky18-signature"
     ]
   },
   {
@@ -1206,10 +1207,11 @@ const PROJECTS_ALL = [
     tags: ["Branding", "Art Direction", "Print", "Logo", "Hospitality", "Spanish"],
     year: "2025",
     summary:
-      "full identity for a neighbourhood coffee shop. hand-drawn smile mark, an ochre and maroon palette, uniforms and signage, and a voice that repeats itself: \"repite después de mí\".",
+      "full identity for a neighbourhood coffee shop. a wordmark that is never set straight (a wave, a circle, an arc), three hand-drawn marks (the smile, the heart, the cup), seven colours from maroon to cielo, uniforms and signage, and a voice that repeats itself: \"repite después de mí\".",
     images: [
-      "3-17-01", "3-17-02", "3-17-03", "3-17-04", "3-17-05",
-      "3-17-06", "3-17-07", "3-17-08", "3-17-09", "3-17-10"
+      "cafe-brand-wordmark", "3-17-01", "3-17-02", "3-17-03", "3-17-04",
+      "cafe-brand-marks", "3-17-05", "3-17-06", "3-17-07", "3-17-08",
+      "cafe-brand-palette", "3-17-09", "3-17-10"
     ]
   },
   {
@@ -1261,8 +1263,12 @@ const PROJECTS_ALL = [
     tags: ["Branding", "Logo", "Healthcare", "Beauty", "Spanish"],
     year: "2025",
     summary:
-      "personal-practice identity for an aesthetic medicine doctor, monogram and palette through to social and print.",
-    images: ["3-6"]
+      "personal-practice identity for an aesthetic medicine doctor. the curve, one continuous line where two arcs meet, says what the practice does without showing a needle: what happens inside shows on the outside. a one-colour logo set for either ground, violet and terracotta carried by blush and lavender, then type, stationery and the prescription pad.",
+    images: [
+      "nancy-brand-02", "nancy-brand-mark", "nancy-brand-lockups", "nancy-brand-palette",
+      "nancy-brand-07", "nancy-brand-01", "nancy-brand-04", "nancy-brand-05",
+      "nancy-brand-08", "nancy-brand-09", "nancy-brand-10", "nancy-brand-11", "nancy-brand-16"
+    ]
   },
 
   /* ---------------------------- PRESENTATIONS -------------------------- */

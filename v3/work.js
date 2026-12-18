@@ -275,6 +275,7 @@
   }
   function fact(host, k, v) { host.appendChild(el("dt", "", k)); host.appendChild(el("dd", "", v)); }
 
+  var pcIO = null;
   function fill(p) {
     var t = typeOf(p), list = navList(), at = 0, n = pieces(p);
     for (var i = 0; i < list.length; i++) if (list[i].id === p.id) at = i;
@@ -359,6 +360,20 @@
       vwPieces.appendChild(fig);
       idx++;
     });
+
+    // each piece arrives as it scrolls into view; a row of two comes in one after the other
+    if (pcIO) pcIO.disconnect();
+    if (!reduce && window.IntersectionObserver) {
+      pcIO = new IntersectionObserver(function (rows) {
+        rows.forEach(function (r, i) {
+          if (!r.isIntersecting) return;
+          r.target.style.transitionDelay = (i * 0.09) + "s";
+          r.target.classList.add("in");
+          pcIO.unobserve(r.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      $$(".pc", vwPieces).forEach(function (f) { f.classList.add("pc-wait"); pcIO.observe(f); });
+    }
 
     var nx = list[(at + 1) % list.length];
     $("#vw-up-n").textContent = nx.client;

@@ -149,6 +149,14 @@
     return f;
   }
 
+  /* one giant word behind a pinned scene, so the scene says what it is */
+  function bgWord(text, parent, cls) {
+    if (!text) return null;
+    var w = el("p", "bg-word" + (cls ? " " + cls : ""), text);
+    w.setAttribute("aria-hidden", "true");
+    parent.appendChild(w);
+    return w;
+  }
   function cap(text, parent) { if (text) parent.appendChild(el("p", "mono cap", text)); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -476,6 +484,149 @@
         cols.forEach(function (c) { grid.appendChild(c); });
         s.appendChild(grid);
         cap(sec.caption, s);
+
+      } else if (sec.kind === "cards") {
+        /* the brief as three cards side by side: one screen, not three chapters */
+        s = el("section", "sec sec-cards");
+        var crow = el("div", "cards-row");
+        sec.items.forEach(function (it, i) {
+          var cd = el("article", "card3 is-" + (it.tone || "custom") + " rise");
+          if (it.bg) { cd.style.background = it.bg; cd.style.color = it.ink; }
+          cd.style.transitionDelay = (i * 0.12) + "s";
+          cd.appendChild(el("p", "mono card3-n", pad2(i + 1) + " / " + pad2(sec.items.length)));
+          cd.appendChild(el("h2", null, it.title));
+          cd.appendChild(el("p", "card3-body", it.body));
+          if (it.stat) {
+            var st = el("p", "card3-stat");
+            st.appendChild(el("strong", null, it.stat[0])); st.appendChild(el("span", "mono", it.stat[1]));
+            cd.appendChild(st);
+          }
+          if (sec.mark) {
+            var wm = el("span", "card3-mark"); wm.style.setProperty("--src", "url(assets/brand/" + sec.mark + ")");
+            cd.appendChild(wm);
+          }
+          crow.appendChild(cd);
+        });
+        s.appendChild(crow);
+
+      } else if (sec.kind === "mark") {
+        /* the symbol builds itself: the bars rise, the footings drop, the word behind changes */
+        s = el("section", "sec-mark" + (reduce ? " is-static" : ""));
+        var kst = el("div", "mark-stage");
+        sec.words.forEach(function (w) { bgWord(w, kst); });
+        var kin = el("div", "mark-in"), kfig = el("div", "mark-fig");
+        var NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg");
+        sv.setAttribute("viewBox", sec.viewBox); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", sec.label);
+        [sec.top].concat(sec.feet).forEach(function (d, i) {
+          var ph = document.createElementNS(NS, "path");
+          ph.setAttribute("d", d); ph.setAttribute("class", i ? "mark-foot" : "mark-top");
+          sv.appendChild(ph);
+        });
+        kfig.appendChild(sv);
+        sec.notes.forEach(function (n, i) { kfig.appendChild(el("span", "mono mark-note mark-note-" + (i + 1), n)); });
+        kin.appendChild(kfig);
+        var kbox = el("div", "mark-copy");
+        kbox.appendChild(el("h2", null, sec.title));
+        kbox.appendChild(el("p", null, sec.body));
+        kin.appendChild(kbox);
+        kst.appendChild(kin);
+        cap(sec.caption, kst);
+        s.appendChild(kst);
+
+      } else if (sec.kind === "lockups") {
+        /* the logo set on its two grounds: one half comes down, the other comes up */
+        s = el("section", "sec-lock" + (reduce ? " is-static" : ""));
+        var kst2 = el("div", "lock-stage");
+        sec.sides.forEach(function (sd, i) {
+          var pn = el("div", "lock-side lock-" + (i ? "b" : "a"));
+          pn.style.background = sd.bg; pn.style.color = sd.ink;
+          pn.appendChild(el("p", "mono lock-label", sd.label));
+          sd.files.forEach(function (f, j) {
+            var lg = el("img", "lock-logo lock-logo-" + (j + 1));
+            lg.src = "assets/brand/" + f; lg.alt = sec.alts[j] + ", " + sd.label; lg.decoding = "async";
+            pn.appendChild(lg);
+          });
+          kst2.appendChild(pn);
+        });
+        cap(sec.caption, kst2);
+        s.appendChild(kst2);
+
+      } else if (sec.kind === "palette") {
+        /* the colours rise as five columns, the same skyline as the mark */
+        s = el("section", "sec-pal" + (reduce ? " is-static" : ""));
+        var pst = el("div", "pal-stage");
+        bgWord(sec.word, pst);
+        var prow = el("div", "pal-row");
+        sec.colors.forEach(function (c) {
+          var pc2 = el("div", "pal-col");
+          pc2.style.background = c.hex; pc2.style.color = c.ink; pc2.style.setProperty("--h", c.h);
+          pc2.appendChild(el("strong", null, c.name));
+          pc2.appendChild(el("span", "mono", c.hex.toLowerCase()));
+          pc2.appendChild(el("span", "pal-use", c.use));
+          prow.appendChild(pc2);
+        });
+        pst.appendChild(prow);
+        cap(sec.caption, pst);
+        s.appendChild(pst);
+
+      } else if (sec.kind === "laptop") {
+        /* the site on a laptop: it lands, the page scrolls inside it, pieces of the page fly past */
+        s = el("section", "sec-lap" + (reduce ? " is-static" : ""));
+        var lst = el("div", "lap-stage");
+        bgWord(sec.word, lst);
+        var lap = el("div", "lap"), lid = el("div", "lap-lid"), lbar = el("div", "lap-bar");
+        lbar.appendChild(el("i")); lbar.appendChild(el("i")); lbar.appendChild(el("i"));
+        lbar.appendChild(el("span", "mono", sec.url));
+        lid.appendChild(lbar);
+        var lscr = el("div", "lap-screen");
+        lscr.appendChild(img(sec.image, alt));
+        lid.appendChild(lscr); lap.appendChild(lid); lap.appendChild(el("div", "lap-base"));
+        lst.appendChild(lap);
+        cap(sec.caption, lst);
+        s.appendChild(lst);
+
+      } else if (sec.kind === "mail") {
+        /* mail windows arrive one after another, each scrolling its own message */
+        s = el("section", "sec-mail" + (reduce ? " is-static" : ""));
+        var mst = el("div", "mail-stage");
+        bgWord(sec.word, mst);
+        sec.images.forEach(function (k, i) {
+          var mw = el("figure", "mail-win mail-win-" + (i + 1));
+          var mh = el("div", "mail-head");
+          var ma = el("span", "mail-av"); ma.style.setProperty("--src", "url(assets/brand/" + sec.avatar + ")");
+          mh.appendChild(ma);
+          var mt = el("div");
+          mt.appendChild(el("p", "mail-from", sec.from));
+          mt.appendChild(el("p", "mail-sub", sec.subject));
+          mh.appendChild(mt);
+          mh.appendChild(el("span", "mono mail-time", sec.labels[i]));
+          mw.appendChild(mh);
+          var mb = el("div", "mail-body");
+          mb.appendChild(img(k, alt + " (" + (i + 1) + " of " + sec.images.length + ")"));
+          mw.appendChild(mb);
+          mst.appendChild(mw);
+        });
+        cap(sec.caption, mst);
+        s.appendChild(mst);
+
+      } else if (sec.kind === "assemble") {
+        /* pieces come in from off the screen and settle into one board */
+        s = el("section", "sec-asm" + (reduce ? " is-static" : ""));
+        var ast = el("div", "asm-stage");
+        if (sec.word) { var aw = el("p", "asm-word", sec.word); aw.setAttribute("aria-hidden", "true"); ast.appendChild(aw); }
+        var board = el("div", "asm-board");
+        sec.pieces.forEach(function (pc, i) {
+          var ap = el("figure", "asm-piece" + (pc.round ? " is-round" : ""));
+          var ai = el("img"); ai.src = fullSrc(pc.image); ai.alt = pc.alt; ai.loading = "lazy"; ai.decoding = "async";
+          ap.appendChild(ai);
+          ["x", "y", "w", "mx", "my", "mw"].forEach(function (p) { ap.style.setProperty("--" + p, pc[p]); });
+          ap.style.zIndex = pc.z || (i + 1);
+          ap._from = pc.from;
+          board.appendChild(ap);
+        });
+        ast.appendChild(board);
+        cap(sec.caption, ast);
+        s.appendChild(ast);
       }
       if (s) root.appendChild(s);
     });
@@ -541,6 +692,12 @@
     var strips = [].slice.call(document.querySelectorAll(".sec-strip"));
     var films = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-bf"));
     var flights = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-flight"));
+    var laptops = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-lap"));
+    var mails = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-mail"));
+    var asms = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-asm"));
+    var marks = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-mark"));
+    var locks = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-lock"));
+    var pals = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-pal"));
     var talls = [].slice.call(document.querySelectorAll(".sec-full.is-tall"));
     var carousels = reduce ? [] : [].slice.call(document.querySelectorAll(".sec-carousel"));
     var vh = innerHeight, vw = innerWidth, lastY = window.scrollY, ticking = false;
@@ -593,6 +750,10 @@
 
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function span(v, a, z) { return clamp((v - a) / (z - a)); }
+    function drift(s, q) {            // the word behind a scene grows a little as the scene plays
+      var w = s._bw === undefined ? (s._bw = $(".bg-word", s)) : s._bw;
+      if (w) w.style.transform = "translate(-50%,-50%) scale(" + (1 + q * 0.3).toFixed(3) + ")";
+    }
     function inOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
     function frame() {
@@ -748,6 +909,106 @@
         var spread = (q * 16).toFixed(2);
         wd[0].style.transform = "translate3d(-" + spread + "vw,0,0)";
         wd[wd.length - 1].style.transform = "translate3d(" + spread + "vw,0,0)";
+      });
+
+      /* laptop: lands tilted, the page scrolls inside, crops of the page pass in front and behind */
+      laptops.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var L = s._L || (s._L = { lap: $(".lap", s), scr: $(".lap-screen", s), im: $(".lap-screen img", s) });
+        var e = 1 - Math.pow(1 - span(q, 0, 0.2), 3), o = span(q, 0.9, 1);
+        L.lap.style.transform = "translate3d(0," + ((1 - e) * 70 - o * 12).toFixed(2) + "vh,0) rotateX(" + ((1 - e) * 42).toFixed(2) + "deg) scale(" + (0.72 + e * 0.28 + o * 0.06).toFixed(3) + ")";
+        L.lap.style.opacity = String(Math.min(1, e * 3) * (1 - o));
+        L.im.style.transform = "translate3d(0," + (-span(q, 0.16, 0.88) * (L.im.offsetHeight - L.scr.offsetHeight)).toFixed(1) + "px,0)";
+        drift(s, q);
+      });
+
+      /* mark: the bars rise out of the horizon, the footings drop, then the reading changes */
+      marks.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var M = s._M || (s._M = { top: $(".mark-top", s), feet: s.querySelectorAll(".mark-foot"), notes: s.querySelectorAll(".mark-note"), copy: $(".mark-copy", s), w: s.querySelectorAll(".bg-word") });
+        var e = inOut(span(q, 0.02, 0.36));
+        M.top.style.clipPath = "inset(" + ((1 - e) * 100).toFixed(2) + "% 0 0 0)";
+        for (var i = 0; i < M.feet.length; i++) {
+          var ef = 1 - Math.pow(1 - span(q, 0.34 + i * 0.03, 0.46 + i * 0.03), 3);
+          M.feet[i].style.transform = "translate(0," + ((ef - 1) * 14).toFixed(2) + "px)";
+          M.feet[i].style.opacity = String(ef);
+        }
+        var sw = span(q, 0.56, 0.66), sc = " scale(" + (1 + q * 0.25).toFixed(3) + ")";
+        M.w[0].style.opacity = String(1 - sw); M.w[1].style.opacity = String(sw);
+        M.w[0].style.transform = M.w[1].style.transform = "translate(-50%,-50%)" + sc;
+        M.notes[0].style.opacity = String(span(q, 0.28, 0.36) * (1 - sw));
+        M.notes[1].style.opacity = String(span(q, 0.64, 0.72));
+        var ec = span(q, 0.44, 0.58);
+        M.copy.style.opacity = String(ec);
+        M.copy.style.transform = "translate3d(0," + ((1 - ec) * 30).toFixed(1) + "px,0)";
+      });
+
+      /* lockups: the light half comes down, the dark half comes up, the logos follow */
+      locks.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var K = s._K || (s._K = { a: $(".lock-a", s), b: $(".lock-b", s), la: $(".lock-a", s).querySelectorAll(".lock-logo"), lb: $(".lock-b", s).querySelectorAll(".lock-logo") });
+        var e = 1 - Math.pow(1 - span(q, 0, 0.24), 4);
+        K.a.style.transform = "translate3d(0," + ((e - 1) * 100).toFixed(2) + "%,0)";
+        K.b.style.transform = "translate3d(0," + ((1 - e) * 100).toFixed(2) + "%,0)";
+        [K.la, K.lb].forEach(function (set, side) {
+          for (var j = 0; j < set.length; j++) {
+            var el2 = 1 - Math.pow(1 - span(q, 0.22 + j * 0.14 + side * 0.05, 0.4 + j * 0.14 + side * 0.05), 3);
+            set[j].style.opacity = String(el2);
+            set[j].style.transform = "translate3d(" + ((side ? 1 : -1) * (1 - el2) * 60).toFixed(1) + "px,0,0)";
+            set[j].style.filter = el2 > 0 && el2 < 1 ? "blur(" + ((1 - el2) * 10).toFixed(1) + "px)" : "none";
+          }
+        });
+      });
+
+      /* palette: five columns rise from the middle out, like the bars of the mark */
+      pals.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var C = s._C || (s._C = [].slice.call(s.querySelectorAll(".pal-col")));
+        C.forEach(function (c, i) {
+          var d = Math.abs(i - (C.length - 1) / 2), e = 1 - Math.pow(1 - span(q, 0.04 + d * 0.1, 0.38 + d * 0.1), 4);
+          c.style.transform = "translate3d(0," + ((1 - e) * 101).toFixed(2) + "%,0)";
+        });
+        drift(s, q);
+      });
+
+      /* mail: three windows fan in, then each message scrolls at its own pace */
+      mails.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var W = s._W || (s._W = [].slice.call(s.querySelectorAll(".mail-win")));
+        W.forEach(function (w, i) {
+          var e = 1 - Math.pow(1 - span(q, i * 0.07, 0.24 + i * 0.07), 3), o = span(q, 0.9, 1), side = i - 1;
+          w.style.transform = "translate3d(" + (side * (1 - e) * 30).toFixed(2) + "vw," + ((1 - e) * 95 - o * (14 + i * 6)).toFixed(2) + "vh,0) rotate(" + (side * (1 - e) * 14).toFixed(2) + "deg)";
+          w.style.opacity = String(1 - o);
+          var im = w._im || (w._im = $(".mail-body img", w)), body = w._b || (w._b = $(".mail-body", w));
+          im.style.transform = "translate3d(0," + (-span(q, 0.2 + i * 0.06, 0.8 + i * 0.04) * Math.max(0, im.offsetHeight - body.offsetHeight)).toFixed(1) + "px,0)";
+        });
+        drift(s, q);
+      });
+
+      /* assemble: each piece flies in from its own corner and lands on the board */
+      asms.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var q = clamp(-r.top / Math.max(1, s.offsetHeight - vh));
+        var P = s._P || (s._P = [].slice.call(s.querySelectorAll(".asm-piece")));
+        P.forEach(function (p, i) {
+          var e = 1 - Math.pow(1 - span(q, 0.04 + i * 0.09, 0.3 + i * 0.09), 4), f = p._from, o = span(q, 0.88, 1);
+          p.style.transform = "translate3d(" + (f[0] * (1 - e)).toFixed(2) + "vw," + (f[1] * (1 - e) - o * (6 + i * 4)).toFixed(2) + "vh,0) rotate(" + (f[2] * (1 - e)).toFixed(2) + "deg) scale(" + (1.5 - e * 0.5).toFixed(3) + ")";
+          p.style.opacity = String(Math.min(1, e * 4));
+          p.style.filter = e > 0 && e < 1 ? "blur(" + ((1 - e) * 14).toFixed(1) + "px)" : "none";
+        });
+        var wd = s._wd || (s._wd = $(".asm-word", s));
+        if (wd) wd.style.transform = "translate(-50%,-50%) scale(" + (1 + q * 0.3).toFixed(3) + ")";
       });
 
       /* carousel: hold on a slide, slide to the next, hold again */

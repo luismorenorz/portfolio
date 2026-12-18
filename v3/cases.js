@@ -1,4 +1,4 @@
-/* Cases: the five case studies ride a wheel at the foot of the screen.
+/* Cases: the case studies ride a wheel at the foot of the screen.
    Scroll turns the wheel; the card on top is the one named above it.
    Further down the cards leave the wheel and line up as an index.
    A click on a side card turns the wheel to it; a click on the top card

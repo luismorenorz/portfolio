@@ -43,25 +43,28 @@ const STORIES_ALL = [
     ],
     line: "an anti-ageing doctor who wanted to look like medicine and feel like beauty.",
     cover: { image: "nancy-brand-04" },
-    next: "revive",
+    next: "sky18",
     projects: ["nancy-valdes-brand", "nancy-valdes-social", "nancy-valdes-2026"],
     sections: [
-      { kind: "text", title: "overview",
-        body: "Dra. Nancy Valdés runs a personal practice in anti-ageing and aesthetic medicine in Mexico: biostimulators, fillers, Botox, hormonal optimisation, peptides. the work started with her identity and kept going: stationery, a prescription pad, and the Instagram feed that does most of her talking, in Spanish, year after year." },
+      { kind: "cards", mark: "nancy-symbol.svg", items: [
+        { bg: "linear-gradient(155deg, #9a78b0 0%, #7A5B8E 45%, #2E2236 100%)", ink: "#F3F1EC", title: "overview",
+          body: "Dra. Nancy Valdés runs a personal practice in anti-ageing and aesthetic medicine in Mexico: biostimulators, fillers, Botox, hormonal optimisation, peptides. the work started with her identity and kept going: stationery, a prescription pad, and the Instagram feed that does most of her talking, in Spanish, year after year.",
+          stat: ["in spanish", "identity, stationery and the feed"] },
+        { bg: "linear-gradient(170deg, #f6e9e3, #E7BFC8)", ink: "#2E2236", title: "challenge",
+          body: "the category pulls two ways. clinics borrow the hospital, white and teal and a stock stethoscope, and lose the beauty. salons borrow fashion and lose the medicine. her patients are trusting a doctor with their face, so the brand had to carry clinical authority without going cold, and warmth without looking like a spa.",
+          stat: ["two pulls", "the hospital and the salon"] },
+        { bg: "radial-gradient(120% 80% at 100% 100%, rgba(216, 101, 67, .62), transparent 60%), #1E1A22", ink: "#F3F1EC", title: "the mark",
+          body: "the monogram is one continuous line that turns back on itself, two arcs meeting in the middle. it is there to say what the practice does without showing a needle: what happens inside shows on the outside. drawn as a single stroke, it holds at the size of an Instagram avatar and still reads as a signature on a prescription.",
+          stat: ["one line", "drawn as a single stroke"] }
+      ] },
+
+      { kind: "quote", text: "what happens inside shows on the outside." },
 
       { kind: "full", image: "nancy-brand-02",
         caption: "the wordmark on violet: “Dra.” set small, the name in a high-contrast serif, the specialty underneath." },
 
-      { kind: "text", title: "challenge",
-        body: "the category pulls two ways. clinics borrow the hospital, white and teal and a stock stethoscope, and lose the beauty. salons borrow fashion and lose the medicine. her patients are trusting a doctor with their face, so the brand had to carry clinical authority without going cold, and warmth without looking like a spa." },
-
       { kind: "duo", images: ["nancy-brand-03", "nancy-brand-05"],
         caption: "the monogram on blush, and the same curve drawn around a face in the campaign imagery." },
-
-      { kind: "text", title: "the mark",
-        body: "the monogram is one continuous line that turns back on itself, two arcs meeting in the middle. it is there to say what the practice does without showing a needle: what happens inside shows on the outside. drawn as a single stroke, it holds at the size of an Instagram avatar and still reads as a signature on a prescription." },
-
-      { kind: "quote", text: "what happens inside shows on the outside." },
 
       { kind: "aside", image: "nancy-brand-06", title: "palette",
         body: "violet for the doctor: serious, a little regal, nothing like the teal every clinic in town uses. terracotta for the body and for anything that should be acted on. blush and lavender as grounds, so skin tones sit naturally on them. four colours, and every piece uses at most three." },
@@ -140,8 +143,102 @@ const STORIES_ALL = [
   },
 
   {
-    id: "revive",
+    id: "sky18",
     number: "02",
+    client: "Sky 18 Capital",
+    title: "a lender rebuilt to look its size",
+    disciplines: ["branding", "web & ui", "email"],
+    year: "2026",
+    role: "designer and art director",
+    deliverables: [
+      "symbol and logotype",
+      "horizontal and stacked lockups for light and dark grounds",
+      "five-colour palette",
+      "website design",
+      "email newsletter",
+      "email signature",
+      "LinkedIn banner, post format and profile frame"
+    ],
+    line: "a Florida private lender that was growing faster than the way it looked.",
+    cover: { image: "sky18-cover" },
+    next: "revive",
+    projects: ["sky18-rebrand", "sky18-site", "sky18-film"],
+    sections: [
+      { kind: "cards", mark: "sky18-symbol.svg", items: [
+        { tone: "blue", title: "overview",
+          body: "Sky 18 Capital is a private lender in North Miami. it funds real estate investors when a bank would be too slow for the deal: fix and flip, bridge loans and ground-up construction.",
+          stat: ["$75K–$10M", "loan range, three programs"] },
+        { tone: "stone", title: "why a rebrand",
+          body: "the firm was growing fast: more deals, more brokers referring clients, more borrowers meeting it for the first time on a phone. the identity had not kept up, and a broker decides in seconds whether a lender looks solid enough to send a client to.",
+          stat: ["4", "audiences: investors, builders, brokers, loan officers"] },
+        { tone: "ink", title: "the problem",
+          body: "the category sells two things that pull apart. trust looks slow and heavy; speed looks light and cheap. the rebrand had to hold both: an institution a broker would trust, moving at the pace the firm really works.",
+          stat: ["days", "to an approval, not weeks"] }
+      ] },
+
+      { kind: "quote", text: "capital that moves as fast as your next deal." },
+
+      { kind: "mark", words: ["skyline", "chart"], viewBox: "0 0 120 120",
+        label: "Sky 18 Capital symbol: five bars standing on a curved horizon",
+        top: "M119.04 22.33C118.16 39.38 110.87 53.55 100.16 63.56V38.04C100.16 36.7 99.07 35.61 97.73 35.61H90.16C88.82 35.61 87.73 36.7 87.73 38.04V72.51C86.17 73.35 84.58 74.13 82.96 74.83V18.47C82.96 17.13 81.87 16.04 80.53 16.04H72.96C71.62 16.04 70.53 17.13 70.53 18.47V78.72C68.95 79.03 67.36 79.27 65.76 79.46V2.43C65.76 1.09 64.67 0 63.33 0H55.76C54.42 0 53.33 1.09 53.33 2.43V79.53C51.74 79.37 50.15 79.14 48.56 78.84V18.47C48.56 17.13 47.47 16.04 46.13 16.04H38.56C37.22 16.04 36.13 17.13 36.13 18.47V75C34.52 74.3 32.93 73.52 31.36 72.65V38.04C31.36 36.7 30.27 35.61 28.93 35.61H21.36C20.02 35.61 18.93 36.7 18.93 38.04V63.59C7.64003 52.96 0.890034 37.92 0.100034 22.33C-1.85997 55.63 26.43 84.09 59.57 83.8C92.71 84.07 120.98 55.64 119.04 22.33Z",
+        feet: ["M36.16 85.02V105.85C36.16 107.19 37.25 108.28 38.59 108.28H46.16C47.5 108.28 48.59 107.19 48.59 105.85V88.78C44.27 87.97 40.11 86.71 36.17 85.02H36.16Z", "M18.9701 73.78V91.55C18.9701 92.89 20.0601 93.98 21.4001 93.98H28.9701C30.3101 93.98 31.4001 92.89 31.4001 91.55V82.72C26.8701 80.28 22.7001 77.26 18.9801 73.78H18.9701Z", "M59.5701 89.81C57.4701 89.81 55.4001 89.7 53.3601 89.49V117.58C53.3601 118.92 54.4501 120.01 55.7901 120.01H63.3601C64.7001 120.01 65.7901 118.92 65.7901 117.58V89.49C63.7501 89.7 61.6801 89.81 59.5801 89.81H59.5701Z", "M70.55 88.78V105.85C70.55 107.19 71.64 108.28 72.98 108.28H80.55C81.89 108.28 82.98 107.19 82.98 105.85V85.02C79.04 86.71 74.88 87.97 70.56 88.78H70.55Z", "M87.7401 82.72V91.55C87.7401 92.89 88.8301 93.98 90.1701 93.98H97.7401C99.0801 93.98 100.17 92.89 100.17 91.55V73.78C96.4401 77.26 92.2701 80.28 87.7501 82.72H87.7401Z"],
+        notes: ["read one: a skyline", "read two: a chart"],
+        title: "one shape, two readings",
+        body: "five bars standing on a curved horizon. read one way it is a skyline, the thing Sky 18 lends against. read the other way it is a chart, the thing an investor wants to see rise. with no fine detail to lose, it holds at the size of a favicon or a LinkedIn avatar." },
+
+      { kind: "lockups",
+        alts: ["Sky 18 Capital horizontal logo", "Sky 18 Capital stacked logo", "Sky 18 Capital symbol"],
+        sides: [
+          { label: "on limestone", bg: "#F0EBE5", ink: "#2A2829", files: ["sky18-h-light.svg", "sky18-s-light.svg", "sky18-m-light.svg"] },
+          { label: "on charcoal", bg: "#2A2829", ink: "#F0EBE5", files: ["sky18-h-dark.svg", "sky18-s-dark.svg", "sky18-m-dark.svg"] }
+        ],
+        caption: "horizontal, stacked and symbol alone, drawn once for a light ground and once for a dark one." },
+
+      { kind: "palette", word: "colour", colors: [
+        { name: "limestone white", hex: "#F0EBE5", ink: "#2A2829", h: 56, use: "the ground for long pages and loan tables" },
+        { name: "skyline blue", hex: "#97B4DE", ink: "#2A2829", h: 76, use: "the second line of a headline" },
+        { name: "capital blue", hex: "#12499E", ink: "#F0EBE5", h: 92, use: "the brand and every call to action" },
+        { name: "charcoal trust", hex: "#2A2829", ink: "#F0EBE5", h: 76, use: "text and dark grounds, in place of black" },
+        { name: "sandstone beige", hex: "#DCD1BF", ink: "#2A2829", h: 56, use: "the warm neutral for cards and rules" }
+      ] },
+
+      { kind: "text", title: "the site",
+        body: "the website is where the rebrand has to earn its keep, so it follows the questions an investor arrives with. what do you lend on: three programs, side by side. who is behind it: the two managers, by name and face. how fast: one line in the hero and a quote form that is never more than a scroll away. blue sections carry the promises, limestone sections carry the detail." },
+
+      { kind: "laptop", image: "sky18-web", url: "sky18capital.com", word: "website",
+        caption: "the homepage, top to bottom." },
+
+      { kind: "text", title: "email",
+        body: "a lender's newsletter competes with every other sender in a broker's inbox. the template keeps the site's structure at letter width: a blue hero with one line, the brief in plain text on limestone, a card of numbers, one featured story and one button. every block is a module, so the next issue is built by swapping blocks, not by designing again." },
+
+      { kind: "mail", images: ["sky18-mail-01", "sky18-mail-02", "sky18-mail-03"],
+        word: "email", from: "Sky 18 Capital", subject: "Capital that moves as fast as your next deal.", avatar: "sky18-symbol.svg",
+        labels: ["the opening", "the middle", "the close"],
+        caption: "one newsletter at three points of the scroll: the opening, the middle and the close." },
+
+      { kind: "text", title: "where deals start",
+        body: "most first impressions of Sky 18 happen on LinkedIn and in email threads, not on the site. so the system was drawn there too: a profile banner with the logo and the line, a post format with one claim and one button, a profile frame that turns a loan officer's photo into a call for quotes, and an email signature that works as a business card." },
+
+      { kind: "assemble", word: "Sky 18",
+        pieces: [
+          { image: "sky18-li-profile", alt: "Sky 18 Capital LinkedIn company page with the new banner and avatar", x: 2, y: 8, w: 56, mx: 0, my: 0, mw: 100, from: [-60, 20, -8] },
+          { image: "sky18-li-banner", alt: "LinkedIn banner: the logo and the line over a building in Capital Blue", x: 6, y: 74, w: 44, mx: 0, my: 42, mw: 100, from: [-40, 80, -6] },
+          { image: "sky18-li-post", alt: "LinkedIn post format: capital that keeps your next deal moving", x: 62, y: 4, w: 24, mx: 0, my: 61, mw: 46, from: [50, -60, 10] },
+          { image: "sky18-signature", alt: "Email signature with photo, contact details and a schedule a call button", x: 70, y: 50, w: 27, mx: 54, my: 76, mw: 42, from: [70, 30, 12] },
+          { image: "sky18-li-avatar", alt: "LinkedIn profile frame with a get a quote ring", round: true, x: 50, y: 52, w: 17, mx: 62, my: 58, mw: 26, from: [0, 90, 40], z: 9 }
+        ],
+        caption: "LinkedIn company page, banner, post format, profile frame and the email signature." },
+
+      { kind: "text", title: "one firm, three times",
+        body: "Sky 18 now shows up the same way everywhere a deal starts: the same blue, the same five bars, the same line. a broker who sees a post, opens an email and lands on the site meets one firm three times, not three different ones." },
+
+      { kind: "finale", image: "sky18-logo-hero", caption: "we are private lenders." }
+    ]
+  },
+
+  {
+    id: "revive",
+    number: "03",
     client: "Revive",
     title: "the shoot that never happened",
     disciplines: ["ai imagery", "social", "art direction"],
@@ -210,7 +307,7 @@ const STORIES_ALL = [
 
   {
     id: "gut1",
-    number: "03",
+    number: "04",
     client: "equilibri-o",
     title: "ai product universe",
     disciplines: ["advertising", "ai-assisted", "product imagery"],
@@ -229,14 +326,17 @@ const STORIES_ALL = [
     next: "gsc",
     projects: ["equilibrio-gut1"],
     sections: [
-      { kind: "text", title: "overview",
-        body: "Gut 1 is a single product: a 435 g tub of lemon-lychee powder, a fiber, prebiotic, enzyme, electrolyte and amino-acid blend. fifteen images build the entire visual world around it, all ai-assisted, all held to one palette." },
-
-      { kind: "text", title: "challenge",
-        body: "a launch product has no photo library, and a campaign needs one before it can start. there is no budget logic in booking a studio, a stylist, a model and a location for a single sku with no history. the pack design is real and fixed. everything around it had to be made." },
-
-      { kind: "text", title: "creative approach",
-        body: "rather than generate fifteen unrelated images, i worked in four families: studio, texture, format and life. each answers a different question a buyer asks, and together they cover a launch. what is it, what is inside, how does it arrive, and who is it for." },
+      { kind: "cards", items: [
+        { bg: "linear-gradient(155deg, #c2d3c6 0%, #93ab9b 48%, #5d7566 100%)", ink: "#18201b", title: "overview",
+          body: "Gut 1 is a single product: a 435 g tub of lemon-lychee powder, a fiber, prebiotic, enzyme, electrolyte and amino-acid blend. fifteen images build the entire visual world around it, all ai-assisted, all held to one palette.",
+          stat: ["15", "images, one palette"] },
+        { bg: "linear-gradient(170deg, #f3f1e4, #d3d7c4)", ink: "#18201b", title: "challenge",
+          body: "a launch product has no photo library, and a campaign needs one before it can start. there is no budget logic in booking a studio, a stylist, a model and a location for a single sku with no history. the pack design is real and fixed. everything around it had to be made.",
+          stat: ["1 sku", "no photo library to start from"] },
+        { bg: "radial-gradient(120% 80% at 100% 100%, rgba(226, 208, 96, .42), transparent 60%), #18201b", ink: "#f3f1e4", title: "creative approach",
+          body: "rather than generate fifteen unrelated images, i worked in four families: studio, texture, format and life. each answers a different question a buyer asks, and together they cover a launch. what is it, what is inside, how does it arrive, and who is it for.",
+          stat: ["4", "families: studio, texture, format, life"] }
+      ] },
 
       { kind: "trio", images: ["equilibrio-gut1-04", "equilibrio-gut1-05", "equilibrio-gut1-06"],
         caption: "studio: a reflective sweep, a plinth in hard light, and a block with the shadow thrown long." },
@@ -288,7 +388,7 @@ const STORIES_ALL = [
 
   {
     id: "gsc",
-    number: "04",
+    number: "05",
     client: "Generator Supercenter",
     title: "ai campaign series",
     disciplines: ["creative direction", "ai video", "storyboarding"],
@@ -307,17 +407,20 @@ const STORIES_ALL = [
     next: "coastal",
     projects: ["generac-ai-film"],
     sections: [
-      { kind: "text", title: "overview",
-        body: "Generator Supercenter sells and installs Generac home standby generators across Miami-Dade and Broward. they asked for a campaign made entirely with ai: ads that sell real products, answer real questions, and keep coming every few weeks. over 2026 that became a series of ten videos with two recurring characters, cut vertical and widescreen, in English and Spanish." },
+      { kind: "cards", items: [
+        { bg: "linear-gradient(155deg, #5a8fd6 0%, #2f5fa6 48%, #152f59 100%)", ink: "#F3F1EC", title: "overview",
+          body: "Generator Supercenter sells and installs Generac home standby generators across Miami-Dade and Broward. they asked for a campaign made entirely with ai: ads that sell real products, answer real questions, and keep coming every few weeks. over 2026 that became a series of ten videos with two recurring characters, cut vertical and widescreen, in English and Spanish.",
+          stat: ["10", "videos in 2026, English and Spanish"] },
+        { bg: "linear-gradient(170deg, #f5f3ee, #dce1df)", ink: "#1a1a1a", title: "challenge",
+          body: "a generator is a considered purchase, and buyers arrive with questions. will it run the air conditioning? how long does it last in a hurricane? is solar enough? a dealer can answer those on the phone, one call at a time. the campaign needed a format that could carry a real explanation for ninety seconds, hold attention in a feed, and be produced every few weeks without a crew.",
+          stat: ["90 s", "to carry a real explanation"] },
+        { bg: "radial-gradient(120% 80% at 100% 100%, rgba(217, 58, 43, .78), transparent 62%), #191513", ink: "#F3F1EC", title: "two characters",
+          body: "so the campaign got a cast. the owner, drawn as a calm, fatherly expert in a blue company shirt, never joking and never worried. beside him, a red outlet with a white face: curious and playful, the one who asks what the viewer is thinking. every video is a conversation between the two, which turns a sales pitch into a scene.",
+          stat: ["2", "recurring characters"] }
+      ] },
 
       { kind: "full", video: "gsc-film-06",
         caption: "video 6, widescreen: why an install takes time, from permits in Dade and Broward to the final inspection." },
-
-      { kind: "text", title: "challenge",
-        body: "a generator is a considered purchase, and buyers arrive with questions. will it run the air conditioning? how long does it last in a hurricane? is solar enough? a dealer can answer those on the phone, one call at a time. the campaign needed a format that could carry a real explanation for ninety seconds, hold attention in a feed, and be produced every few weeks without a crew." },
-
-      { kind: "text", title: "two characters",
-        body: "so the campaign got a cast. the owner, drawn as a calm, fatherly expert in a blue company shirt, never joking and never worried. beside him, a red outlet with a white face: curious and playful, the one who asks what the viewer is thinking. every video is a conversation between the two, which turns a sales pitch into a scene." },
 
       { kind: "duo", images: ["gsc-ceo", "gsc-mascot"],
         caption: "the owner and the outlet: one look, fixed for every video." },
@@ -363,7 +466,7 @@ const STORIES_ALL = [
 
   {
     id: "coastal",
-    number: "05",
+    number: "06",
     client: "Coastal Synthetic Turf",
     title: "a site brought up to date",
     disciplines: ["web & ui", "advertising", "motion"],
@@ -382,25 +485,28 @@ const STORIES_ALL = [
     next: "nancy",
     projects: ["coastal-turf"],
     sections: [
-      { kind: "text", title: "overview",
-        body: "Coastal Synthetic Turf installs artificial grass across Florida, from Tampa and Orlando to Naples, Jupiter and Jacksonville. in 2026 i redesigned their website, a new homepage and a page of its own for putting greens, and made the ads and the short film that send people to it." },
+      { kind: "cards", items: [
+        { bg: "linear-gradient(155deg, #86a934 0%, #4f7a22 48%, #1f3a18 100%)", ink: "#F3F1EC", title: "overview",
+          body: "Coastal Synthetic Turf installs artificial grass across Florida, from Tampa and Orlando to Naples, Jupiter and Jacksonville. in 2026 i redesigned their website, a new homepage and a page of its own for putting greens, and made the ads and the short film that send people to it.",
+          stat: ["6", "locations across Florida"] },
+        { bg: "linear-gradient(170deg, #f5f7ee, #dde5cc)", ink: "#1a2214", title: "challenge",
+          body: "a turf company sells a finished yard, and the website is where a homeowner decides whether to believe it. the brief was to bring the site up to date: a cleaner, modern layout, real installs up front instead of promises, surfaces sorted by what people actually use them for, and the free estimate never more than one tap away, from any of six locations.",
+          stat: ["1 tap", "to the free estimate"] },
+        { bg: "radial-gradient(120% 80% at 100% 100%, rgba(110, 138, 44, .72), transparent 62%), #11160e", ink: "#F3F1EC", title: "sorted by use",
+          body: "nobody shops for turf in the abstract. they shop for a yard the dog can run on, a pool deck that stays cool, a front lawn that never needs mowing. the homepage leads with those uses, backs each one with a project photo, and lets the warranty and the six locations answer the last questions before the form.",
+          stat: ["by use", "dogs, pool decks, front lawns"] }
+      ] },
+
+      { kind: "quote", text: "show the finished yard first." },
 
       { kind: "full", video: "coastal-film-01",
         caption: "from bare, to barefoot: a dry backyard turns green in sixteen seconds, then closes on a free estimate." },
 
-      { kind: "text", title: "challenge",
-        body: "a turf company sells a finished yard, and the website is where a homeowner decides whether to believe it. the brief was to bring the site up to date: a cleaner, modern layout, real installs up front instead of promises, surfaces sorted by what people actually use them for, and the free estimate never more than one tap away, from any of six locations." },
-
       { kind: "full", image: "coastal-turf-01",
         caption: "the new homepage, top to bottom." },
 
-      { kind: "text", title: "sorted by use",
-        body: "nobody shops for turf in the abstract. they shop for a yard the dog can run on, a pool deck that stays cool, a front lawn that never needs mowing. the homepage leads with those uses, backs each one with a project photo, and lets the warranty and the six locations answer the last questions before the form." },
-
       { kind: "full", image: "coastal-turf-02",
         caption: "putting greens, on a page of their own." },
-
-      { kind: "quote", text: "show the finished yard first." },
 
       { kind: "text", title: "putting greens",
         body: "putting greens are a different buyer with a different budget, so they got their own page instead of a line on the homepage. it speaks to the golfer: short game, custom shapes, the green in the backyard at golden hour, and the same free estimate at the end." },
@@ -431,68 +537,6 @@ const STORIES_ALL = [
 
       { kind: "finale", image: "coastal-film-end",
         caption: "golden hour on a backyard putting green, a frame from the film work." }
-    ]
-  },
-
-  {
-    id: "sky18",
-    paused: true,   // out of every list; delete this line to bring it back
-    number: "03",
-    client: "Sky 18 Capital",
-    title: "rebrand and rollout",
-    disciplines: ["branding", "web & ui", "motion"],
-    year: "2026",
-    role: "designer",
-    deliverables: [
-      "logotype and mark",
-      "colour and type system",
-      "website design",
-      "email newsletter and signature",
-      "LinkedIn graphics",
-      "brand film"
-    ],
-    line: "a private lender rebuilt from the mark out to the live site.",
-    cover: { image: "sky18-rebrand-01" },
-    next: "nancy",
-    projects: ["sky18-rebrand", "sky18-site", "sky18-film"],
-    sections: [
-      { kind: "text", title: "overview",
-        body: "Sky 18 Capital is a private lending firm in North Miami that funds real estate investors. the rebrand covers the mark, the palette, the website, the email system and the social graphics, and ends with the live site at sky18capital.com and a brand film." },
-
-      { kind: "text", title: "challenge",
-        body: "private lending sells on trust and speed at the same time. the identity had to look like an institution a broker would send a deal to, and still move at the pace the category promises. nothing in the category's usual toolkit — stock skylines, gold gradients — does both." },
-
-      { kind: "duo", images: ["sky18-rebrand-01", "sky18-rebrand-03"],
-        caption: "the lockup set on charcoal and on white: horizontal, stacked and the mark on its own." },
-
-      { kind: "text", title: "the mark",
-        body: "the symbol reads two ways at once: a skyline of vertical bars and a bar chart. it carries the property side and the capital side in one shape, and it survives being shrunk to a favicon or a LinkedIn avatar because it has no detail to lose." },
-
-      { kind: "quote", text: "capital that moves as fast as your next deal." },
-
-      { kind: "aside", image: "sky18-rebrand-05", title: "palette",
-        body: "five named colours: Charcoal Trust, Skyline Blue, Capital Blue, Limestone White and Sandstone Beige. the blues carry the finance signal, and the two warm neutrals keep the documents and long-form pages from reading as cold." },
-
-      { kind: "text", title: "the site",
-        body: "the website was designed around the questions an investor actually arrives with. three loan programs — fix and flip, bridge loans and ground-up construction — then a five-step funding review, a checklist of the documents to prepare before requesting terms, a map of the Florida markets served, a comparison table across programs, and a form to submit a deal." },
-
-      { kind: "full", image: "sky18-site-01",
-        caption: "the live site at sky18capital.com, top to bottom." },
-
-      { kind: "text", title: "the system in use",
-        body: "beyond the site, the identity had to hold in the places a lender actually appears: a campaign newsletter, an email signature that doubles as a business card, and a LinkedIn set covering the profile banner, the post format and the profile frame." },
-
-      { kind: "trio", images: ["sky18-rebrand-06", "sky18-rebrand-07", "sky18-rebrand-08"],
-        caption: "email newsletter, email signature and the LinkedIn graphics." },
-
-      { kind: "text", title: "motion",
-        body: "a 78-second brand film closes the rollout, introducing the firm and the three programs in the same palette and type the rest of the system uses." },
-
-      { kind: "reel", videos: ["sky18-film-01"],
-        caption: "the brand film." },
-
-      { kind: "full", image: "sky18-rebrand-02",
-        caption: "we are private lenders." }
     ]
   }
 ];

@@ -289,6 +289,8 @@ body.is-viewing { overflow: hidden; }
 .pc-open { display: block; }
 .pc img, .pc video { width: 100%; height: auto; background: #151515; }
 .pc video { max-height: 86vh; object-fit: contain; }
+.pc.pc-wait { opacity: 0; transform: translate3d(0, 46px, 0) scale(.975); filter: blur(10px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); }
+.pc.pc-wait.in { opacity: 1; transform: none; filter: none; }
 .pc figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--dim); }
 .vw-up {
   -webkit-appearance: none;
