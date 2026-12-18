@@ -408,8 +408,8 @@ const PROJECTS_ALL = [
     tags: ["Advertising", "Paid Social", "Tech", "Ecommerce", "Campaign"],
     year: "2026",
     summary:
-      "sixteen paid-social frames for a smartwatch brand: 4:5 price-led product ads and lifestyle cuts for kids' and adult lines, plus a 3:4 Labor Day sitewide sale that bundles watches, earbuds and tumblers.",
-    images: ["cubitt-ad-01", "cubitt-ad-02", "cubitt-ad-03", "cubitt-ad-04", "cubitt-ad-05", "cubitt-ad-06", "cubitt-ad-07", "cubitt-ad-08", "cubitt-ad-09", "cubitt-ad-10", "cubitt-ad-11", "cubitt-ad-12", "cubitt-ad-13", "cubitt-ad-14", "cubitt-ad-15", "cubitt-ad-16"]
+      "fourteen paid-social frames for a smartwatch brand: 4:5 price-led product ads and lifestyle cuts for kids' and adult lines, plus a 3:4 Labor Day sitewide sale that bundles watches, earbuds and tumblers.",
+    images: ["cubitt-ad-01", "cubitt-ad-02", "cubitt-ad-03", "cubitt-ad-04", "cubitt-ad-05", "cubitt-ad-06", "cubitt-ad-07", "cubitt-ad-08", "cubitt-ad-09", "cubitt-ad-10", "cubitt-ad-11", "cubitt-ad-12", "cubitt-ad-14", "cubitt-ad-15"]
   },
   {
     id: "gsc-seasonal-ads",
@@ -419,8 +419,8 @@ const PROJECTS_ALL = [
     tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services", "Seasonal"],
     year: "2026",
     summary:
-      "fifteen 4:5 lead-generation ads for a South Florida Generac dealer across the year: Black Friday, hurricane-season urgency that sells installation slots before crews book out, and Christmas, Hanukkah and holiday savings.",
-    images: ["gsc-ad-01", "gsc-ad-03", "gsc-ad-04", "gsc-ad-06", "gsc-ad-07", "gsc-ad-08", "gsc-ad-09", "gsc-ad-10", "gsc-ad-11", "gsc-ad-12", "gsc-ad-14", "gsc-ad-15", "gsc-ad-17", "gsc-ad-18", "gsc-ad-20"]
+      "eleven 4:5 lead-generation ads for a South Florida Generac dealer across the year: Black Friday, hurricane-season urgency that sells installation slots before crews book out, and Christmas, Hanukkah and holiday savings.",
+    images: ["gsc-ad-01", "gsc-ad-04", "gsc-ad-06", "gsc-ad-07", "gsc-ad-08", "gsc-ad-09", "gsc-ad-10", "gsc-ad-11", "gsc-ad-12", "gsc-ad-15", "gsc-ad-18"]
   },
   {
     id: "coastal-ads",
@@ -430,8 +430,8 @@ const PROJECTS_ALL = [
     tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services", "Spanish"],
     year: "2026",
     summary:
-      "eighteen paid-social frames for a Florida synthetic turf installer: pets and mud, evening yards, putting greens, five-reasons lists, a city-by-city quote series with local numbers, and a 1:1 spanish-language set for sister brand Top Turf.",
-    images: ["coastal-ad-01", "coastal-ad-03", "coastal-ad-04", "coastal-ad-05", "coastal-ad-06", "coastal-ad-08", "coastal-ad-09", "coastal-ad-11", "coastal-city-01", "coastal-city-02", "coastal-city-04", "coastal-city-05", "coastal-r1-01", "coastal-r1-02", "coastal-r1-03", "topturf-01", "topturf-02", "topturf-03"]
+      "thirteen paid-social frames for a Florida synthetic turf installer: pets and mud, evening yards, putting greens, five-reasons lists, city quote ads with local numbers, and a 1:1 spanish-language set for sister brand Top Turf.",
+    images: ["coastal-ad-01", "coastal-ad-03", "coastal-ad-05", "coastal-ad-08", "coastal-ad-09", "coastal-city-01", "coastal-city-02", "coastal-r1-01", "coastal-r1-02", "coastal-r1-03", "topturf-01", "topturf-02", "topturf-03"]
   },
   {
     id: "c365-bf-ads",
@@ -509,11 +509,10 @@ const PROJECTS_ALL = [
     year: "2026",
     isAI: true,
     summary:
-      "fifteen ai-assisted product images for a gut-health supplement tub: studio shots on plinths, flat lays, stacked and grouped packs, and in-home lifestyle frames. one sage palette holds the whole library together.",
+      "twelve ai-assisted product images for a gut-health supplement tub: studio shots on plinths, flat lays, stacked and grouped packs, and in-home lifestyle frames. one sage palette holds the whole library together.",
     images: [
-      "equilibrio-gut1-01", "equilibrio-gut1-02", "equilibrio-gut1-03", "equilibrio-gut1-04",
-      "equilibrio-gut1-05", "equilibrio-gut1-06", "equilibrio-gut1-07", "equilibrio-gut1-08",
-      "equilibrio-gut1-09", "equilibrio-gut1-10", "equilibrio-gut1-11", "equilibrio-gut1-12",
+      "equilibrio-gut1-01", "equilibrio-gut1-02", "equilibrio-gut1-03", "equilibrio-gut1-04", "equilibrio-gut1-07", "equilibrio-gut1-08",
+      "equilibrio-gut1-09", "equilibrio-gut1-10", "equilibrio-gut1-11",
       "equilibrio-gut1-13", "equilibrio-gut1-14", "equilibrio-gut1-15"
     ]
   },
@@ -536,8 +535,8 @@ const PROJECTS_ALL = [
     tags: ["Advertising", "Ecommerce", "Banner", "CPG", "Food & Beverage"],
     year: "2026",
     summary:
-      "subscription and sitewide-discount promos, resized across web banner and social formats.",
-    images: ["156-105", "156-106", "156-108", "156-109", "156-110", "156-118"]
+      "subscription and sitewide-discount promos for social.",
+    images: ["156-105", "156-108"]
   },
   {
     id: "greenhouse-immunity",
@@ -548,7 +547,7 @@ const PROJECTS_ALL = [
     year: "2025",
     summary:
       "digital assets for the Defend The Day ginger-shot platform, including a gifting push and a shelf blade for retail.",
-    images: ["156-96", "156-95", "156-107", "156-111"]
+    images: ["156-96", "156-107", "156-111"]
   },
   {
     id: "generac-ads",
