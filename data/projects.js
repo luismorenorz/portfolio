@@ -1222,7 +1222,9 @@ const PROJECTS_ALL = [
     tags: ["Branding", "Logo", "Interior", "Retail"],
     year: "2025",
     summary: "identity and applications for a furniture and homeware brand, using a soft gradient-lit palette.",
-    images: ["3-2"]
+    images: [
+      "manara-01", "manara-02", "manara-03", "manara-04", "manara-05"
+    ]
   },
   {
     id: "wyne",
@@ -1232,7 +1234,10 @@ const PROJECTS_ALL = [
     tags: ["Branding", "Logo", "Print", "Hospitality", "Menu Design"],
     year: "2025",
     summary: "dark identity for a wine bar, applied to menus, labels, uniforms and signage.",
-    images: ["3-3"]
+    images: [
+      "wyne-01", "wyne-02", "wyne-03", "wyne-04", "wyne-05",
+      "wyne-06", "wyne-07", "wyne-08", "wyne-09", "wyne-10"
+    ]
   },
   {
     id: "adapt-cafe",
@@ -1242,7 +1247,10 @@ const PROJECTS_ALL = [
     tags: ["Branding", "Logo", "Hospitality", "Editorial"],
     year: "2025",
     summary: "black-and-white identity for a specialty cafe, shown on signage, packaging and print.",
-    images: ["3-4"]
+    images: [
+      "adapt-01", "adapt-02", "adapt-03", "adapt-04", "adapt-05",
+      "adapt-06"
+    ]
   },
   {
     id: "avenue-pilates",
@@ -1253,7 +1261,11 @@ const PROJECTS_ALL = [
     year: "2025",
     summary:
       "identity for a pilates studio: serif wordmark, one red accent, photography of bodies in motion.",
-    images: ["3-5"]
+    images: [
+      "avenue-01", "avenue-02", "avenue-03", "avenue-04", "avenue-05",
+      "avenue-06", "avenue-07", "avenue-08", "avenue-09", "avenue-10",
+      "avenue-11"
+    ]
   },
   {
     id: "nancy-valdes-brand",
