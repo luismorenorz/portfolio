@@ -358,14 +358,80 @@ const PROJECTS_ALL = [
   /* ---------------------------- ADVERTISING ---------------------------- */
   {
     id: "argento-bf-ads",
-    title: "il'argento Black Friday ads",
+    title: "il'argento Black Friday campaign",
     client: "il'argento",
     category: "Advertising",
     tags: ["Advertising", "Paid Social", "Campaign", "Luxury", "Ecommerce"],
     year: "2026",
     summary:
-      "five 4:5 paid-social frames for a luxury tableware retailer's Black Friday: 20% off sitewide carried through silver, glassware, hosting and gifting scenes.",
-    images: ["argento-bf-01", "argento-bf-02", "argento-bf-03", "argento-bf-04", "argento-bf-05"]
+      "seventeen 4:5 paid-social frames for a luxury tableware retailer's Black Friday: statics and swipe-through carousels carrying 20% off sitewide through silver, glassware, flatware, hosting and gifting, in a studio set and a second run built on the client's own product photography.",
+    images: ["argento-bf-01", "argento-bf-02", "argento-bf-03", "argento-bf-04", "argento-bf-05", "argento-bf-06", "argento-bf-07", "argento-bf-08", "argento-bf-09", "argento-bf-10", "argento-bf-11", "argento-bf-12", "argento-bf-13", "argento-bf-14", "argento-bf-15", "argento-bf-16", "argento-bf-17"]
+  },
+  {
+    id: "argento-seasonal-ads",
+    title: "il'argento holiday & father's day ads",
+    client: "il'argento",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Campaign", "Luxury", "Ecommerce"],
+    year: "2026",
+    summary:
+      "nine 4:5 gifting ads beyond Black Friday: a deep-green holiday set built around the table, the knife set and candlelight, and a Father's Day run for the host, the collector and the man who sets the bar.",
+    images: ["argento-hol-01", "argento-hol-02", "argento-hol-03", "argento-hol-04", "argento-fd-01", "argento-fd-02", "argento-fd-03", "argento-fd-04", "argento-fd-05"]
+  },
+  {
+    id: "ananda-ads",
+    title: "body contouring ads",
+    client: "Ananda Beauty Spot",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Spanish", "Beauty", "Wellness", "Lead Generation"],
+    year: "2026",
+    summary:
+      "twenty 4:5 spanish-language ads for a body contouring studio in Monclova, across two campaigns: a lilac launch set with treatment imagery and client testimonials, and a December run that freezes 2026 prices with package offers, a countdown and a last-day push.",
+    images: ["ananda-ad-01", "ananda-ad-02", "ananda-ad-03", "ananda-ad-04", "ananda-ad-05", "ananda-ad-06", "ananda-ad-07", "ananda-ad-08", "ananda-ad-09", "ananda-ad-10", "ananda-ad-11", "ananda-ad-12", "ananda-ad-13", "ananda-ad-14", "ananda-ad-15", "ananda-ad-16", "ananda-ad-17", "ananda-ad-18", "ananda-ad-19", "ananda-ad-20"]
+  },
+  {
+    id: "cristalina-ads",
+    title: "swimwear paid social",
+    client: "Cristalina Swimwear",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Fashion", "Ecommerce", "Campaign"],
+    year: "2026",
+    summary:
+      "fourteen paid-social frames for a Miami swimwear label: The Winter Edit in 4:5, editorial layouts selling a swim season that starts in November, plus 3:4 matching-outfit ads that pair each look with the pieces to shop, for Black Friday and December.",
+    images: ["cristalina-ad-01", "cristalina-ad-02", "cristalina-ad-03", "cristalina-ad-04", "cristalina-ad-05", "cristalina-ad-06", "cristalina-ad-07", "cristalina-ad-08", "cristalina-ad-09", "cristalina-ad-10", "cristalina-ad-11", "cristalina-ad-12", "cristalina-ad-13", "cristalina-ad-14"]
+  },
+  {
+    id: "cubitt-ads",
+    title: "smartwatch ads",
+    client: "Cubitt",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Tech", "Ecommerce", "Campaign"],
+    year: "2026",
+    summary:
+      "sixteen paid-social frames for a smartwatch brand: 4:5 price-led product ads and lifestyle cuts for kids' and adult lines, plus a 3:4 Labor Day sitewide sale that bundles watches, earbuds and tumblers.",
+    images: ["cubitt-ad-01", "cubitt-ad-02", "cubitt-ad-03", "cubitt-ad-04", "cubitt-ad-05", "cubitt-ad-06", "cubitt-ad-07", "cubitt-ad-08", "cubitt-ad-09", "cubitt-ad-10", "cubitt-ad-11", "cubitt-ad-12", "cubitt-ad-13", "cubitt-ad-14", "cubitt-ad-15", "cubitt-ad-16"]
+  },
+  {
+    id: "gsc-seasonal-ads",
+    title: "storm season & holiday generator ads",
+    client: "Generator Supercenter",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services", "Seasonal"],
+    year: "2026",
+    summary:
+      "fifteen 4:5 lead-generation ads for a South Florida Generac dealer across the year: Black Friday, hurricane-season urgency that sells installation slots before crews book out, and Christmas, Hanukkah and holiday savings.",
+    images: ["gsc-ad-01", "gsc-ad-03", "gsc-ad-04", "gsc-ad-06", "gsc-ad-07", "gsc-ad-08", "gsc-ad-09", "gsc-ad-10", "gsc-ad-11", "gsc-ad-12", "gsc-ad-14", "gsc-ad-15", "gsc-ad-17", "gsc-ad-18", "gsc-ad-20"]
+  },
+  {
+    id: "coastal-ads",
+    title: "synthetic turf ads",
+    client: "Coastal Synthetic Turf",
+    category: "Advertising",
+    tags: ["Advertising", "Paid Social", "Lead Generation", "Home Services", "Spanish"],
+    year: "2026",
+    summary:
+      "eighteen paid-social frames for a Florida synthetic turf installer: pets and mud, evening yards, putting greens, five-reasons lists, a city-by-city quote series with local numbers, and a 1:1 spanish-language set for sister brand Top Turf.",
+    images: ["coastal-ad-01", "coastal-ad-03", "coastal-ad-04", "coastal-ad-05", "coastal-ad-06", "coastal-ad-08", "coastal-ad-09", "coastal-ad-11", "coastal-city-01", "coastal-city-02", "coastal-city-04", "coastal-city-05", "coastal-r1-01", "coastal-r1-02", "coastal-r1-03", "topturf-01", "topturf-02", "topturf-03"]
   },
   {
     id: "c365-bf-ads",
